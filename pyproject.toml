@@ -7,6 +7,9 @@ dependencies = [
     "ultralytics>=8.3",
     "pycocotools>=2.0.11",
     "Pillow>=10.0",
+    "sahi>=0.11",
+    "ensemble-boxes>=1.0",
+    "scipy>=1.10",
 ]
 
 [project.scripts]
@@ -14,6 +17,10 @@ predict = "predict:main"
 prepare-yolo-dataset = "team_15_detector.yolo_dataset:main"
 train-detector = "team_15_detector.train:main"
 evaluate-detector = "team_15_detector.evaluate:main"
+build-hierarchy = "team_15_detector.hierarchy:main"
+train-hierarchical-detector = "team_15_detector.train_hierarchical:main"
+calibrate-temperature = "team_15_detector.calibration:main"
+collect-calibration-data = "team_15_detector.collect_calibration_data:main"
 
 [build-system]
 requires = ["hatchling"]
@@ -32,3 +39,11 @@ dev = [
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.pyright]
+venvPath = "."
+venv = ".venv"
+pythonVersion = "3.11"
+include = ["src", "tests", "predict.py"]
+extraPaths = ["src"]
+reportPrivateImportUsage = "none"

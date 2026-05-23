@@ -50,16 +50,20 @@ def format_detection_dict(
     *,
     image_id: int,
     category_id: int,
+    class_idx: int | None = None,
     xyxy: list[float],
     score: float,
 ) -> dict[str, Any]:
     x1, y1, x2, y2 = xyxy
-    return {
+    out = {
         "image_id": image_id,
         "category_id": category_id,
         "bbox": yolo_box_to_coco_bbox(x1, y1, x2, y2),
         "score": round(float(score), 4),
     }
+    if class_idx is not None:
+        out["class_idx"] = class_idx
+    return out
 
 
 def format_detection(
@@ -73,7 +77,7 @@ def format_detection(
     category_id = class_idx_to_category_id.get(class_idx)
     if category_id is None:
         return None
-    return format_detection_dict(image_id=image_id, category_id=category_id, xyxy=xyxy, score=score)
+    return format_detection_dict(image_id=image_id, category_id=category_id, class_idx=class_idx, xyxy=xyxy, score=score)
 
 
 def predict_image_fullframe(
@@ -148,6 +152,7 @@ def predict_image_sliced(
                 all_tile_detections.append(
                     {
                         "category_id": category_id,
+                        "class_idx": int(boxes.cls[idx].item()),
                         "score": float(boxes.conf[idx].item()),
                         "bbox": global_xyxy,  # temporary store as xyxy for NMS
                         "image_id": image_id,
@@ -160,7 +165,11 @@ def predict_image_sliced(
     for det in merged:
         final_predictions.append(
             format_detection_dict(
-                image_id=det["image_id"], category_id=det["category_id"], xyxy=det["bbox"], score=det["score"]
+                image_id=det["image_id"],
+                category_id=det["category_id"],
+                class_idx=det["class_idx"],
+                xyxy=det["bbox"],
+                score=det["score"],
             )
         )
 
@@ -178,6 +187,10 @@ def predict_directory(
     tile_overlap: float = 0.2,
     slice_iou_threshold: float = 0.5,
     max_detections_per_image: int | None = None,
+    rollup: bool = False,
+    rollup_hierarchy_path: Path = Path("hierarchy_map.json"),
+    rollup_primary_threshold: float = 0.5,
+    rollup_threshold: float = 0.6,
 ) -> list[dict[str, Any]]:
     from ultralytics import YOLO
 
@@ -185,6 +198,16 @@ def predict_directory(
     taxonomy = load_taxonomy(taxonomy_path)
     class_idx_to_category_id = taxonomy.class_idx_to_category_id
     filename_to_id = load_image_id_map(annotations_path)
+
+    hierarchy_map = None
+    if rollup:
+        from team_15_detector.rollup import load_hierarchy_map
+
+        if not rollup_hierarchy_path.exists():
+            print(f"WARNING: rollup enabled but {rollup_hierarchy_path} not found. Rollup will be disabled.", file=sys.stderr)
+            rollup = False
+        else:
+            hierarchy_map = load_hierarchy_map(rollup_hierarchy_path)
 
     image_paths = iter_prediction_images(input_dir, filename_to_id)
     if not image_paths:
@@ -215,6 +238,49 @@ def predict_directory(
                 confidence=confidence,
                 class_idx_to_category_id=class_idx_to_category_id,
             )
+
+        if rollup and hierarchy_map is not None:
+            import numpy as np
+
+            from team_15_detector.grouping import group_detections_to_topk
+            from team_15_detector.rollup import taxonomic_rollup, to_coco_records
+
+            # Convert img_predictions to numpy arrays for grouping
+            # Note: img_predictions bbox is currently coco format [x, y, w, h] from format_detection_dict
+            # We need xyxy for grouping.
+            xyxy_list = []
+            scores_list = []
+            labels_list = []
+            valid_preds = []
+            for p in img_predictions:
+                if "class_idx" not in p:
+                    continue
+                x, y, w, h = p["bbox"]
+                xyxy_list.append([x, y, x + w, y + h])
+                scores_list.append(p["score"])
+                labels_list.append(p["class_idx"])
+                valid_preds.append(p)
+
+            if len(valid_preds) > 0:
+                det_topk = group_detections_to_topk(
+                    np.array(xyxy_list, dtype=np.float32),
+                    np.array(scores_list, dtype=np.float32),
+                    np.array(labels_list, dtype=np.int64),
+                    k=10,
+                    iou_threshold=0.85,
+                )
+
+                rolled_up_det = taxonomic_rollup(
+                    det_topk,
+                    hierarchy_map,
+                    class_idx_to_category_id,
+                    primary_threshold=rollup_primary_threshold,
+                    rollup_threshold=rollup_threshold,
+                )
+
+                img_predictions = to_coco_records(rolled_up_det, image_id, class_idx_to_category_id)
+            else:
+                img_predictions = []
 
         if max_detections_per_image is not None and len(img_predictions) > max_detections_per_image:
             print(

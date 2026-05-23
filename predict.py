@@ -86,6 +86,7 @@ def main() -> None:
         help="Safety limit for maximum detections per image",
     )
 
+    # Rollup arguments
     args = parser.parse_args()
 
     if not args.input.is_dir():
@@ -103,6 +104,10 @@ def main() -> None:
         tile_overlap=args.tile_overlap,
         slice_iou_threshold=args.slice_iou_threshold,
         max_detections_per_image=args.max_detections_per_image,
+        rollup=args.rollup,
+        rollup_hierarchy_path=args.rollup_hierarchy,
+        rollup_primary_threshold=args.rollup_primary_threshold,
+        rollup_threshold=args.rollup_threshold,
     )
 
     write_predictions(

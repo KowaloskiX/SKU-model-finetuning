@@ -232,7 +232,7 @@ def predict_directory(
     total = len(image_paths)
     print(
         f"Predicting {total} images "
-        f"(model={model_path}, slicing={slicing}, tile_size={tile_size}, conf={confidence}, imgsz={imgsz}, tta={tta})",
+        f"(model={model_path}, slicing={slicing}, tile_size={tile_size}, conf={confidence}, rollup={rollup})",
         file=sys.stderr,
         flush=True,
     )

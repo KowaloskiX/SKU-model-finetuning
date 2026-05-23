@@ -55,12 +55,18 @@ def format_detection_dict(
     class_idx: int | None = None,
     xyxy: list[float],
     score: float,
-) -> dict[str, Any]:
+) -> dict[str, Any] | None:
     x1, y1, x2, y2 = xyxy
+    bbox = yolo_box_to_coco_bbox(x1, y1, x2, y2)
+    # Reject degenerate boxes (zero width or height after rounding).
+    # YOLO at very low confidence sometimes emits boxes with sub-pixel
+    # width/height which round to 0.0 and would fail submission validation.
+    if bbox[2] <= 0 or bbox[3] <= 0:
+        return None
     out = {
         "image_id": image_id,
         "category_id": category_id,
-        "bbox": yolo_box_to_coco_bbox(x1, y1, x2, y2),
+        "bbox": bbox,
         "score": round(float(score), 4),
     }
     if class_idx is not None:
@@ -190,15 +196,15 @@ def predict_image_sliced(
 
     final_predictions: list[dict[str, Any]] = []
     for det in merged:
-        final_predictions.append(
-            format_detection_dict(
-                image_id=det["image_id"],
-                category_id=det["category_id"],
-                class_idx=det["class_idx"] if include_class_idx else None,
-                xyxy=det["bbox"],
-                score=det["score"],
-            )
+        formatted = format_detection_dict(
+            image_id=det["image_id"],
+            category_id=det["category_id"],
+            class_idx=det["class_idx"] if include_class_idx else None,
+            xyxy=det["bbox"],
+            score=det["score"],
         )
+        if formatted is not None:
+            final_predictions.append(formatted)
 
     return final_predictions
 
@@ -344,16 +350,21 @@ def predict_directory(
                     min_override_margin=crop_refine_override_margin,
                 )
 
-            # Convert xyxy back to COCO [x, y, w, h] and rebuild the records
+            # Convert xyxy back to COCO [x, y, w, h] and rebuild the records,
+            # dropping any that came back degenerate from format_detection_dict.
             img_predictions = [
-                format_detection_dict(
-                    image_id=det["image_id"],
-                    category_id=det["category_id"],
-                    class_idx=det["class_idx"] if rollup else None,
-                    xyxy=det["bbox"],
-                    score=det["score"],
-                )
+                formatted
                 for det in refined
+                if (
+                    formatted := format_detection_dict(
+                        image_id=det["image_id"],
+                        category_id=det["category_id"],
+                        class_idx=det["class_idx"] if rollup else None,
+                        xyxy=det["bbox"],
+                        score=det["score"],
+                    )
+                )
+                is not None
             ]
 
         if rollup and hierarchy_map is not None:

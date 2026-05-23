@@ -17,7 +17,8 @@ def load_taxonomy(path: Path = Path("taxonomy.json")) -> dict[int, int]:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Run object detection and produce COCO-format predictions")
+    parser = argparse.ArgumentParser(
+        description="Run object detection and produce COCO-format predictions")
     parser.add_argument(
         "--input",
         type=Path,
@@ -116,6 +117,31 @@ def main() -> None:
         help="General rollup threshold",
     )
 
+    # Crop-and-reclassify arguments
+    parser.add_argument(
+        "--crop-refine",
+        action="store_true",
+        help="Re-classify each detection by cropping it and running the model again at higher per-object resolution (fine-grained class fix-up).",
+    )
+    parser.add_argument(
+        "--crop-refine-imgsz",
+        type=int,
+        default=640,
+        help="Image size used when re-running the model on each cropped detection (default: 640)",
+    )
+    parser.add_argument(
+        "--crop-refine-only-below-conf",
+        type=float,
+        default=0.50,
+        help="Only refine detections whose original confidence is below this value (default: 0.50). Use 1.01 to refine every detection.",
+    )
+    parser.add_argument(
+        "--crop-refine-override-margin",
+        type=float,
+        default=0.10,
+        help="Minimum confidence improvement required to swap the class label (default: 0.10)",
+    )
+
     args = parser.parse_args()
 
     if not args.input.is_dir():
@@ -138,6 +164,10 @@ def main() -> None:
         rollup_hierarchy_path=args.rollup_hierarchy,
         rollup_primary_threshold=args.rollup_primary_threshold,
         rollup_threshold=args.rollup_threshold,
+        crop_refine=args.crop_refine,
+        crop_refine_imgsz=args.crop_refine_imgsz,
+        crop_refine_only_below_conf=args.crop_refine_only_below_conf,
+        crop_refine_override_margin=args.crop_refine_override_margin,
     )
 
     write_predictions(

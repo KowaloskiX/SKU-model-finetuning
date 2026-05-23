@@ -14,7 +14,7 @@ class TrainConfig:
     data: Path = Path("data/yolo/dataset.yaml")
     model: str = "yolov8n.pt"
     epochs: int = 30
-    imgsz: int = 640
+    imgsz: int = 1536
     batch: int | float = 16
     device: str = "auto"
     project: Path = Path("runs/train")

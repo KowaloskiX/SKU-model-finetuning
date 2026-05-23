@@ -29,7 +29,7 @@ class HierarchicalTrainConfig:
     beta: float = 0.3
     same_super_weight: float = 1.0
     epochs: int = 15
-    imgsz: int = 960
+    imgsz: int = 1536
     batch: int = 8
     lr0: float = 0.001
     device: str = "auto"

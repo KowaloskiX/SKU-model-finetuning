@@ -97,7 +97,7 @@ def predict_image_fullframe(
     device: int | str,
     include_class_idx: bool = False,
 ) -> list[dict[str, Any]]:
-    results = model(str(image_path), conf=confidence, device=device, verbose=False)
+    results = model(str(image_path), conf=confidence, device=device, verbose=False, max_det=2000)
 
     predictions: list[dict[str, Any]] = []
     for result in results:
@@ -144,7 +144,7 @@ def predict_image_sliced(
     for x1, y1, x2, y2 in tiles:
         tile_img = img.crop((x1, y1, x2, y2))
 
-        results = model(tile_img, conf=confidence, device=device, verbose=False)
+        results = model(tile_img, conf=confidence, device=device, verbose=False, max_det=2000)
         for result in results:
             boxes = result.boxes
             if boxes is None:

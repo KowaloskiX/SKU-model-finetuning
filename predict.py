@@ -60,6 +60,65 @@ def main() -> None:
         default=Path("test_images.json"),
         help="Path to test_images.json for image_id mapping (default: test_images.json)",
     )
+    parser.add_argument(
+        "--imgsz",
+        type=int,
+        default=None,
+        help="Inference image size passed to model() (default: None = Ultralytics' default 640). Set to match training imgsz for best results.",
+    )
+    parser.add_argument(
+        "--tta",
+        action=argparse.BooleanOptionalAction,
+        default=False,
+        help="Enable Ultralytics built-in test-time augmentation (multi-scale + hflip). ~3x slower per image.",
+    )
+    parser.add_argument(
+        "--half",
+        action=argparse.BooleanOptionalAction,
+        default=False,
+        help="Run inference in FP16. ~1.5-2x faster on MPS / CUDA with no measurable mAP cost on YOLO.",
+    )
+    parser.add_argument(
+        "--fuse",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help="Call model.fuse() (Conv+BN layer fusion) on each loaded model. ~10-15%% faster. Default: on.",
+    )
+    parser.add_argument(
+        "--model-max-det",
+        type=int,
+        default=300,
+        help="Cap on detections emitted by Ultralytics' internal NMS per image (default: 300). With --confidence near 0 this prevents NMS-time-limit blowups when thousands of low-conf candidates pile up.",
+    )
+
+    # Ensemble arguments
+    parser.add_argument(
+        "--ensemble",
+        type=str,
+        default=None,
+        help="Comma-separated list of additional model weights to ensemble via WBF (e.g. 'a/best.pt,b/best.pt'). The --model flag is always included as the first member.",
+    )
+    parser.add_argument(
+        "--ensemble-iou",
+        type=float,
+        default=0.55,
+        help="IoU threshold used by WBF when fusing ensemble predictions (default: 0.55)",
+    )
+    parser.add_argument(
+        "--ensemble-conf-type",
+        type=str,
+        default="avg",
+        choices=["avg", "max", "box_and_model_avg", "absent_model_aware_avg"],
+        help="WBF score combiner (default: avg)",
+    )
+
+    # DIoU-NMS for slice-merge step
+    parser.add_argument(
+        "--diou-nms",
+        action=argparse.BooleanOptionalAction,
+        default=False,
+        help="Use DIoU-NMS instead of plain IoU-NMS when merging detections across tiles (only meaningful with --slicing).",
+    )
 
     # Slicing arguments
     parser.add_argument(
@@ -151,6 +210,12 @@ def main() -> None:
         print(f"ERROR: {args.input} is not a directory", file=sys.stderr)
         sys.exit(1)
 
+    ensemble_paths = (
+        [p.strip() for p in args.ensemble.split(",") if p.strip()]
+        if args.ensemble
+        else []
+    )
+
     predictions = predict_directory(
         input_dir=args.input,
         model_path=args.model,
@@ -158,10 +223,16 @@ def main() -> None:
         taxonomy_path=args.taxonomy,
         annotations_path=args.annotations,
         device=args.device,
+        imgsz=args.imgsz,
+        tta=args.tta,
+        half=args.half,
+        fuse=args.fuse,
+        model_max_det=args.model_max_det,
         slicing=args.slicing,
         tile_size=args.tile_size,
         tile_overlap=args.tile_overlap,
         slice_iou_threshold=args.slice_iou_threshold,
+        diou_nms=args.diou_nms,
         max_detections_per_image=args.max_detections_per_image,
         rollup=args.rollup,
         rollup_hierarchy_path=args.rollup_hierarchy,
@@ -171,6 +242,9 @@ def main() -> None:
         crop_refine_imgsz=args.crop_refine_imgsz,
         crop_refine_only_below_conf=args.crop_refine_only_below_conf,
         crop_refine_override_margin=args.crop_refine_override_margin,
+        ensemble_paths=ensemble_paths,
+        ensemble_iou=args.ensemble_iou,
+        ensemble_conf_type=args.ensemble_conf_type,
     )
 
     write_predictions(

@@ -65,8 +65,8 @@ def main() -> None:
     parser.add_argument(
         "--slicing",
         action=argparse.BooleanOptionalAction,
-        default=True,
-        help="Enable sliced (tiled) inference (default: on; pass --no-slicing to disable)",
+        default=False,
+        help="Enable sliced (tiled) inference (default: off; empirically hurts mAP on this dataset)",
     )
     parser.add_argument(
         "--tile-size",
@@ -123,8 +123,8 @@ def main() -> None:
     parser.add_argument(
         "--crop-refine",
         action=argparse.BooleanOptionalAction,
-        default=True,
-        help="Re-classify each detection by cropping it and re-running the model (default: on; pass --no-crop-refine to disable).",
+        default=False,
+        help="Re-classify each detection by cropping it and re-running the model (default: off; risks confusing the shelf-trained detector with out-of-distribution single-bottle crops).",
     )
     parser.add_argument(
         "--crop-refine-imgsz",

@@ -34,8 +34,8 @@ def main() -> None:
     parser.add_argument(
         "--model",
         type=str,
-        default="yolov8n.pt",
-        help="Path to YOLO model weights (default: yolov8n.pt pretrained)",
+        default="runs/train/yolo11m-hierarchical-r1/weights/best.pt",
+        help="Path to YOLO model weights (default: yolo11m hierarchical fine-tuned weights)",
     )
     parser.add_argument(
         "--confidence",
@@ -64,8 +64,9 @@ def main() -> None:
     # Slicing arguments
     parser.add_argument(
         "--slicing",
-        action="store_true",
-        help="Enable sliced (tiled) inference",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help="Enable sliced (tiled) inference (default: on; pass --no-slicing to disable)",
     )
     parser.add_argument(
         "--tile-size",
@@ -95,8 +96,9 @@ def main() -> None:
     # Rollup arguments
     parser.add_argument(
         "--rollup",
-        action="store_true",
-        help="Enable hierarchical rollup post-processing",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help="Enable hierarchical rollup post-processing (default: on; pass --no-rollup to disable)",
     )
     parser.add_argument(
         "--rollup-hierarchy",
@@ -120,8 +122,9 @@ def main() -> None:
     # Crop-and-reclassify arguments
     parser.add_argument(
         "--crop-refine",
-        action="store_true",
-        help="Re-classify each detection by cropping it and running the model again at higher per-object resolution (fine-grained class fix-up).",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help="Re-classify each detection by cropping it and re-running the model (default: on; pass --no-crop-refine to disable).",
     )
     parser.add_argument(
         "--crop-refine-imgsz",

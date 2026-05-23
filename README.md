@@ -138,6 +138,7 @@ import subprocess
 repo_dir = Path("/content/team-15-detector")
 token = userdata.get("GITHUB_TOKEN")
 github_repo = "hackology-2026/team-15-detector"
+branch = "yolo-finetuning"
 clean_repo_url = f"https://github.com/{github_repo}.git"
 askpass_path = Path("/tmp/git-askpass-token.sh")
 askpass_path.write_text(
@@ -155,23 +156,46 @@ git_env.update({"GIT_ASKPASS": str(askpass_path), "GIT_TERMINAL_PROMPT": "0"})
 if token:
     git_env["GITHUB_TOKEN"] = token
 
+def run_git(args, cwd=None):
+    result = subprocess.run(
+        ["git", *args],
+        cwd=cwd,
+        env=git_env,
+        text=True,
+        capture_output=True,
+    )
+    if result.returncode != 0:
+        raise RuntimeError(
+            f"git {' '.join(args)} failed with exit {result.returncode}\n"
+            f"stdout:\n{result.stdout}\n"
+            f"stderr:\n{result.stderr}"
+        )
+    return result
+
+if not token:
+    raise RuntimeError("Clone the private repo manually or add a Colab secret named GITHUB_TOKEN")
+
+# Preflight: separates auth errors from a missing branch before clone/fetch.
+run_git(["ls-remote", "--exit-code", "--heads", clean_repo_url, branch])
+
 if repo_dir.exists():
     os.chdir(repo_dir)
-    subprocess.run(["git", "remote", "set-url", "origin", clean_repo_url], check=True)
-    subprocess.run(["git", "pull", "--ff-only"], check=True, env=git_env)
+    run_git(["remote", "set-url", "origin", clean_repo_url])
+    run_git(["fetch", "origin", branch])
+    run_git(["checkout", "-B", branch, f"origin/{branch}"])
 else:
-    if not token:
-        raise RuntimeError("Clone the private repo manually or add a Colab secret named GITHUB_TOKEN")
-    subprocess.run(["git", "clone", clean_repo_url, str(repo_dir)], check=True, env=git_env)
+    run_git(["clone", "--branch", branch, clean_repo_url, str(repo_dir)])
     os.chdir(repo_dir)
 
-subprocess.run(["git", "remote", "set-url", "origin", clean_repo_url], check=True)
+run_git(["remote", "set-url", "origin", clean_repo_url])
 print("cwd:", Path.cwd())
+print("branch:", subprocess.check_output(["git", "branch", "--show-current"], text=True).strip())
+print(run_git(["status", "--short"]).stdout)
 ```
 
 Nie wpisuj tokena bezpośrednio w notebooku i nie commituj notebooka z tokenem. Snippet używa `GIT_ASKPASS`, więc token nie pojawia się w komendzie `git clone` ani w `.git/config`.
 
-Jeśli clone kończy się statusem `128`, najczęstsze przyczyny to: token wygasł, token nie ma dostępu do prywatnego repo, fine-grained token nie obejmuje `hackology-2026/team-15-detector`, brak uprawnień `Contents: Read`, albo organizacja wymaga SSO authorization dla tokena.
+Jeśli clone/fetch kończy się statusem `128`, najczęstsze przyczyny to: token wygasł, token nie ma dostępu do prywatnego repo, fine-grained token nie obejmuje `hackology-2026/team-15-detector`, brak uprawnień `Contents: Read`, organizacja wymaga SSO authorization dla tokena, albo branch `yolo-finetuning` nie istnieje na origin.
 
 ### E2E uruchomienie notebooka
 

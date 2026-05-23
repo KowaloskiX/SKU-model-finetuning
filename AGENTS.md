@@ -25,7 +25,8 @@
 - Prepare YOLO train/val data: `uv run prepare-yolo-dataset --annotations data/train/annotations.json --images data/train/images --taxonomy taxonomy.json --output data/yolo --train-ratio 0.85 --seed 42`.
 - Fine-tune first-pass YOLO: `uv run train-detector --data data/yolo/dataset.yaml --model yolov8n.pt --epochs 30 --imgsz 640 --batch 16 --device auto --seed 42`; `auto` selects CUDA, Apple MPS, then CPU.
 - Evaluate local val split: `uv run evaluate-detector --data data/yolo/dataset.yaml --model runs/train/yolov8n-finetune/weights/best.pt --imgsz 640 --batch 16 --device auto`.
-- Run public-test inference: `uv run predict --input data/public_test/images/ --annotations test_images.json --output submissions/predictions.json`.
+- Run public-test inference (full-frame): `uv run predict --input data/public_test/images/ --annotations test_images.json --output submissions/predictions.json`.
+- Run public-test inference (sliced): `uv run predict --input data/public_test/images/ --annotations test_images.json --output submissions/predictions.json --slicing --tile-size 1024 --tile-overlap 0.2 --confidence 0.15 --slice-iou-threshold 0.5`.
 - Run pre-commit checks: `mise run pre-commit` or `pre-commit run -a`; hooks run `ruff --fix`, `ruff-format`, YAML/JSON checks, and large-file checks.
 - Run all tests when present: `mise run test`; focused tests should use `uv run --all-packages --all-extras pytest tests/<path> -q`.
 

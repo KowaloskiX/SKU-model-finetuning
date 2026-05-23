@@ -38,6 +38,9 @@ class TrainConfig:
     degrees: float = 5.0
     translate: float = 0.1
     scale: float = 0.5
+    cos_lr: bool = True
+    warmup_epochs: int = 5
+    lrf: float = 0.01
     cache: bool = False
 
 
@@ -55,32 +58,50 @@ def main() -> None:
 
 
 def parse_args() -> TrainConfig:
-    parser = argparse.ArgumentParser(description="Fine-tune a YOLO detector on the prepared Hackology dataset")
-    parser.add_argument("--data", type=Path, default=TrainConfig.data, help="YOLO dataset.yaml path from prepare-yolo-dataset")
-    parser.add_argument("--model", default=TrainConfig.model, help="Base model or checkpoint path")
+    parser = argparse.ArgumentParser(
+        description="Fine-tune a YOLO detector on the prepared Hackology dataset")
+    parser.add_argument("--data", type=Path, default=TrainConfig.data,
+                        help="YOLO dataset.yaml path from prepare-yolo-dataset")
+    parser.add_argument("--model", default=TrainConfig.model,
+                        help="Base model or checkpoint path")
     parser.add_argument("--epochs", type=int, default=TrainConfig.epochs)
     parser.add_argument("--imgsz", type=int, default=TrainConfig.imgsz)
     parser.add_argument("--batch", type=int, default=TrainConfig.batch)
-    parser.add_argument("--device", default=TrainConfig.device, help="Ultralytics device: auto, 0, 0,1, mps, or cpu")
+    parser.add_argument("--device", default=TrainConfig.device,
+                        help="Ultralytics device: auto, 0, 0,1, mps, or cpu")
     parser.add_argument("--project", type=Path, default=TrainConfig.project)
     parser.add_argument("--name", default=TrainConfig.name)
     parser.add_argument("--seed", type=int, default=TrainConfig.seed)
     parser.add_argument("--workers", type=int, default=TrainConfig.workers)
     parser.add_argument("--patience", type=int, default=TrainConfig.patience)
-    parser.add_argument("--exist-ok", action="store_true", help="Allow Ultralytics to reuse an existing run directory")
-    parser.add_argument("--non-deterministic", action="store_true", help="Disable deterministic training mode")
-    parser.add_argument("--fliplr", type=float, default=TrainConfig.fliplr, help="Horizontal flip probability (0 disables)")
+    parser.add_argument("--exist-ok", action="store_true",
+                        help="Allow Ultralytics to reuse an existing run directory")
+    parser.add_argument("--non-deterministic", action="store_true",
+                        help="Disable deterministic training mode")
+    parser.add_argument("--fliplr", type=float, default=TrainConfig.fliplr,
+                        help="Horizontal flip probability (0 disables)")
     parser.add_argument("--flipud", type=float, default=TrainConfig.flipud)
     parser.add_argument("--mosaic", type=float, default=TrainConfig.mosaic)
     parser.add_argument("--mixup", type=float, default=TrainConfig.mixup)
-    parser.add_argument("--close-mosaic", type=int, default=TrainConfig.close_mosaic)
+    parser.add_argument("--close-mosaic", type=int,
+                        default=TrainConfig.close_mosaic)
     parser.add_argument("--hsv-h", type=float, default=TrainConfig.hsv_h)
     parser.add_argument("--hsv-s", type=float, default=TrainConfig.hsv_s)
     parser.add_argument("--hsv-v", type=float, default=TrainConfig.hsv_v)
     parser.add_argument("--degrees", type=float, default=TrainConfig.degrees)
-    parser.add_argument("--translate", type=float, default=TrainConfig.translate)
+    parser.add_argument("--translate", type=float,
+                        default=TrainConfig.translate)
     parser.add_argument("--scale", type=float, default=TrainConfig.scale)
-    parser.add_argument("--cache", action="store_true", help="Cache images in RAM (ultralytics cache=True)")
+    parser.add_argument("--cos-lr", action="store_true", default=TrainConfig.cos_lr,
+                        help="Use cosine LR scheduler (default: True)")
+    parser.add_argument("--no-cos-lr", action="store_true",
+                        help="Disable cosine LR scheduler")
+    parser.add_argument("--warmup-epochs", type=int, default=TrainConfig.warmup_epochs,
+                        help="Warmup epochs (default: 5)")
+    parser.add_argument("--lrf", type=float, default=TrainConfig.lrf,
+                        help="Final LR as fraction of lr0 (default: 0.01)")
+    parser.add_argument("--cache", action="store_true",
+                        help="Cache images in RAM (ultralytics cache=True)")
     args = parser.parse_args()
 
     return TrainConfig(
@@ -108,6 +129,9 @@ def parse_args() -> TrainConfig:
         degrees=args.degrees,
         translate=args.translate,
         scale=args.scale,
+        cos_lr=not args.no_cos_lr,
+        warmup_epochs=args.warmup_epochs,
+        lrf=args.lrf,
         cache=args.cache,
     )
 
@@ -120,13 +144,16 @@ def train_model(config: TrainConfig) -> dict[str, Any]:
 
     model = YOLO(config.model)
     train_kwargs = build_train_kwargs(config)
-    print(f"Using training device: {train_kwargs['device']} (requested: {config.device})", file=sys.stderr)
+    print(
+        f"Using training device: {train_kwargs['device']} (requested: {config.device})", file=sys.stderr)
     results = model.train(**train_kwargs)
     save_dir = Path(results.save_dir)
-    metadata = build_training_metadata(config=config, save_dir=save_dir, repo_dir=Path.cwd(), train_kwargs=train_kwargs)
+    metadata = build_training_metadata(
+        config=config, save_dir=save_dir, repo_dir=Path.cwd(), train_kwargs=train_kwargs)
     metadata_path = save_dir / "train_metadata.json"
     metadata["outputs"]["metadata_path"] = str(metadata_path)
-    metadata_path.write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
+    metadata_path.write_text(json.dumps(
+        metadata, indent=2) + "\n", encoding="utf-8")
     return metadata
 
 
@@ -155,6 +182,9 @@ def build_train_kwargs(config: TrainConfig, *, device_info: DeviceInfo | None = 
         "degrees": config.degrees,
         "translate": config.translate,
         "scale": config.scale,
+        "cos_lr": config.cos_lr,
+        "warmup_epochs": config.warmup_epochs,
+        "lrf": config.lrf,
         "cache": config.cache,
     }
 
@@ -179,7 +209,8 @@ def resolve_device(device: str, *, device_info: DeviceInfo | None = None) -> int
         return "cpu"
     if normalized == "mps":
         if not info.mps_available:
-            raise ValueError("device=mps requested, but PyTorch MPS is not available")
+            raise ValueError(
+                "device=mps requested, but PyTorch MPS is not available")
         return "mps"
 
     if stripped.isdigit():
@@ -190,7 +221,8 @@ def resolve_device(device: str, *, device_info: DeviceInfo | None = None) -> int
             return "mps"
         if device_index == 0:
             return "cpu"
-        raise ValueError(f"device={stripped} requested, but only {info.cuda_device_count} CUDA device(s) are available")
+        raise ValueError(
+            f"device={stripped} requested, but only {info.cuda_device_count} CUDA device(s) are available")
     return stripped
 
 
@@ -203,7 +235,8 @@ def detect_device_info() -> DeviceInfo:
     cuda_available = bool(torch.cuda.is_available())
     cuda_device_count = int(torch.cuda.device_count()) if cuda_available else 0
     mps_backend = getattr(torch.backends, "mps", None)
-    mps_available = bool(mps_backend is not None and mps_backend.is_available())
+    mps_available = bool(
+        mps_backend is not None and mps_backend.is_available())
     return DeviceInfo(cuda_available=cuda_available, cuda_device_count=cuda_device_count, mps_available=mps_available)
 
 

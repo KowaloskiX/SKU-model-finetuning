@@ -179,6 +179,7 @@ def predict_directory(
     slice_iou_threshold: float = 0.5,
     max_detections_per_image: int | None = None,
 ) -> list[dict[str, Any]]:
+    from tqdm import tqdm
     from ultralytics import YOLO
 
     model = YOLO(model_path)
@@ -188,12 +189,11 @@ def predict_directory(
 
     image_paths = iter_prediction_images(input_dir, filename_to_id)
     if not image_paths:
-        print(f"WARNING: No prediction images found in {input_dir}", file=sys.stderr)
         return []
 
     predictions: list[dict[str, Any]] = []
 
-    for image_path in image_paths:
+    for image_path in tqdm(image_paths, desc="Detecting products", unit="img"):
         image_id = filename_to_id[image_path.name]
 
         if slicing:

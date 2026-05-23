@@ -78,3 +78,4 @@ data/raw/*.bak
 # Optional: uncomment if raw/processed data should NOT be committed
 data
 test-submissions
+**/test_predictions.json

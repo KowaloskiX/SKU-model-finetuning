@@ -1,26 +1,38 @@
 # AGENTS.md
 
-## Current Repo State
-- This is a minimal Python scaffold: `src/` only contains `.keep`; there is no `README.md`, `uv.lock`, `predict.py`, test suite, data, or model weights yet.
-- Executable config currently targets Python 3.12 (`.mise.toml`, `.python-version`, `ruff.toml`, `pyproject.toml`), but hackathon private evaluation is Python 3.11; reconcile this before final submission instead of assuming compatibility.
+## Goal
+- This repo is for Hackology II product detection on shelf images; optimize valid COCO detections for `mAP@0.5`, not production app features.
+- Private evaluation runs on Python 3.11, CUDA 12.x, NVIDIA T4 16 GB VRAM, with a 30 minute timeout including install, weight download, and inference.
 
-## Tooling
-- Use `mise run install` for `uv sync`; `mise run install-dev` maps to `uv sync --all-packages --all-extras`.
-- CI runs only `mise run pre-commit`, which is `pre-commit run -a`.
-- `mise run test` runs `uv run --all-packages --all-extras pytest -q`, but `pytest` is not declared and no tests exist yet.
-- Ruff uses line length 127, double quotes, Python 3.12 target, and pre-commit runs `ruff --fix` before `ruff-format`.
+## Runtime Contract
+- Keep the solution reproducible with `uv sync` from committed `uv.lock`; update `uv.lock` in the same change as dependency edits.
+- Required CLI is `uv run predict --input <image_dir> --annotations test_images.json --output predictions.json`; `predict.py` also defaults `--annotations` to root `test_images.json`.
+- `predictions.json` must be a COCO detection JSON array with `image_id`, `category_id`, `bbox` as `[x, y, width, height]`, and `score`.
+- Generate predictions only for images listed in the annotations file; unknown `image_id` values are rejected by evaluation.
+- `category_id` values must come from `taxonomy.json`; do not submit raw model class indexes unless they have been mapped.
+- The GitHub submission workflow only watches `submissions/*.json` and dispatches `submissions/predictions.json`; file size limit is 50 MB, with 5 submissions/hour and 30 total.
 
-## Hackathon Contract
-- Final inference entrypoint must be `python predict.py --input <dir> --output predictions.json`.
-- Final reproducibility command must work without manual steps: `uv sync --locked && uv run python predict.py --input <dir> --output predictions.json`; add/update `uv.lock` when dependencies are introduced.
-- `predictions.json` must be COCO detection format: a JSON array of records with `image_id`, valid `category_id`, `bbox` as `[x, y, width, height]`, and `score`.
-- `image_id` values must match images from the input test directory, and `category_id` values must come from `taxonomy.json`.
-- Private evaluation runs on Python 3.11, CUDA 12.x, a 16 GB VRAM GPU, internet access, and a 30 minute timeout covering dependency install, weight download, and inference.
-- Model weights may live in the repo if under 100 MB; larger weights should be downloaded automatically by `predict.py` from a stable public URL such as Hugging Face Hub.
-- Required submission artifacts include `README.md`, `pyproject.toml`, `uv.lock`, `predict.py`, model weights or automatic download, `predictions.json`, and a 5-7 slide PDF/PPTX presentation.
-- README must document the approach, tradeoffs, external data and licenses, paid API/cloud use, AI tooling if used in the pipeline, metrics, and error/limitation analysis.
+## Current Wiring
+- `predict.py` is the real entrypoint and current YOLOv8 baseline; it loads `yolov8n.pt`, maps filenames via `test_images.json`, and maps categories through `taxonomy.json`.
+- `download_data.sh` creates `data/`, downloads `data/dataset.zip`, verifies `checksums.sha256`, extracts `data/train/` and `data/public_test/`, then copies root `test_images.json` to `data/test_images.json`.
+- Training annotations live at `data/train/annotations.json`; train images are mixed in `data/train/images/` and source is recorded as `images[*].source_dataset`.
+- Synthetic training sources are `SIDG_TRAIN` and `SIDG_SYNTH_TRAIN`; document any source filtering in `README.md`.
+- `.gitignore` ignores `data` and `test-submissions`; do not commit downloaded datasets, generated local predictions, caches, or large experiment artifacts.
 
-## Data And Safety
-- Task scope is product detection on shelf images using the provided taxonomy; do not spend effort on production admin panels or external system integrations.
-- Do not attempt to access hidden private test data or publish competition data without permission.
-- Current `.gitignore` does not broadly ignore image files, COCO JSON files, or model weight files; check carefully before adding data or weights.
+## Commands
+- Install runtime deps: `uv sync` or `mise run install`.
+- Install dev deps: `uv sync --all-packages --all-extras` or `mise run install-dev`.
+- Run public-test inference: `uv run predict --input data/public_test/images/ --annotations test_images.json --output submissions/predictions.json`.
+- Run pre-commit checks: `mise run pre-commit` or `pre-commit run -a`; hooks run `ruff --fix`, `ruff-format`, YAML/JSON checks, and large-file checks.
+- Run all tests when present: `mise run test`; focused tests should use `uv run --all-packages --all-extras pytest tests/<path> -q`.
+
+## Project Structure
+- Keep `predict.py` as a thin, stable CLI shim; do not break its flags when refactoring internals.
+- Put reusable implementation under `src/team_15_detector/` once logic grows beyond the baseline, and update `pyproject.toml` packaging/script config in the same change.
+- Mirror production modules with `tests/` for validation helpers, category mapping, COCO output formatting, and CLI argument behavior.
+- Keep notebooks in `notebooks/` for EDA/training only; production inference must run without notebook state or manual steps.
+- Keep generated outputs under `submissions/` only when intentionally submitting; use `test-submissions/` or ignored local files for experiments.
+
+## Tooling Quirks
+- Ruff uses line length 127 and double quotes; pre-commit may modify files via `ruff --fix` before formatting.
+- If model weights exceed normal GitHub/pre-commit limits, make `predict.py` download them automatically from a stable public URL and count that time against the 30 minute budget.

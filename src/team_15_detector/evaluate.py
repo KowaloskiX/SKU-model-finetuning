@@ -13,12 +13,12 @@ from team_15_detector.train import get_git_commit, load_split_summary, resolve_d
 @dataclass(frozen=True)
 class EvalConfig:
     data: Path = Path("data/yolo/dataset.yaml")
-    model: str = "runs/train/yolov8n-finetune/weights/best.pt"
-    imgsz: int = 640
-    batch: int = 16
+    model: str = "runs/train/yolov8s-finetune/weights/best.pt"
+    imgsz: int = 1280
+    batch: int = 8
     device: str = "auto"
     project: Path = Path("runs/val")
-    name: str = "yolov8n-finetune-val"
+    name: str = "yolov8s-finetune-val"
     split: str = "val"
     workers: int = 8
     exist_ok: bool = False

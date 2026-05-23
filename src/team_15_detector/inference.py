@@ -82,8 +82,17 @@ def predict_image_fullframe(
     image_id: int,
     confidence: float,
     class_idx_to_category_id: dict[int, int],
+    *,
+    imgsz: int | None = None,
+    iou: float | None = None,
+    tta: bool = False,
 ) -> list[dict[str, Any]]:
-    results = model(str(image_path), conf=confidence, verbose=False)
+    kwargs: dict[str, Any] = {"conf": confidence, "verbose": False, "augment": tta}
+    if imgsz is not None:
+        kwargs["imgsz"] = imgsz
+    if iou is not None:
+        kwargs["iou"] = iou
+    results = model(str(image_path), **kwargs)
 
     predictions: list[dict[str, Any]] = []
     for result in results:
@@ -112,6 +121,10 @@ def predict_image_sliced(
     tile_size: int,
     tile_overlap: float,
     slice_iou_threshold: float,
+    *,
+    imgsz: int | None = None,
+    iou: float | None = None,
+    tta: bool = False,
 ) -> list[dict[str, Any]]:
     try:
         img = Image.open(image_path)
@@ -123,11 +136,17 @@ def predict_image_sliced(
     image_w, image_h = img.size
     tiles = generate_tiles(image_w, image_h, tile_size, tile_overlap)
 
+    tile_kwargs: dict[str, Any] = {"conf": confidence, "verbose": False, "augment": tta}
+    if imgsz is not None:
+        tile_kwargs["imgsz"] = imgsz
+    if iou is not None:
+        tile_kwargs["iou"] = iou
+
     all_tile_detections: list[dict[str, Any]] = []
     for x1, y1, x2, y2 in tiles:
         tile_img = img.crop((x1, y1, x2, y2))
 
-        results = model(tile_img, conf=confidence, verbose=False)
+        results = model(tile_img, **tile_kwargs)
         for result in results:
             boxes = result.boxes
             if boxes is None:
@@ -169,8 +188,8 @@ def predict_image_sliced(
 
 def predict_directory(
     input_dir: Path,
-    model_path: str = "yolov8n.pt",
-    confidence: float = 0.25,
+    model_path: str = "yolov8s.pt",
+    confidence: float = 0.05,
     taxonomy_path: Path = Path("taxonomy.json"),
     annotations_path: Path = Path("test_images.json"),
     slicing: bool = False,
@@ -178,6 +197,9 @@ def predict_directory(
     tile_overlap: float = 0.2,
     slice_iou_threshold: float = 0.5,
     max_detections_per_image: int | None = None,
+    imgsz: int | None = 1280,
+    iou: float = 0.6,
+    tta: bool = False,
 ) -> list[dict[str, Any]]:
     from ultralytics import YOLO
 
@@ -206,6 +228,9 @@ def predict_directory(
                 tile_size=tile_size,
                 tile_overlap=tile_overlap,
                 slice_iou_threshold=slice_iou_threshold,
+                imgsz=imgsz,
+                iou=iou,
+                tta=tta,
             )
         else:
             img_predictions = predict_image_fullframe(
@@ -214,6 +239,9 @@ def predict_directory(
                 image_id=image_id,
                 confidence=confidence,
                 class_idx_to_category_id=class_idx_to_category_id,
+                imgsz=imgsz,
+                iou=iou,
+                tta=tta,
             )
 
         if max_detections_per_image is not None and len(img_predictions) > max_detections_per_image:

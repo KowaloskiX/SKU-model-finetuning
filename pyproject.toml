@@ -14,6 +14,10 @@ predict = "predict:main"
 prepare-yolo-dataset = "team_15_detector.yolo_dataset:main"
 train-detector = "team_15_detector.train:main"
 evaluate-detector = "team_15_detector.evaluate:main"
+strategy-b-prepare-dataset = "team_15_detector.strategy_b.prepare_dataset:main"
+strategy-b-train-detector = "team_15_detector.strategy_b.train_detector:main"
+strategy-b-build-gallery = "team_15_detector.strategy_b.gallery:main"
+strategy-b-predict = "team_15_detector.strategy_b.predict:main"
 
 [build-system]
 requires = ["hatchling"]

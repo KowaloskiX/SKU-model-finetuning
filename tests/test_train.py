@@ -45,6 +45,18 @@ def test_build_train_kwargs_matches_ultralytics_parameters():
         "patience": 5,
         "exist_ok": True,
         "deterministic": False,
+        "fliplr": TrainConfig.fliplr,
+        "flipud": TrainConfig.flipud,
+        "mosaic": TrainConfig.mosaic,
+        "mixup": TrainConfig.mixup,
+        "close_mosaic": TrainConfig.close_mosaic,
+        "hsv_h": TrainConfig.hsv_h,
+        "hsv_s": TrainConfig.hsv_s,
+        "hsv_v": TrainConfig.hsv_v,
+        "degrees": TrainConfig.degrees,
+        "translate": TrainConfig.translate,
+        "scale": TrainConfig.scale,
+        "cache": TrainConfig.cache,
     }
 
 

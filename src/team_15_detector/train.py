@@ -12,18 +12,33 @@ from typing import Any
 @dataclass(frozen=True)
 class TrainConfig:
     data: Path = Path("data/yolo/dataset.yaml")
-    model: str = "yolov8n.pt"
+    model: str = "yolov8s.pt"
     epochs: int = 30
-    imgsz: int = 640
-    batch: int = 16
+    imgsz: int = 1280
+    batch: int = 8
     device: str = "auto"
     project: Path = Path("runs/train")
-    name: str = "yolov8n-finetune"
+    name: str = "yolov8s-finetune"
     seed: int = 42
     workers: int = 8
     patience: int = 20
     exist_ok: bool = False
     deterministic: bool = True
+    # Augmentation overrides — leaderboard test set is real photos, bottle labels are
+    # not left-right symmetric, so we disable horizontal flip and add modest mixup +
+    # close mosaic for the last epochs (standard YOLO trick).
+    fliplr: float = 0.0
+    flipud: float = 0.0
+    mosaic: float = 1.0
+    mixup: float = 0.1
+    close_mosaic: int = 10
+    hsv_h: float = 0.015
+    hsv_s: float = 0.7
+    hsv_v: float = 0.4
+    degrees: float = 5.0
+    translate: float = 0.1
+    scale: float = 0.5
+    cache: bool = False
 
 
 @dataclass(frozen=True)
@@ -54,6 +69,18 @@ def parse_args() -> TrainConfig:
     parser.add_argument("--patience", type=int, default=TrainConfig.patience)
     parser.add_argument("--exist-ok", action="store_true", help="Allow Ultralytics to reuse an existing run directory")
     parser.add_argument("--non-deterministic", action="store_true", help="Disable deterministic training mode")
+    parser.add_argument("--fliplr", type=float, default=TrainConfig.fliplr, help="Horizontal flip probability (0 disables)")
+    parser.add_argument("--flipud", type=float, default=TrainConfig.flipud)
+    parser.add_argument("--mosaic", type=float, default=TrainConfig.mosaic)
+    parser.add_argument("--mixup", type=float, default=TrainConfig.mixup)
+    parser.add_argument("--close-mosaic", type=int, default=TrainConfig.close_mosaic)
+    parser.add_argument("--hsv-h", type=float, default=TrainConfig.hsv_h)
+    parser.add_argument("--hsv-s", type=float, default=TrainConfig.hsv_s)
+    parser.add_argument("--hsv-v", type=float, default=TrainConfig.hsv_v)
+    parser.add_argument("--degrees", type=float, default=TrainConfig.degrees)
+    parser.add_argument("--translate", type=float, default=TrainConfig.translate)
+    parser.add_argument("--scale", type=float, default=TrainConfig.scale)
+    parser.add_argument("--cache", action="store_true", help="Cache images in RAM (ultralytics cache=True)")
     args = parser.parse_args()
 
     return TrainConfig(
@@ -70,6 +97,18 @@ def parse_args() -> TrainConfig:
         patience=args.patience,
         exist_ok=args.exist_ok,
         deterministic=not args.non_deterministic,
+        fliplr=args.fliplr,
+        flipud=args.flipud,
+        mosaic=args.mosaic,
+        mixup=args.mixup,
+        close_mosaic=args.close_mosaic,
+        hsv_h=args.hsv_h,
+        hsv_s=args.hsv_s,
+        hsv_v=args.hsv_v,
+        degrees=args.degrees,
+        translate=args.translate,
+        scale=args.scale,
+        cache=args.cache,
     )
 
 
@@ -105,6 +144,18 @@ def build_train_kwargs(config: TrainConfig, *, device_info: DeviceInfo | None = 
         "patience": config.patience,
         "exist_ok": config.exist_ok,
         "deterministic": config.deterministic,
+        "fliplr": config.fliplr,
+        "flipud": config.flipud,
+        "mosaic": config.mosaic,
+        "mixup": config.mixup,
+        "close_mosaic": config.close_mosaic,
+        "hsv_h": config.hsv_h,
+        "hsv_s": config.hsv_s,
+        "hsv_v": config.hsv_v,
+        "degrees": config.degrees,
+        "translate": config.translate,
+        "scale": config.scale,
+        "cache": config.cache,
     }
 
 

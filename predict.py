@@ -33,14 +33,31 @@ def main() -> None:
     parser.add_argument(
         "--model",
         type=str,
-        default="yolov8n.pt",
-        help="Path to YOLO model weights (default: yolov8n.pt pretrained)",
+        default="yolov8s.pt",
+        help="Path to YOLO model weights (default: yolov8s.pt pretrained)",
     )
     parser.add_argument(
         "--confidence",
         type=float,
-        default=0.25,
-        help="Minimum confidence threshold (default: 0.25)",
+        default=0.05,
+        help="Minimum confidence threshold (default: 0.05; lower is better for mAP)",
+    )
+    parser.add_argument(
+        "--imgsz",
+        type=int,
+        default=1280,
+        help="Inference image size (default: 1280)",
+    )
+    parser.add_argument(
+        "--iou",
+        type=float,
+        default=0.6,
+        help="IoU threshold for NMS (default: 0.6)",
+    )
+    parser.add_argument(
+        "--tta",
+        action="store_true",
+        help="Enable test-time augmentation (multi-scale + flip; +1-2 mAP, slower)",
     )
     parser.add_argument(
         "--taxonomy",
@@ -103,6 +120,9 @@ def main() -> None:
         tile_overlap=args.tile_overlap,
         slice_iou_threshold=args.slice_iou_threshold,
         max_detections_per_image=args.max_detections_per_image,
+        imgsz=args.imgsz,
+        iou=args.iou,
+        tta=args.tta,
     )
 
     write_predictions(

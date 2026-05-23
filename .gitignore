@@ -79,3 +79,4 @@ data/raw/*.bak
 data
 test-submissions
 **/test_predictions.json
+hf-artifacts

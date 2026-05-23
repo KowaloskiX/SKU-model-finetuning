@@ -15,7 +15,7 @@ class TrainConfig:
     model: str = "yolov8n.pt"
     epochs: int = 30
     imgsz: int = 640
-    batch: int = 16
+    batch: int | float = 16
     device: str = "auto"
     project: Path = Path("runs/train")
     name: str = "yolov8n-finetune"
@@ -45,7 +45,7 @@ def parse_args() -> TrainConfig:
     parser.add_argument("--model", default=TrainConfig.model, help="Base model or checkpoint path")
     parser.add_argument("--epochs", type=int, default=TrainConfig.epochs)
     parser.add_argument("--imgsz", type=int, default=TrainConfig.imgsz)
-    parser.add_argument("--batch", type=int, default=TrainConfig.batch)
+    parser.add_argument("--batch", type=parse_batch_value, default=TrainConfig.batch)
     parser.add_argument("--device", default=TrainConfig.device, help="Ultralytics device: auto, 0, 0,1, mps, or cpu")
     parser.add_argument("--project", type=Path, default=TrainConfig.project)
     parser.add_argument("--name", default=TrainConfig.name)
@@ -106,6 +106,13 @@ def build_train_kwargs(config: TrainConfig, *, device_info: DeviceInfo | None = 
         "exist_ok": config.exist_ok,
         "deterministic": config.deterministic,
     }
+
+
+def parse_batch_value(value: str) -> int | float:
+    parsed = float(value)
+    if parsed.is_integer():
+        return int(parsed)
+    return parsed
 
 
 def normalize_device(device: str) -> int | str:

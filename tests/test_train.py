@@ -9,6 +9,7 @@ from team_15_detector.train import (
     build_train_kwargs,
     build_training_metadata,
     load_split_summary,
+    parse_batch_value,
     resolve_device,
 )
 
@@ -46,6 +47,12 @@ def test_build_train_kwargs_matches_ultralytics_parameters():
         "exist_ok": True,
         "deterministic": False,
     }
+
+
+def test_parse_batch_value_accepts_int_and_fractional_autobatch_values():
+    assert parse_batch_value("16") == 16
+    assert parse_batch_value("-1") == -1
+    assert parse_batch_value("0.8") == 0.8
 
 
 def test_resolve_device_prefers_available_accelerators_and_preserves_explicit_cpu():

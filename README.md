@@ -117,6 +117,77 @@ Twój kod zostanie uruchomiony w następującym środowisku:
 - Jeśli model pobiera wagi z sieci, czas pobierania wlicza się w 30-minutowy timeout
 - Testuj lokalnie: `uv run predict --input data/ --output test.json`
 
+## Trening na Hugging Face Jobs
+
+Preferowany workflow dla Phase 3: trenuj model na prywatnym Hugging Face Jobs,
+a ewaluację, generowanie `submissions/predictions.json` i submit wykonuj lokalnie.
+
+Pełny runbook jest w `docs/huggingface-jobs-training.md`.
+
+Wymagania prywatności:
+- zdefiniuj `HF_DATASET_REPO` jako prywatne repo dataset/artifact, np. `<twoj_user>/<twoj_dataset>`
+- wszystkie HF datasety/repozytoria muszą być prywatne
+- nie uploaduj `submissions/predictions.json` na HF
+
+Utwórz prywatne repo datasetu, jeśli jeszcze nie istnieje:
+
+```bash
+hf repo create $HF_DATASET_REPO --type dataset --private
+```
+
+Upload snapshotu kodu wykonaj przed każdym jobem, jeśli zmienił się kod treningowy:
+
+```bash
+hf upload $HF_DATASET_REPO src/ src/ --repo-type dataset --private
+hf upload $HF_DATASET_REPO scripts/ scripts/ --repo-type dataset --private
+hf upload $HF_DATASET_REPO predict.py predict.py --repo-type dataset --private
+hf upload $HF_DATASET_REPO pyproject.toml pyproject.toml --repo-type dataset --private
+hf upload $HF_DATASET_REPO uv.lock uv.lock --repo-type dataset --private
+hf upload $HF_DATASET_REPO taxonomy.json taxonomy.json --repo-type dataset --private
+hf upload $HF_DATASET_REPO download_data.sh download_data.sh --repo-type dataset --private
+hf upload $HF_DATASET_REPO checksums.sha256 checksums.sha256 --repo-type dataset --private
+hf upload $HF_DATASET_REPO test_images.json test_images.json --repo-type dataset --private
+```
+
+To ważne: HF Job uruchamia helper `scripts/hf_train_job.py`, a helper pobiera resztę kodu z prywatnego `$HF_DATASET_REPO`. Jeśli nie zrobisz uploadu po zmianie helpera, job będzie działał na starej wersji.
+
+Upload danych wykonuj przez resumowalny large-folder uploader. Zwykłe `hf upload data/ ...`
+może zakończyć się błędem `504 Gateway Time-out` przy dużej liczbie plików.
+
+```bash
+hf upload-large-folder $HF_DATASET_REPO . \
+  --repo-type dataset \
+  --private \
+  --include "data/**" \
+  --exclude "**/.DS_Store" \
+  --exclude "**/__MACOSX/**" \
+  --num-workers 8
+```
+
+Startowy job treningowy:
+
+```bash
+hf jobs uv run scripts/hf_train_job.py \
+  --flavor t4-small \
+  --secrets HF_TOKEN \
+  --env HF_DATASET_REPO=$HF_DATASET_REPO \
+  --timeout 4h \
+  -d -- \
+  --data-source auto \
+  --run-name yolov8n-hf-phase3 \
+  --model yolov8n.pt \
+  --epochs 30 \
+  --imgsz 640 \
+  --batch 16 \
+  --device 0 \
+  --torch-index-url https://download.pytorch.org/whl/cu128 \
+  --seed 42
+```
+
+Helper po `uv sync` wymusza koła PyTorch CUDA 12.8, żeby nie użyć przypadkiem CUDA 13 wheeli niezgodnych ze sterownikiem HF. Potem sprawdza CUDA przed treningiem i domyślnie przerywa job, jeśli GPU nie jest widoczne. `--allow-cpu` używaj tylko do debugowania.
+
+W `hf jobs stats` patrz głównie na `GPU UTIL %`, nie na `GPU MEM %`. Jeśli `GPU UTIL %` jest wysokie (np. `85-100%`), trening faktycznie używa GPU. Niskie `GPU MEM %` oznacza tylko, że model/batch/imgsz nie wypełniają VRAM. Żeby zwiększyć throughput albo wykorzystanie VRAM, zwiększ `--batch` (np. `24`, `32`) albo użyj `--batch 0.8` dla memory-targeted autobatch.
+
 ## Trening w Google Colab
 
 Nie masz GPU? Trenuj w Google Colab na T4. Aktualny notebook E2E to

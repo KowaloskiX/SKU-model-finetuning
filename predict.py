@@ -17,7 +17,8 @@ def load_taxonomy(path: Path = Path("taxonomy.json")) -> dict[int, int]:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Run object detection and produce COCO-format predictions")
+    parser = argparse.ArgumentParser(
+        description="Run object detection and produce COCO-format predictions")
     parser.add_argument(
         "--input",
         type=Path,
@@ -33,14 +34,14 @@ def main() -> None:
     parser.add_argument(
         "--model",
         type=str,
-        default="yolov8n.pt",
-        help="Path to YOLO model weights (default: yolov8n.pt pretrained)",
+        default="runs/train/yolo11m-hierarchical-r1/weights/best.pt",
+        help="Path to YOLO model weights (default: yolo11m hierarchical fine-tuned weights)",
     )
     parser.add_argument(
         "--confidence",
         type=float,
-        default=0.25,
-        help="Minimum confidence threshold (default: 0.25)",
+        default=0.001,
+        help="Minimum confidence threshold (default: 0.001). mAP rewards recall, so keep this very low and let the evaluation sweep handle precision/recall trade-off.",
     )
     parser.add_argument(
         "--device",
@@ -63,8 +64,9 @@ def main() -> None:
     # Slicing arguments
     parser.add_argument(
         "--slicing",
-        action="store_true",
-        help="Enable sliced (tiled) inference",
+        action=argparse.BooleanOptionalAction,
+        default=False,
+        help="Enable sliced (tiled) inference (default: off; empirically hurts mAP on this dataset)",
     )
     parser.add_argument(
         "--tile-size",
@@ -87,15 +89,16 @@ def main() -> None:
     parser.add_argument(
         "--max-detections-per-image",
         type=int,
-        default=None,
-        help="Safety limit for maximum detections per image",
+        default=300,
+        help="Cap on detections per image (default: 300). With low --confidence, the model can emit thousands per image; this keeps the JSON under the submission size limit while still being far above any realistic recall floor.",
     )
 
     # Rollup arguments
     parser.add_argument(
         "--rollup",
-        action="store_true",
-        help="Enable hierarchical rollup post-processing",
+        action=argparse.BooleanOptionalAction,
+        default=False,
+        help="Enable hierarchical rollup post-processing (default: off; flip to verify it actually helps on this dataset)",
     )
     parser.add_argument(
         "--rollup-hierarchy",
@@ -114,6 +117,32 @@ def main() -> None:
         type=float,
         default=0.6,
         help="General rollup threshold",
+    )
+
+    # Crop-and-reclassify arguments
+    parser.add_argument(
+        "--crop-refine",
+        action=argparse.BooleanOptionalAction,
+        default=False,
+        help="Re-classify each detection by cropping it and re-running the model (default: off; risks confusing the shelf-trained detector with out-of-distribution single-bottle crops).",
+    )
+    parser.add_argument(
+        "--crop-refine-imgsz",
+        type=int,
+        default=640,
+        help="Image size used when re-running the model on each cropped detection (default: 640)",
+    )
+    parser.add_argument(
+        "--crop-refine-only-below-conf",
+        type=float,
+        default=0.50,
+        help="Only refine detections whose original confidence is below this value (default: 0.50). Use 1.01 to refine every detection.",
+    )
+    parser.add_argument(
+        "--crop-refine-override-margin",
+        type=float,
+        default=0.10,
+        help="Minimum confidence improvement required to swap the class label (default: 0.10)",
     )
 
     args = parser.parse_args()
@@ -138,6 +167,10 @@ def main() -> None:
         rollup_hierarchy_path=args.rollup_hierarchy,
         rollup_primary_threshold=args.rollup_primary_threshold,
         rollup_threshold=args.rollup_threshold,
+        crop_refine=args.crop_refine,
+        crop_refine_imgsz=args.crop_refine_imgsz,
+        crop_refine_only_below_conf=args.crop_refine_only_below_conf,
+        crop_refine_override_margin=args.crop_refine_override_margin,
     )
 
     write_predictions(

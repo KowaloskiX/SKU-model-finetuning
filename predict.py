@@ -40,8 +40,8 @@ def main() -> None:
     parser.add_argument(
         "--confidence",
         type=float,
-        default=0.25,
-        help="Minimum confidence threshold (default: 0.25)",
+        default=0.001,
+        help="Minimum confidence threshold (default: 0.001). mAP rewards recall, so keep this very low and let the evaluation sweep handle precision/recall trade-off.",
     )
     parser.add_argument(
         "--device",
@@ -89,8 +89,8 @@ def main() -> None:
     parser.add_argument(
         "--max-detections-per-image",
         type=int,
-        default=None,
-        help="Safety limit for maximum detections per image",
+        default=300,
+        help="Cap on detections per image (default: 300). With low --confidence, the model can emit thousands per image; this keeps the JSON under the submission size limit while still being far above any realistic recall floor.",
     )
 
     # Rollup arguments

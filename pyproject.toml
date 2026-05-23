@@ -12,6 +12,8 @@ dependencies = [
 [project.scripts]
 predict = "predict:main"
 prepare-yolo-dataset = "team_15_detector.yolo_dataset:main"
+train-detector = "team_15_detector.train:main"
+evaluate-detector = "team_15_detector.evaluate:main"
 
 [build-system]
 requires = ["hatchling"]

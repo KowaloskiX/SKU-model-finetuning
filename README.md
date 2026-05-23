@@ -119,14 +119,74 @@ Twój kod zostanie uruchomiony w następującym środowisku:
 
 ## Trening w Google Colab
 
-Nie masz GPU? Możesz trenować w Google Colab (darmowe T4 — identyczne jak środowisko ewaluacji).
+Nie masz GPU? Trenuj w Google Colab na T4. Aktualny notebook E2E to
+`notebooks/03_finetune_evaluate_colab.ipynb` i używa tych samych komend CLI co repo:
+`prepare-yolo-dataset`, `train-detector`, `evaluate-detector` i `predict`.
 
-1. Otwórz `notebooks/02_train_colab.ipynb` w Colab:
-   - Pobierz plik z repo → [colab.research.google.com](https://colab.research.google.com/) → File → Upload notebook
-2. Ustaw runtime na GPU: Runtime → Change runtime type → T4 GPU
-3. Postępuj zgodnie z instrukcjami w notebooku
+Repo jest prywatne, więc najpierw sklonuj je ręcznie w Colabie. Najprostsza ścieżka:
 
-Notebook przeprowadzi Cię przez: setup → pobranie danych → fine-tuning YOLOv8 → submission.
+1. W GitHub utwórz fine-grained personal access token z dostępem do tego repo.
+2. W Colab wejdź w Secrets i dodaj sekret `GITHUB_TOKEN`.
+3. W pierwszej komórce roboczej Colaba uruchom:
+
+```python
+from google.colab import userdata
+from pathlib import Path
+import os
+import subprocess
+
+repo_dir = Path("/content/team-15-detector")
+token = userdata.get("GITHUB_TOKEN")
+github_repo = "hackology-2026/team-15-detector"
+clean_repo_url = f"https://github.com/{github_repo}.git"
+askpass_path = Path("/tmp/git-askpass-token.sh")
+askpass_path.write_text(
+    '#!/bin/sh\n'
+    'case "$1" in\n'
+    '  *Username*) printf "%s\\n" x-access-token ;;\n'
+    '  *Password*) printf "%s\\n" "$GITHUB_TOKEN" ;;\n'
+    '  *) printf "\\n" ;;\n'
+    'esac\n',
+    encoding="utf-8",
+)
+askpass_path.chmod(0o700)
+git_env = os.environ.copy()
+git_env.update({"GIT_ASKPASS": str(askpass_path), "GIT_TERMINAL_PROMPT": "0"})
+if token:
+    git_env["GITHUB_TOKEN"] = token
+
+if repo_dir.exists():
+    os.chdir(repo_dir)
+    subprocess.run(["git", "remote", "set-url", "origin", clean_repo_url], check=True)
+    subprocess.run(["git", "pull", "--ff-only"], check=True, env=git_env)
+else:
+    if not token:
+        raise RuntimeError("Clone the private repo manually or add a Colab secret named GITHUB_TOKEN")
+    subprocess.run(["git", "clone", clean_repo_url, str(repo_dir)], check=True, env=git_env)
+    os.chdir(repo_dir)
+
+subprocess.run(["git", "remote", "set-url", "origin", clean_repo_url], check=True)
+print("cwd:", Path.cwd())
+```
+
+Nie wpisuj tokena bezpośrednio w notebooku i nie commituj notebooka z tokenem. Snippet używa `GIT_ASKPASS`, więc token nie pojawia się w komendzie `git clone` ani w `.git/config`.
+
+Jeśli clone kończy się statusem `128`, najczęstsze przyczyny to: token wygasł, token nie ma dostępu do prywatnego repo, fine-grained token nie obejmuje `hackology-2026/team-15-detector`, brak uprawnień `Contents: Read`, albo organizacja wymaga SSO authorization dla tokena.
+
+### E2E uruchomienie notebooka
+
+1. Otwórz `notebooks/03_finetune_evaluate_colab.ipynb` w Colabie.
+2. Ustaw runtime: Runtime → Change runtime type → T4 GPU.
+3. Uruchom sekcję GPU check i potwierdź, że `torch.cuda.is_available()` zwraca `True`.
+4. W sekcji clone/update użyj ręcznego klonowania powyżej, jeśli automatyczny clone nie ma dostępu do prywatnego repo.
+5. Uruchom `uv sync` z notebooka.
+6. Uruchom `download_data.sh`; po nim powinny istnieć `data/train/` i `data/public_test/`.
+7. Uruchom przygotowanie YOLO splitu; oczekiwany output dla obecnych danych to około `3319` train images, `585` val images i `369` categories.
+8. Uruchom trening. Pierwszy eksperyment: `yolov8n.pt`, `epochs=30`, `imgsz=640`, `batch=16`, `device=auto`.
+9. Uruchom ewaluację lokalną; metryka do porównania z celem konkursu to `map50` w `runs/val/<run-name>-val/eval_metadata.json`.
+10. Jeśli walidacja wygląda sensownie, wygeneruj `submissions/predictions.json` na `data/public_test/images/`.
+11. Uruchom walidację JSON w notebooku i sprawdź, że plik ma mniej niż 50 MB.
+12. Commituj `submissions/predictions.json` tylko jeśli chcesz wykorzystać limit zgłoszeń leaderboardu.
 
 ## Dane
 

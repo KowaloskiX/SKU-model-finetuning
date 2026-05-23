@@ -91,6 +91,31 @@ def main() -> None:
         help="Safety limit for maximum detections per image",
     )
 
+    # Rollup arguments
+    parser.add_argument(
+        "--rollup",
+        action="store_true",
+        help="Enable hierarchical rollup post-processing",
+    )
+    parser.add_argument(
+        "--rollup-hierarchy",
+        type=Path,
+        default=Path("hierarchy_map.json"),
+        help="Path to hierarchy_map.json for rollup",
+    )
+    parser.add_argument(
+        "--rollup-primary-threshold",
+        type=float,
+        default=0.5,
+        help="Primary score threshold for rollup",
+    )
+    parser.add_argument(
+        "--rollup-threshold",
+        type=float,
+        default=0.6,
+        help="General rollup threshold",
+    )
+
     args = parser.parse_args()
 
     if not args.input.is_dir():
@@ -109,6 +134,10 @@ def main() -> None:
         tile_overlap=args.tile_overlap,
         slice_iou_threshold=args.slice_iou_threshold,
         max_detections_per_image=args.max_detections_per_image,
+        rollup=args.rollup,
+        rollup_hierarchy_path=args.rollup_hierarchy,
+        rollup_primary_threshold=args.rollup_primary_threshold,
+        rollup_threshold=args.rollup_threshold,
     )
 
     write_predictions(

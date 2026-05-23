@@ -103,9 +103,10 @@ def predict_image_fullframe(
     class_idx_to_category_id: dict[int, int],
     device: int | str,
     include_class_idx: bool = False,
+    augment: bool = False,
 ) -> list[dict[str, Any]]:
     results = model(str(image_path), conf=confidence,
-                    device=device, verbose=False)
+                    device=device, verbose=False, augment=augment)
 
     predictions: list[dict[str, Any]] = []
     for result in results:
@@ -138,6 +139,7 @@ def predict_image_sliced(
     device: int | str,
     include_class_idx: bool = False,
     tile_batch_size: int = 16,
+    augment: bool = False,
 ) -> list[dict[str, Any]]:
     try:
         img = Image.open(image_path)
@@ -159,7 +161,7 @@ def predict_image_sliced(
                       for (x1, y1, x2, y2) in batch_tiles]
 
         results = model(batch_imgs, conf=confidence,
-                        device=device, verbose=False)
+                        device=device, verbose=False, augment=augment)
 
         # Ultralytics returns one Result per input image, in the same order
         for tile_coords, result in zip(batch_tiles, results):
@@ -229,6 +231,7 @@ def predict_directory(
     crop_refine_imgsz: int = 640,
     crop_refine_only_below_conf: float = 0.50,
     crop_refine_override_margin: float = 0.10,
+    tta: bool = False,
 ) -> list[dict[str, Any]]:
     from ultralytics import YOLO
 
@@ -303,6 +306,7 @@ def predict_directory(
                 slice_iou_threshold=slice_iou_threshold,
                 device=resolved_device,
                 include_class_idx=need_class_idx,
+                augment=tta,
             )
         else:
             img_predictions = predict_image_fullframe(
@@ -313,6 +317,7 @@ def predict_directory(
                 class_idx_to_category_id=class_idx_to_category_id,
                 device=resolved_device,
                 include_class_idx=need_class_idx,
+                augment=tta,
             )
 
         if crop_refine and img_predictions:

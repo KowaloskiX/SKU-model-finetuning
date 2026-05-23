@@ -145,6 +145,14 @@ def main() -> None:
         help="Minimum confidence improvement required to swap the class label (default: 0.10)",
     )
 
+    # Test-Time Augmentation (Ultralytics built-in)
+    parser.add_argument(
+        "--tta",
+        action=argparse.BooleanOptionalAction,
+        default=False,
+        help="Enable Ultralytics built-in TTA (augment=True): horizontal flip + multi-scale within YOLO's own forward pass. ~2-3x slower per image, expected +1-3%% mAP.",
+    )
+
     args = parser.parse_args()
 
     if not args.input.is_dir():
@@ -171,6 +179,7 @@ def main() -> None:
         crop_refine_imgsz=args.crop_refine_imgsz,
         crop_refine_only_below_conf=args.crop_refine_only_below_conf,
         crop_refine_override_margin=args.crop_refine_override_margin,
+        tta=args.tta,
     )
 
     write_predictions(

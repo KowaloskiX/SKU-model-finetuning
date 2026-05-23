@@ -97,8 +97,8 @@ def main() -> None:
     parser.add_argument(
         "--rollup",
         action=argparse.BooleanOptionalAction,
-        default=True,
-        help="Enable hierarchical rollup post-processing (default: on; pass --no-rollup to disable)",
+        default=False,
+        help="Enable hierarchical rollup post-processing (default: off; flip to verify it actually helps on this dataset)",
     )
     parser.add_argument(
         "--rollup-hierarchy",

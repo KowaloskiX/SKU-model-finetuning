@@ -153,6 +153,20 @@ def main() -> None:
         help="Enable Ultralytics built-in TTA (augment=True): horizontal flip + multi-scale within YOLO's own forward pass. ~2-3x slower per image, expected +1-3%% mAP.",
     )
 
+    # Inference-time resolution and NMS controls
+    parser.add_argument(
+        "--imgsz",
+        type=int,
+        default=1280,
+        help="Image size used by Ultralytics at inference (default: 1280). Should match the training imgsz of yolo11m-hierarchical for best results; running below the training imgsz wastes resolution on already-small bottles.",
+    )
+    parser.add_argument(
+        "--iou",
+        type=float,
+        default=None,
+        help="NMS IoU threshold (default: Ultralytics default 0.7). Lower values keep more detections per object.",
+    )
+
     args = parser.parse_args()
 
     if not args.input.is_dir():
@@ -180,6 +194,8 @@ def main() -> None:
         crop_refine_only_below_conf=args.crop_refine_only_below_conf,
         crop_refine_override_margin=args.crop_refine_override_margin,
         tta=args.tta,
+        imgsz=args.imgsz,
+        iou=args.iou,
     )
 
     write_predictions(

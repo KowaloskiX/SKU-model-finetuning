@@ -17,7 +17,8 @@ def load_taxonomy(path: Path = Path("taxonomy.json")) -> dict[int, int]:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Run object detection and produce COCO-format predictions")
+    parser = argparse.ArgumentParser(
+        description="Run object detection and produce COCO-format predictions")
     parser.add_argument(
         "--input",
         type=Path,
@@ -97,6 +98,11 @@ def main() -> None:
         help="IoU threshold for NMS when merging slices (default: 0.5)",
     )
     parser.add_argument(
+        "--wbf",
+        action="store_true",
+        help="Use Weighted Boxes Fusion instead of NMS for merging tile detections (better accuracy)",
+    )
+    parser.add_argument(
         "--max-detections-per-image",
         type=int,
         default=None,
@@ -123,6 +129,7 @@ def main() -> None:
         imgsz=args.imgsz,
         iou=args.iou,
         tta=args.tta,
+        wbf=args.wbf,
     )
 
     write_predictions(

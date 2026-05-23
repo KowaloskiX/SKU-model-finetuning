@@ -12,6 +12,7 @@ from team_15_detector.slicing import (
     generate_tiles,
     map_tile_box_to_global,
     merge_detections_nms,
+    merge_detections_wbf,
 )
 from team_15_detector.taxonomy import load_taxonomy
 
@@ -21,7 +22,8 @@ IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".bmp", ".tiff"}
 def load_image_id_map(annotations_path: Path) -> dict[str, int]:
     """Load mapping from file name to image_id from COCO-like annotations."""
     if not annotations_path.exists():
-        print(f"WARNING: {annotations_path} not found, image_id mapping unavailable", file=sys.stderr)
+        print(
+            f"WARNING: {annotations_path} not found, image_id mapping unavailable", file=sys.stderr)
         return {}
     data = json.loads(annotations_path.read_text(encoding="utf-8"))
     images = data.get("images", [])
@@ -87,7 +89,8 @@ def predict_image_fullframe(
     iou: float | None = None,
     tta: bool = False,
 ) -> list[dict[str, Any]]:
-    kwargs: dict[str, Any] = {"conf": confidence, "verbose": False, "augment": tta}
+    kwargs: dict[str, Any] = {"conf": confidence,
+                              "verbose": False, "augment": tta}
     if imgsz is not None:
         kwargs["imgsz"] = imgsz
     if iou is not None:
@@ -125,6 +128,7 @@ def predict_image_sliced(
     imgsz: int | None = None,
     iou: float | None = None,
     tta: bool = False,
+    wbf: bool = False,
 ) -> list[dict[str, Any]]:
     try:
         img = Image.open(image_path)
@@ -136,7 +140,8 @@ def predict_image_sliced(
     image_w, image_h = img.size
     tiles = generate_tiles(image_w, image_h, tile_size, tile_overlap)
 
-    tile_kwargs: dict[str, Any] = {"conf": confidence, "verbose": False, "augment": tta}
+    tile_kwargs: dict[str, Any] = {
+        "conf": confidence, "verbose": False, "augment": tta}
     if imgsz is not None:
         tile_kwargs["imgsz"] = imgsz
     if iou is not None:
@@ -152,7 +157,8 @@ def predict_image_sliced(
             if boxes is None:
                 continue
             for idx in range(len(boxes)):
-                category_id = class_idx_to_category_id.get(int(boxes.cls[idx].item()))
+                category_id = class_idx_to_category_id.get(
+                    int(boxes.cls[idx].item()))
                 if category_id is None:
                     continue
 
@@ -161,7 +167,8 @@ def predict_image_sliced(
 
                 # Clip to global image bounds just in case of padding/rounding issues
                 global_xyxy = list(
-                    clip_box_to_image(global_xyxy[0], global_xyxy[1], global_xyxy[2], global_xyxy[3], image_w, image_h)
+                    clip_box_to_image(
+                        global_xyxy[0], global_xyxy[1], global_xyxy[2], global_xyxy[3], image_w, image_h)
                 )
 
                 all_tile_detections.append(
@@ -173,7 +180,14 @@ def predict_image_sliced(
                     }
                 )
 
-    merged = merge_detections_nms(all_tile_detections, slice_iou_threshold)
+    if wbf:
+        merged = merge_detections_wbf(
+            all_tile_detections,
+            iou_threshold=slice_iou_threshold,
+            image_size=(image_w, image_h),
+        )
+    else:
+        merged = merge_detections_nms(all_tile_detections, slice_iou_threshold)
 
     final_predictions: list[dict[str, Any]] = []
     for det in merged:
@@ -200,6 +214,7 @@ def predict_directory(
     imgsz: int | None = 1280,
     iou: float = 0.6,
     tta: bool = False,
+    wbf: bool = False,
 ) -> list[dict[str, Any]]:
     from ultralytics import YOLO
 
@@ -210,7 +225,8 @@ def predict_directory(
 
     image_paths = iter_prediction_images(input_dir, filename_to_id)
     if not image_paths:
-        print(f"WARNING: No prediction images found in {input_dir}", file=sys.stderr)
+        print(
+            f"WARNING: No prediction images found in {input_dir}", file=sys.stderr)
         return []
 
     predictions: list[dict[str, Any]] = []
@@ -231,6 +247,7 @@ def predict_directory(
                 imgsz=imgsz,
                 iou=iou,
                 tta=tta,
+                wbf=wbf,
             )
         else:
             img_predictions = predict_image_fullframe(
@@ -249,7 +266,8 @@ def predict_directory(
                 f"WARNING: Image {image_id} has {len(img_predictions)} detections. Truncating to {max_detections_per_image}.",
                 file=sys.stderr,
             )
-            img_predictions = sorted(img_predictions, key=lambda x: x["score"], reverse=True)[:max_detections_per_image]
+            img_predictions = sorted(img_predictions, key=lambda x: x["score"], reverse=True)[
+                :max_detections_per_image]
 
         predictions.extend(img_predictions)
 

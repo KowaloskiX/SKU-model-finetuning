@@ -7,6 +7,7 @@ dependencies = [
     "ultralytics>=8.3",
     "pycocotools>=2.0.11",
     "Pillow>=10.0",
+    "ensemble-boxes>=1.0.9",
 ]
 
 [project.scripts]

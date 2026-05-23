@@ -72,6 +72,72 @@ def calculate_iou(box1: tuple[float, float, float, float], box2: tuple[float, fl
     return inter_area / union_area
 
 
+def merge_detections_wbf(
+    detections: list[dict],
+    iou_threshold: float = 0.55,
+    score_threshold: float = 0.001,
+    image_size: tuple[int, int] = (4032, 3024),
+) -> list[dict]:
+    """
+    Merge overlapping detections using Weighted Boxes Fusion (WBF).
+
+    Instead of suppressing overlapping boxes (NMS), WBF averages them into a
+    more accurate fused box.  This is especially effective for merging
+    predictions from overlapping tiles where the same object is detected
+    multiple times with slightly different bounding boxes.
+
+    Detections should have keys: 'bbox' (xyxy), 'score', 'category_id', 'image_id'.
+    """
+    if not detections:
+        return []
+
+    from ensemble_boxes import weighted_boxes_fusion
+
+    image_w, image_h = image_size
+
+    # WBF expects boxes normalized to [0, 1] and grouped into "models" (here we
+    # treat all tile detections as coming from a single model list).
+    boxes_list: list[list[float]] = []
+    scores_list: list[float] = []
+    labels_list: list[int] = []
+
+    for det in detections:
+        x1, y1, x2, y2 = det["bbox"]
+        # Normalize to [0, 1]
+        boxes_list.append([
+            x1 / image_w,
+            y1 / image_h,
+            x2 / image_w,
+            y2 / image_h,
+        ])
+        scores_list.append(det["score"])
+        labels_list.append(det["category_id"])
+
+    # WBF expects lists-of-lists (one per "model"); we have one source
+    fused_boxes, fused_scores, fused_labels = weighted_boxes_fusion(
+        [boxes_list],
+        [scores_list],
+        [labels_list],
+        iou_thr=iou_threshold,
+        skip_box_thr=score_threshold,
+    )
+
+    # Preserve image_id from input (all detections share one image_id)
+    image_id = detections[0]["image_id"]
+
+    merged: list[dict] = []
+    for box, score, label in zip(fused_boxes, fused_scores, fused_labels):
+        x1, y1, x2, y2 = box
+        merged.append({
+            "bbox": [x1 * image_w, y1 * image_h, x2 * image_w, y2 * image_h],
+            "score": float(score),
+            "category_id": int(label),
+            "image_id": image_id,
+        })
+
+    return merged
+
+
 def merge_detections_nms(detections: list[dict], iou_threshold: float = 0.5) -> list[dict]:
     """
     Merge overlapping detections using class-aware Non-Maximum Suppression (NMS).

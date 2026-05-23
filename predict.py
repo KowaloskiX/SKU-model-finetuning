@@ -63,10 +63,7 @@ def predict_directory(
     filename_to_id = load_image_id_map(annotations_path)
 
     image_extensions = {".jpg", ".jpeg", ".png", ".bmp", ".tiff"}
-    image_files = sorted(
-        p for p in input_dir.iterdir()
-        if p.suffix.lower() in image_extensions
-    )
+    image_files = sorted(p for p in input_dir.iterdir() if p.suffix.lower() in image_extensions)
 
     if not image_files:
         print(f"WARNING: No images found in {input_dir}", file=sys.stderr)
@@ -98,43 +95,55 @@ def predict_directory(
                     continue  # skip predictions outside our taxonomy
                 score = float(boxes.conf[i].item())
 
-                predictions.append({
-                    "image_id": image_id,
-                    "category_id": category_id,
-                    "bbox": [round(x1, 2), round(y1, 2), round(w, 2), round(h, 2)],
-                    "score": round(score, 4),
-                })
+                predictions.append(
+                    {
+                        "image_id": image_id,
+                        "category_id": category_id,
+                        "bbox": [round(x1, 2), round(y1, 2), round(w, 2), round(h, 2)],
+                        "score": round(score, 4),
+                    }
+                )
 
     return predictions
 
 
 def main() -> None:
     """CLI entry point: predict --input DIR --output predictions.json"""
-    parser = argparse.ArgumentParser(
-        description="Run object detection and produce COCO-format predictions"
-    )
+    parser = argparse.ArgumentParser(description="Run object detection and produce COCO-format predictions")
     parser.add_argument(
-        "--input", type=Path, required=True,
+        "--input",
+        type=Path,
+        required=True,
         help="Directory containing input images",
     )
     parser.add_argument(
-        "--output", type=Path, default=Path("predictions.json"),
+        "--output",
+        type=Path,
+        default=Path("predictions.json"),
         help="Output path for predictions JSON (default: predictions.json)",
     )
     parser.add_argument(
-        "--model", type=str, default="yolov8n.pt",
+        "--model",
+        type=str,
+        default="yolov8n.pt",
         help="Path to YOLO model weights (default: yolov8n.pt pretrained)",
     )
     parser.add_argument(
-        "--confidence", type=float, default=0.25,
+        "--confidence",
+        type=float,
+        default=0.25,
         help="Minimum confidence threshold (default: 0.25)",
     )
     parser.add_argument(
-        "--taxonomy", type=Path, default=Path("taxonomy.json"),
+        "--taxonomy",
+        type=Path,
+        default=Path("taxonomy.json"),
         help="Path to taxonomy.json for category mapping",
     )
     parser.add_argument(
-        "--annotations", type=Path, default=Path("test_images.json"),
+        "--annotations",
+        type=Path,
+        default=Path("test_images.json"),
         help="Path to test_images.json for image_id mapping (default: test_images.json)",
     )
     args = parser.parse_args()

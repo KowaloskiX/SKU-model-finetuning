@@ -193,8 +193,18 @@ def predict_directory(
     rollup_threshold: float = 0.6,
 ) -> list[dict[str, Any]]:
     from ultralytics import YOLO
+    import torch
+
+    if torch.cuda.is_available():
+        device = 0
+    elif getattr(torch.backends, "mps", None) and torch.backends.mps.is_available():
+        device = "mps"
+    else:
+        device = "cpu"
 
     model = YOLO(model_path)
+    model.to(device)
+    print(f"Loaded model on device={device}", file=sys.stderr, flush=True)
     taxonomy = load_taxonomy(taxonomy_path)
     class_idx_to_category_id = taxonomy.class_idx_to_category_id
     filename_to_id = load_image_id_map(annotations_path)
@@ -214,9 +224,30 @@ def predict_directory(
         print(f"WARNING: No prediction images found in {input_dir}", file=sys.stderr)
         return []
 
-    predictions: list[dict[str, Any]] = []
+    try:
+        from tqdm import tqdm
+    except ImportError:
+        tqdm = None
 
-    for image_path in image_paths:
+    total = len(image_paths)
+    print(
+        f"Predicting {total} images "
+        f"(model={model_path}, slicing={slicing}, tile_size={tile_size}, conf={confidence}, imgsz={imgsz}, tta={tta})",
+        file=sys.stderr,
+        flush=True,
+    )
+
+    predictions: list[dict[str, Any]] = []
+    iterator = tqdm(image_paths, desc="Predict", file=sys.stderr, unit="img") if tqdm else image_paths
+
+    import time
+    start = time.time()
+    for i, image_path in enumerate(iterator, 1):
+        if tqdm is None and (i == 1 or i % 10 == 0 or i == total):
+            elapsed = time.time() - start
+            rate = i / elapsed if elapsed > 0 else 0
+            eta = (total - i) / rate if rate > 0 else 0
+            print(f"[{i}/{total}] elapsed={elapsed:.1f}s rate={rate:.2f}img/s eta={eta:.0f}s", file=sys.stderr, flush=True)
         image_id = filename_to_id[image_path.name]
 
         if slicing:

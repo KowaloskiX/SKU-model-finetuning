@@ -91,6 +91,28 @@ def main() -> None:
         help="Safety limit for maximum detections per image",
     )
 
+    # Top-K export (for OCR rerank or other post-processing)
+    parser.add_argument(
+        "--save-topk",
+        type=Path,
+        default=None,
+        help="If set, also write per-region top-K class candidates to this JSON path. "
+        "Required input for `ocr-rerank`. Use with a low --confidence (e.g. 0.05) so "
+        "multiple class hypotheses survive per region.",
+    )
+    parser.add_argument(
+        "--topk",
+        type=int,
+        default=10,
+        help="K for top-K candidates per region when --save-topk is used (default: 10).",
+    )
+    parser.add_argument(
+        "--topk-iou-threshold",
+        type=float,
+        default=0.85,
+        help="IoU threshold for grouping overlapping boxes into a single region (default: 0.85).",
+    )
+
     # Rollup arguments
     parser.add_argument(
         "--rollup",
@@ -138,6 +160,9 @@ def main() -> None:
         rollup_hierarchy_path=args.rollup_hierarchy,
         rollup_primary_threshold=args.rollup_primary_threshold,
         rollup_threshold=args.rollup_threshold,
+        save_topk_path=args.save_topk,
+        topk_k=args.topk,
+        topk_iou_threshold=args.topk_iou_threshold,
     )
 
     write_predictions(

@@ -189,6 +189,39 @@ def predict_image_sliced(
     return final_predictions
 
 
+def _build_topk_from_predictions(img_predictions: list[dict[str, Any]], *, k: int = 10, iou_threshold: float = 0.85):
+    """Group COCO-format predictions into top-K candidates per region.
+
+    Returns a DetectionWithTopK or None when no prediction carries class_idx
+    (which means the upstream call didn't request include_class_idx).
+    """
+    import numpy as np
+
+    from team_15_detector.grouping import group_detections_to_topk
+
+    xyxy_list = []
+    scores_list = []
+    labels_list = []
+    for p in img_predictions:
+        if "class_idx" not in p:
+            continue
+        x, y, w, h = p["bbox"]
+        xyxy_list.append([x, y, x + w, y + h])
+        scores_list.append(p["score"])
+        labels_list.append(p["class_idx"])
+
+    if not xyxy_list:
+        return None
+
+    return group_detections_to_topk(
+        np.array(xyxy_list, dtype=np.float32),
+        np.array(scores_list, dtype=np.float32),
+        np.array(labels_list, dtype=np.int64),
+        k=k,
+        iou_threshold=iou_threshold,
+    )
+
+
 def predict_directory(
     input_dir: Path,
     model_path: str = "yolov8n.pt",
@@ -205,6 +238,9 @@ def predict_directory(
     rollup_hierarchy_path: Path = Path("hierarchy_map.json"),
     rollup_primary_threshold: float = 0.5,
     rollup_threshold: float = 0.6,
+    save_topk_path: Path | None = None,
+    topk_k: int = 10,
+    topk_iou_threshold: float = 0.85,
 ) -> list[dict[str, Any]]:
     from ultralytics import YOLO
 
@@ -237,15 +273,19 @@ def predict_directory(
         tqdm = None
 
     total = len(image_paths)
+    need_topk = rollup or save_topk_path is not None
+
     print(
         f"Predicting {total} images "
         f"(model={model_path}, device={resolved_device}, slicing={slicing}, "
-        f"tile_size={tile_size}, conf={confidence}, rollup={rollup})",
+        f"tile_size={tile_size}, conf={confidence}, rollup={rollup}, save_topk={save_topk_path is not None})",
         file=sys.stderr,
         flush=True,
     )
 
     predictions: list[dict[str, Any]] = []
+    topk_regions: list[dict[str, Any]] = []
+    topk_image_records: list[dict[str, Any]] = []
     iterator = tqdm(image_paths, desc="Predict", file=sys.stderr, unit="img") if tqdm else image_paths
 
     import time
@@ -270,7 +310,7 @@ def predict_directory(
                 tile_overlap=tile_overlap,
                 slice_iou_threshold=slice_iou_threshold,
                 device=resolved_device,
-                include_class_idx=rollup,
+                include_class_idx=need_topk,
             )
         else:
             img_predictions = predict_image_fullframe(
@@ -280,40 +320,35 @@ def predict_directory(
                 confidence=confidence,
                 class_idx_to_category_id=class_idx_to_category_id,
                 device=resolved_device,
-                include_class_idx=rollup,
+                include_class_idx=need_topk,
             )
 
-        if rollup and hierarchy_map is not None:
-            import numpy as np
+        det_topk = None
+        if need_topk:
+            det_topk = _build_topk_from_predictions(img_predictions, k=topk_k, iou_threshold=topk_iou_threshold)
 
-            from team_15_detector.grouping import group_detections_to_topk
-            from team_15_detector.rollup import taxonomic_rollup, to_coco_records
-
-            # Convert img_predictions to numpy arrays for grouping
-            # Note: img_predictions bbox is currently coco format [x, y, w, h] from format_detection_dict
-            # We need xyxy for grouping.
-            xyxy_list = []
-            scores_list = []
-            labels_list = []
-            valid_preds = []
-            for p in img_predictions:
-                if "class_idx" not in p:
-                    continue
-                x, y, w, h = p["bbox"]
-                xyxy_list.append([x, y, x + w, y + h])
-                scores_list.append(p["score"])
-                labels_list.append(p["class_idx"])
-                valid_preds.append(p)
-
-            if len(valid_preds) > 0:
-                det_topk = group_detections_to_topk(
-                    np.array(xyxy_list, dtype=np.float32),
-                    np.array(scores_list, dtype=np.float32),
-                    np.array(labels_list, dtype=np.int64),
-                    k=10,
-                    iou_threshold=0.85,
+        if save_topk_path is not None and det_topk is not None and len(det_topk) > 0:
+            topk_image_records.append({"image_id": image_id, "file_name": image_path.name})
+            for region_idx in range(len(det_topk)):
+                topk_labels = det_topk.top_k_labels[region_idx].tolist()
+                topk_scores = det_topk.top_k_scores[region_idx].tolist()
+                top_k_entries = [
+                    {"class_idx": int(label), "score": float(score)}
+                    for label, score in zip(topk_labels, topk_scores)
+                    if int(label) >= 0
+                ]
+                topk_regions.append(
+                    {
+                        "image_id": image_id,
+                        "xyxy": [float(v) for v in det_topk.xyxy[region_idx].tolist()],
+                        "top_k": top_k_entries,
+                    }
                 )
 
+        if rollup and hierarchy_map is not None:
+            from team_15_detector.rollup import taxonomic_rollup, to_coco_records
+
+            if det_topk is not None and len(det_topk) > 0:
                 rolled_up_det = taxonomic_rollup(
                     det_topk,
                     hierarchy_map,
@@ -334,5 +369,29 @@ def predict_directory(
             img_predictions = sorted(img_predictions, key=lambda x: x["score"], reverse=True)[:max_detections_per_image]
 
         predictions.extend(img_predictions)
+
+    if save_topk_path is not None:
+        save_topk_path.parent.mkdir(parents=True, exist_ok=True)
+        save_topk_path.write_text(
+            json.dumps(
+                {
+                    "info": {
+                        "model": str(model_path),
+                        "confidence": float(confidence),
+                        "slicing": bool(slicing),
+                        "k": int(topk_k),
+                        "iou_threshold": float(topk_iou_threshold),
+                    },
+                    "images": topk_image_records,
+                    "regions": topk_regions,
+                },
+                indent=2,
+            ),
+            encoding="utf-8",
+        )
+        print(
+            f"Saved top-K candidates for {len(topk_image_records)} images ({len(topk_regions)} regions) to {save_topk_path}",
+            file=sys.stderr,
+        )
 
     return predictions

@@ -63,8 +63,8 @@ Use one private HF dataset repo:
 Hugging Face Jobs runs the helper script, not the full repository checkout. Upload a private source snapshot before launching a job, especially after changing training code:
 
 ```bash
-hf upload $HF_DATASET_REPO src/ src/ --repo-type dataset --private
-hf upload $HF_DATASET_REPO scripts/ scripts/ --repo-type dataset --private
+hf upload $HF_DATASET_REPO src src --repo-type dataset --private
+hf upload $HF_DATASET_REPO scripts scripts --repo-type dataset --private
 hf upload $HF_DATASET_REPO predict.py predict.py --repo-type dataset --private
 hf upload $HF_DATASET_REPO pyproject.toml pyproject.toml --repo-type dataset --private
 hf upload $HF_DATASET_REPO uv.lock uv.lock --repo-type dataset --private
@@ -249,6 +249,14 @@ uv run evaluate-detector \
 ```
 
 Compare `map50` in `runs/val/<run-name>-val/eval_metadata.json` against the current baseline before spending a leaderboard submission.
+
+To properly decide whether to use full-frame or sliced inference for your submission, use the comparison script on the validation set:
+
+```bash
+./scripts/compare_inference.sh hf-artifacts/runs/yolov8n-hf-phase3/weights/best.pt 0.15
+```
+
+This will extract the validation annotations, run both inference modes, and score them using COCO `mAP@0.5`. Pick the mode that gives higher mAP without exceeding the 50 MB limit.
 
 ## 8) Predict And Submit Locally
 

@@ -1,8 +1,19 @@
 from __future__ import annotations
 
 import json
+from pathlib import Path
 
-from team_15_detector.inference import format_detection, iter_prediction_images, load_image_id_map, yolo_box_to_coco_bbox
+from PIL import Image
+
+from team_15_detector.inference import (
+    format_detection,
+    iter_prediction_images,
+    load_image_id_map,
+    predict_image_fullframe,
+    predict_image_sliced,
+    yolo_box_to_coco_bbox,
+)
+from team_15_detector.predict_entrypoint import _find_root_predict
 
 
 def test_load_image_id_map_reads_coco_image_entries(tmp_path):
@@ -70,3 +81,59 @@ def test_format_detection_maps_class_idx_to_category_and_skips_unknown_classes()
         )
         is None
     )
+
+
+class RecordingModel:
+    def __init__(self):
+        self.calls = []
+
+    def __call__(self, source, **kwargs):
+        self.calls.append((source, kwargs))
+        return []
+
+
+def test_predict_image_fullframe_passes_device_to_yolo():
+    model = RecordingModel()
+
+    assert (
+        predict_image_fullframe(
+            model=model,
+            image_path="image.jpg",
+            image_id=1,
+            confidence=0.15,
+            class_idx_to_category_id={0: 1},
+            device=0,
+        )
+        == []
+    )
+
+    assert model.calls[0][1]["device"] == 0
+    assert model.calls[0][1]["conf"] == 0.15
+
+
+def test_predict_image_sliced_passes_device_to_yolo(tmp_path):
+    image_path = tmp_path / "image.jpg"
+    Image.new("RGB", (32, 32)).save(image_path)
+    model = RecordingModel()
+
+    assert (
+        predict_image_sliced(
+            model=model,
+            image_path=image_path,
+            image_id=1,
+            confidence=0.2,
+            class_idx_to_category_id={0: 1},
+            tile_size=1024,
+            tile_overlap=0.2,
+            slice_iou_threshold=0.5,
+            device="mps",
+        )
+        == []
+    )
+
+    assert model.calls[0][1]["device"] == "mps"
+    assert model.calls[0][1]["conf"] == 0.2
+
+
+def test_predict_entrypoint_finds_root_predict():
+    assert _find_root_predict(Path.cwd()).name == "predict.py"

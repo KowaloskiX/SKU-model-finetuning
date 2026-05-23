@@ -11,7 +11,7 @@ dependencies = [
 ]
 
 [project.scripts]
-predict = "predict:main"
+predict = "team_15_detector.predict_entrypoint:main"
 prepare-yolo-dataset = "team_15_detector.yolo_dataset:main"
 train-detector = "team_15_detector.train:main"
 evaluate-detector = "team_15_detector.evaluate:main"

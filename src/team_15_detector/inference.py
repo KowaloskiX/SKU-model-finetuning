@@ -14,6 +14,7 @@ from team_15_detector.slicing import (
     merge_detections_nms,
 )
 from team_15_detector.taxonomy import load_taxonomy
+from team_15_detector.train import resolve_device
 
 IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".bmp", ".tiff"}
 
@@ -82,8 +83,9 @@ def predict_image_fullframe(
     image_id: int,
     confidence: float,
     class_idx_to_category_id: dict[int, int],
+    device: int | str,
 ) -> list[dict[str, Any]]:
-    results = model(str(image_path), conf=confidence, verbose=False)
+    results = model(str(image_path), conf=confidence, device=device, verbose=False)
 
     predictions: list[dict[str, Any]] = []
     for result in results:
@@ -112,6 +114,7 @@ def predict_image_sliced(
     tile_size: int,
     tile_overlap: float,
     slice_iou_threshold: float,
+    device: int | str,
 ) -> list[dict[str, Any]]:
     try:
         img = Image.open(image_path)
@@ -127,7 +130,7 @@ def predict_image_sliced(
     for x1, y1, x2, y2 in tiles:
         tile_img = img.crop((x1, y1, x2, y2))
 
-        results = model(tile_img, conf=confidence, verbose=False)
+        results = model(tile_img, conf=confidence, device=device, verbose=False)
         for result in results:
             boxes = result.boxes
             if boxes is None:
@@ -173,6 +176,7 @@ def predict_directory(
     confidence: float = 0.25,
     taxonomy_path: Path = Path("taxonomy.json"),
     annotations_path: Path = Path("test_images.json"),
+    device: str = "auto",
     slicing: bool = False,
     tile_size: int = 1024,
     tile_overlap: float = 0.2,
@@ -183,6 +187,8 @@ def predict_directory(
     from ultralytics import YOLO
 
     model = YOLO(model_path)
+    resolved_device = resolve_device(device)
+    print(f"Using inference device: {resolved_device} (requested: {device})", file=sys.stderr)
     taxonomy = load_taxonomy(taxonomy_path)
     class_idx_to_category_id = taxonomy.class_idx_to_category_id
     filename_to_id = load_image_id_map(annotations_path)
@@ -206,6 +212,7 @@ def predict_directory(
                 tile_size=tile_size,
                 tile_overlap=tile_overlap,
                 slice_iou_threshold=slice_iou_threshold,
+                device=resolved_device,
             )
         else:
             img_predictions = predict_image_fullframe(
@@ -214,6 +221,7 @@ def predict_directory(
                 image_id=image_id,
                 confidence=confidence,
                 class_idx_to_category_id=class_idx_to_category_id,
+                device=resolved_device,
             )
 
         if max_detections_per_image is not None and len(img_predictions) > max_detections_per_image:

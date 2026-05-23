@@ -43,6 +43,11 @@ def main() -> None:
         help="Minimum confidence threshold (default: 0.25)",
     )
     parser.add_argument(
+        "--device",
+        default="auto",
+        help="Ultralytics inference device: auto, 0, 0,1, mps, or cpu (default: auto)",
+    )
+    parser.add_argument(
         "--taxonomy",
         type=Path,
         default=Path("taxonomy.json"),
@@ -98,6 +103,7 @@ def main() -> None:
         confidence=args.confidence,
         taxonomy_path=args.taxonomy,
         annotations_path=args.annotations,
+        device=args.device,
         slicing=args.slicing,
         tile_size=args.tile_size,
         tile_overlap=args.tile_overlap,

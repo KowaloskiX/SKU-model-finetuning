@@ -92,7 +92,7 @@ If the data changes, upload it again before launching new jobs.
 
 ## 3) Launch Training Jobs
 
-The helper script `scripts/hf_train_job.py` is intended to run inside Hugging Face Jobs via `hf jobs uv run`. It downloads the private source snapshot into `/tmp/team-15-detector`, runs `uv sync`, reinstalls CUDA 12.8 PyTorch wheels for HF GPU drivers, replaces `opencv-python` with `opencv-python-headless` for HF's headless Linux container, prepares the YOLO split, trains, and uploads only training artifacts back to `$HF_DATASET_REPO/runs/<run_name>/`.
+The helper script `scripts/hf_train_job.py` is intended to run inside Hugging Face Jobs via `hf jobs uv run`. It downloads the private source snapshot into `/tmp/team-15-detector`, runs `uv sync`, reinstalls CUDA 12.8 PyTorch wheels for HF GPU drivers, replaces `opencv-python` with `opencv-python-headless` for HF's headless Linux container, prepares the YOLO split, verifies train images map to labels, trains, resolves the actual Ultralytics save directory from `train_metadata.json`, and uploads only training artifacts back to `$HF_DATASET_REPO/runs/<run_name>/`.
 
 Starter run on a T4/L4-style GPU:
 
@@ -135,6 +135,41 @@ hf jobs uv run scripts/hf_train_job.py \
   --seed 42
 ```
 
+DPR-only fine-tune from a locally trained mixed/hierarchical checkpoint:
+
+```bash
+hf upload $HF_DATASET_REPO \
+  runs/train/hierarchical_e30/weights/best.pt \
+  data/weights/hierarchical_e30_best.pt \
+  --repo-type dataset \
+  --private
+```
+
+Then re-upload the source snapshot and launch the fine-tune:
+
+```bash
+hf jobs uv run scripts/hf_train_job.py \
+  --flavor a100-large \
+  --secrets HF_TOKEN \
+  --env HF_DATASET_REPO=$HF_DATASET_REPO \
+  --timeout 4h \
+  -d -- \
+  --data-source hf-dataset \
+  --run-name hierarchical_e30-dpr-ft-e15 \
+  --model data/weights/hierarchical_e30_best.pt \
+  --epochs 15 \
+  --imgsz 1024 \
+  --batch 0.8 \
+  --device 0 \
+  --yolo-output data/yolo-dpr-ft \
+  --include-source DPR_MIR_3963_QUALITY_EVALUATION_09072025 \
+  --train-ratio 0.85 \
+  --patience 8 \
+  --seed 42
+```
+
+This keeps the mixed/hierarchical checkpoint as the warm start and adapts it to the DPR domain used by public test images. Keep the first DPR-only fine-tune short; if DPR validation is still improving at epoch 15, run a second job with `--epochs 25`.
+
 Aggressive run if memory allows:
 
 ```bash
@@ -155,6 +190,8 @@ hf jobs uv run scripts/hf_train_job.py \
 ```
 
 The helper runs a CUDA preflight before downloading data/training. If CUDA is not visible in the job container, it fails fast instead of silently training on CPU. Use `--allow-cpu` only for debugging.
+
+The helper also runs a YOLO label preflight after dataset preparation. It fails before training if the generated train images do not map to labels through Ultralytics' `/images/` to `/labels/` convention.
 
 The default PyTorch override is `torch==2.7.1`, `torchvision==0.22.1`, and CUDA 12.8 wheels from `https://download.pytorch.org/whl/cu128`. Override `--torch-index-url`, `--torch-version`, and `--torchvision-version` only if HF changes the GPU driver/runtime.
 

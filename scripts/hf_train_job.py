@@ -52,6 +52,7 @@ def main() -> None:
     check_cuda(args)
     ensure_data(args)
     prepare_yolo_dataset(args)
+    validate_yolo_dataset(args)
     train_detector(args, run_name)
     write_job_summary(args, run_name)
     upload_run(args, run_name)
@@ -101,6 +102,18 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--taxonomy", type=Path, default=Path("taxonomy.json"))
     parser.add_argument("--yolo-output", type=Path, default=Path("data/yolo"))
     parser.add_argument("--train-ratio", type=float, default=0.85)
+    parser.add_argument(
+        "--include-source",
+        action="append",
+        default=[],
+        help="Only include images from this source_dataset when preparing YOLO data. Repeat for multiple sources.",
+    )
+    parser.add_argument(
+        "--exclude-source",
+        action="append",
+        default=[],
+        help="Exclude images from this source_dataset when preparing YOLO data. Repeat for multiple sources.",
+    )
     parser.add_argument("--model", default="yolov8n.pt")
     parser.add_argument("--epochs", type=int, default=30)
     parser.add_argument("--imgsz", type=int, default=640)
@@ -333,26 +346,43 @@ def download_from_hf_dataset(
 
 
 def prepare_yolo_dataset(args: argparse.Namespace) -> None:
-    run(
-        [
-            "uv",
-            "run",
-            "--no-sync",
-            "prepare-yolo-dataset",
-            "--annotations",
-            str(args.annotations),
-            "--images",
-            str(args.images),
-            "--taxonomy",
-            str(args.taxonomy),
-            "--output",
-            str(args.yolo_output),
-            "--train-ratio",
-            str(args.train_ratio),
-            "--seed",
-            str(args.seed),
-        ]
-    )
+    command = [
+        "uv",
+        "run",
+        "--no-sync",
+        "prepare-yolo-dataset",
+        "--annotations",
+        str(args.annotations),
+        "--images",
+        str(args.images),
+        "--taxonomy",
+        str(args.taxonomy),
+        "--output",
+        str(args.yolo_output),
+        "--train-ratio",
+        str(args.train_ratio),
+        "--seed",
+        str(args.seed),
+    ]
+    for source in args.include_source:
+        command.extend(["--include-source", source])
+    for source in args.exclude_source:
+        command.extend(["--exclude-source", source])
+    run(command)
+
+
+def validate_yolo_dataset(args: argparse.Namespace) -> None:
+    code = f"""
+import json
+from pathlib import Path
+
+from team_15_detector.yolo_dataset import validate_yolo_label_paths
+
+summary = validate_yolo_label_paths(Path({str(args.yolo_output / "dataset.yaml")!r}))
+print('YOLO label preflight:')
+print(json.dumps(summary.to_json_dict(), indent=2))
+"""
+    run(["uv", "run", "--no-sync", "python", "-c", code])
 
 
 def train_detector(args: argparse.Namespace, run_name: str) -> None:
@@ -390,7 +420,7 @@ def train_detector(args: argparse.Namespace, run_name: str) -> None:
 
 
 def write_job_summary(args: argparse.Namespace, run_name: str) -> None:
-    run_dir = args.project / run_name
+    run_dir = resolve_run_dir(args, run_name)
     summary = {
         "run_name": run_name,
         "results_repo": args.results_repo,
@@ -410,13 +440,34 @@ def upload_run(args: argparse.Namespace, run_name: str) -> None:
         print("Skipping HF upload because --skip-upload was set")
         return
 
-    run_dir = args.project / run_name
+    run_dir = resolve_run_dir(args, run_name)
     if not (run_dir / "weights" / "best.pt").exists():
         raise FileNotFoundError(f"training did not produce expected best weights: {run_dir / 'weights' / 'best.pt'}")
 
     remote_path = f"{args.upload_prefix.rstrip('/')}/{run_name}"
     run(["hf", "upload", args.results_repo, str(run_dir), remote_path, "--repo-type", "dataset"])
     print(f"Results uploaded: https://huggingface.co/datasets/{args.results_repo}/tree/main/{remote_path}")
+
+
+def resolve_run_dir(args: argparse.Namespace, run_name: str) -> Path:
+    expected_run_dir = args.project / run_name
+    metadata_path = expected_run_dir / "train_metadata.json"
+    if metadata_path.exists():
+        return _run_dir_from_metadata(metadata_path)
+
+    metadata_matches = sorted(Path("runs").glob(f"**/{run_name}/train_metadata.json"))
+    if metadata_matches:
+        return _run_dir_from_metadata(metadata_matches[-1])
+
+    return expected_run_dir
+
+
+def _run_dir_from_metadata(metadata_path: Path) -> Path:
+    metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+    save_dir = metadata.get("outputs", {}).get("save_dir")
+    if save_dir:
+        return Path(save_dir)
+    return metadata_path.parent
 
 
 def run(command: list[str], *, check: bool = True) -> subprocess.CompletedProcess[str]:

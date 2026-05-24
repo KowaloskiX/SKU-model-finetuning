@@ -191,13 +191,18 @@ def load_split_summary(data_yaml_path: Path) -> dict[str, Any] | None:
     split_data = json.loads(split_path.read_text(encoding="utf-8"))
     train_image_ids = split_data.get("train_image_ids", [])
     val_image_ids = split_data.get("val_image_ids", [])
-    return {
+    summary = {
         "train_ratio": split_data.get("train_ratio"),
         "seed": split_data.get("seed"),
         "train_images": len(train_image_ids),
         "val_images": len(val_image_ids),
         "source_counts": split_data.get("source_counts"),
     }
+    if "source_filter" in split_data:
+        summary["source_filter"] = split_data["source_filter"]
+    if "source_counts_before_filter" in split_data:
+        summary["source_counts_before_filter"] = split_data["source_counts_before_filter"]
+    return summary
 
 
 def get_git_commit(repo_dir: Path) -> str | None:

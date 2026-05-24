@@ -13,22 +13,22 @@ Wykrywanie obiektów (object detection) w formacie COCO. Metryka: **mAP@0.5**.
 
 ## Opis Podejścia (Team 15)
 
-Oto krótki opis tego, jak podeszliśmy do problemu (i co ostatecznie zadziałało). Zależało nam na wyciągnięciu maxa z mAP@0.5, mieszcząc się w 30-minutowym timeoucie na T4.
+Oto krótki opis tego, jak podeszliśmy do problemu (i co ostatecznie zadziałało).
 
 ### 1. Model i Trening
 Bazujemy na **YOLO11m**. Uznaliśmy, że wersje "l" i "x" są zbyt obciążające obliczeniowo pod wąskie ramy czasowe ewaluacji, a "m" daje najlepszy stosunek szybkości do jakości.
 - **Hierarchical Loss:** Ponieważ mamy 369 klas i mnóstwo podobnych do siebie produktów (np. ta sama marka, inna pojemność), zmusiliśmy model do uczenia się taksonomii (najpierw rozpoznaj markę, potem wariant).
-- **Filtrowanie danych (Real vs Synthetic):** Zbiór treningowy to mieszanka, ale na sam koniec przeprowadziliśmy fine-tuning tylko na prawdziwych zdjęciach z półek. Użyliśmy metadanych `images[*].source_dataset`, żeby wyciąć z treningu obrazy syntetyczne (`SIDG_TRAIN` i `SIDG_SYNTH_TRAIN`). Przyniosło to zauważalny wzrost mAP.
-- Trening przeprowadziliśmy w rozdzielczości `imgsz=1280` z użyciem harmonogramu cosine LR oraz augmentacji Mosaic.
+- **Filtrowanie danych (Real vs Synthetic):** Zbiór treningowy to mieszanka, ale na sam koniec przeprowadziliśmy fine-tuning tylko na prawdziwych zdjęciach z półek. Użyliśmy metadanych `images[*].source_dataset`, żeby wyciąć z treningu obrazy syntetyczne. Przyniosło to zauważalny wzrost mAP.
+- Trening przeprowadziliśmy w rozdzielczości `imgsz=1280`.
 
 ### 2. Inferencja (Jak zmaksymalizowaliśmy mAP@0.5)
 Nasz skrypt `predict.py` przeszedł sporo iteracji. Kluczowe decyzje:
-- **Odblokowanie potencjału modelu (+7.5% mAP z samego kodu):** Dobry model (z Hierarchical Loss, ~63% mAP) to nie wszystko. Zauważyliśmy, że domyślne ustawienia ukrywały jego możliwości. Wymuszenie rozdzielczości inferencji na 1280px (zamiast domyślnych 640px) i poprawne wpięcie natywnego TTA dały nam gigantyczny skok z 63% na 70.5% bez ponownego trenowania sieci.
+- **Odblokowanie potencjału modelu (+7.5% mAP z samego kodu):** Dobry model (z Hierarchical Loss, ~63% mAP) to nie wszystko. Zauważyliśmy, że domyślne ustawienia ukrywały jego możliwości. Wymuszenie rozdzielczości inferencji na 1280px (zamiast domyślnych 640px) i poprawne wpięcie natywnego TTA dały nam duży skok z 63% na 70.5% bez ponownego trenowania sieci.
 - **Złożenie 3 modeli (WBF Ensemble):** Zamiast polegać na jednej sieci, stworzyliśmy zespół (ensemble) 3 najlepszych wariantów modeli. Predykcje łączone są za pomocą algorytmu Weighted Boxes Fusion.
-- **Maksymalizacja Recall (próg 0.001):** Metryka mAP@0.5 mocno karze za pominięcie obiektu (False Negatives), a wybacza fałszywe alarmy, jeśli mają niższy wynik pewności. Obniżyliśmy próg `confidence` do 0.001, żeby złapać dosłownie wszystko, i ustawiliśmy twardy limit 300 detekcji na zdjęcie, żeby rozmiar pliku JSON nie przekroczył 50MB. Odfiltrowujemy też obiekty o zerowych wymiarach — przy tak niskim progu YOLO potrafi wygenerować zdegenerowane boxy, co powodowało odrzucenie zgłoszenia przez system ewaluacyjny.
+- **Maksymalizacja Recall (próg 0.01):** Metryka mAP@0.5 mocno karze za pominięcie obiektu (False Negatives), a wybacza fałszywe alarmy, jeśli mają niższy wynik pewności. Obniżyliśmy próg `confidence` do 0.01, żeby złapać dosłownie wszystko, i ustawiliśmy twardy limit 300 detekcji na zdjęcie. Odfiltrowujemy też obiekty o zerowych wymiarach — przy tak niskim progu YOLO potrafi wygenerować nieprawidłowe boxy, co powodowało odrzucenie zgłoszenia przez system ewaluacyjny.
 
 ### 3. Narzędzia
-- **Infrastruktura (Płatne Chmury):** Zgodnie z regulaminem zgłaszamy wykorzystanie płatnych usług chmurowych do trenowania modeli na mocnych GPU: Hugging Face Jobs (A100) oraz RunPod (A100)
+- **Infrastruktura (Płatne Chmury):** Wykorzystanie płatnych usług chmurowych do trenowania modeli na mocnych GPU: Hugging Face Jobs (A100) oraz RunPod (A100).
 - **AI:** Używaliśmy asystentów Claude Code oraz Codex głównie do szybkiej refaktoryzacji pipeline'u inferencji, generowania boilerplate'u do testów i pomocy przy dokumentacji.
 
 ## Szybki start

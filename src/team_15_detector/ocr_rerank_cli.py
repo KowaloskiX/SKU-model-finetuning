@@ -33,6 +33,7 @@ import argparse
 import json
 import sys
 from collections import defaultdict
+from dataclasses import asdict
 from pathlib import Path
 from typing import Any
 
@@ -50,6 +51,13 @@ from team_15_detector.ocr_rerank import (
 from team_15_detector.rollup import DetectionWithTopK
 from team_15_detector.submission import write_predictions
 from team_15_detector.taxonomy import Taxonomy, load_taxonomy
+
+# Per-worker globals, populated by _worker_init when running with --workers > 1.
+_WORKER_ENGINE: Any = None
+_WORKER_LEXICON: dict[int, Any] | None = None
+_WORKER_CONFIG: RerankConfig | None = None
+_WORKER_TAXONOMY: Taxonomy | None = None
+_WORKER_IMAGES_DIR: Path | None = None
 
 
 def main() -> None:
@@ -88,8 +96,6 @@ def main() -> None:
             file=sys.stderr,
         )
 
-    engine = OCREngine.from_config(use_gpu=not args.no_gpu)
-
     config = RerankConfig(
         conf_threshold=args.ocr_conf_threshold,
         margin_threshold=args.ocr_margin_threshold,
@@ -100,16 +106,33 @@ def main() -> None:
 
     k = int(topk_data.get("info", {}).get("k", 10))
 
-    predictions = run_rerank_pipeline(
-        topk_data=topk_data,
-        images_dir=images_dir,
-        engine=engine,
-        lexicon=lexicon,
-        config=config,
-        taxonomy=taxonomy,
-        k=k,
-        max_detections_per_image=args.max_detections_per_image,
-    )
+    if args.workers > 1:
+        predictions = run_rerank_pipeline_parallel(
+            topk_data=topk_data,
+            images_dir=images_dir,
+            lexicon=lexicon,
+            config=config,
+            taxonomy=taxonomy,
+            k=k,
+            workers=args.workers,
+            use_gpu=not args.no_gpu,
+            max_detections_per_image=args.max_detections_per_image,
+            taxonomy_path=args.taxonomy,
+            hierarchy_map_path=args.hierarchy_map,
+            lexicon_path=args.lexicon,
+        )
+    else:
+        engine = OCREngine.from_config(use_gpu=not args.no_gpu)
+        predictions = run_rerank_pipeline(
+            topk_data=topk_data,
+            images_dir=images_dir,
+            engine=engine,
+            lexicon=lexicon,
+            config=config,
+            taxonomy=taxonomy,
+            k=k,
+            max_detections_per_image=args.max_detections_per_image,
+        )
 
     write_predictions(
         predictions,
@@ -207,6 +230,16 @@ def parse_args() -> argparse.Namespace:
         type=int,
         default=None,
         help="Safety limit for maximum output detections per image",
+    )
+    parser.add_argument(
+        "--workers",
+        type=int,
+        default=1,
+        help=(
+            "Number of parallel OCR worker processes. Each worker loads its own EasyOCR (~600MB RAM). "
+            "On CPU, scales near-linearly with cores (try --workers 4 on an 8-core machine). On MPS, "
+            "stick to --workers 1 since the GPU is the bottleneck."
+        ),
     )
     return parser.parse_args()
 
@@ -321,6 +354,122 @@ def run_rerank_pipeline(
             image_predictions = sorted(image_predictions, key=lambda x: x["score"], reverse=True)[:max_detections_per_image]
 
         predictions.extend(image_predictions)
+
+    return predictions
+
+
+def _worker_init(
+    taxonomy_path: str,
+    hierarchy_map_path: str | None,
+    lexicon_path: str | None,
+    images_dir_str: str,
+    config_kwargs: dict[str, Any],
+    use_gpu: bool,
+) -> None:
+    """Pool initializer: load EasyOCR and the lexicon once per worker process."""
+    global _WORKER_ENGINE, _WORKER_LEXICON, _WORKER_CONFIG, _WORKER_TAXONOMY, _WORKER_IMAGES_DIR
+
+    _WORKER_TAXONOMY = load_taxonomy(Path(taxonomy_path))
+    if hierarchy_map_path and Path(hierarchy_map_path).exists():
+        _WORKER_LEXICON = build_lexicon_from_hierarchy(_WORKER_TAXONOMY, Path(hierarchy_map_path))
+    else:
+        _WORKER_LEXICON = build_lexicon_from_taxonomy(_WORKER_TAXONOMY)
+    if lexicon_path and Path(lexicon_path).exists():
+        _WORKER_LEXICON = merge_lexicon_with_observed(_WORKER_LEXICON, Path(lexicon_path))
+    _WORKER_CONFIG = RerankConfig(**config_kwargs)
+    _WORKER_IMAGES_DIR = Path(images_dir_str)
+    _WORKER_ENGINE = OCREngine.from_config(use_gpu=use_gpu)
+
+
+def _worker_process_image(task: tuple[int, str, list[dict[str, Any]], int, int | None]) -> list[dict[str, Any]]:
+    """Per-image worker task: load image, run OCR rerank, return COCO records."""
+    image_id, file_name, regions, k, max_detections = task
+    assert _WORKER_ENGINE is not None and _WORKER_LEXICON is not None
+    assert _WORKER_CONFIG is not None and _WORKER_TAXONOMY is not None and _WORKER_IMAGES_DIR is not None
+
+    image_path = _WORKER_IMAGES_DIR / file_name
+    try:
+        image_np = np.asarray(Image.open(image_path).convert("RGB"))
+    except Exception as exc:
+        print(f"WARNING: failed to read {image_path}: {exc}", file=sys.stderr)
+        return []
+
+    det_topk = topk_regions_to_detection(regions, k)
+    det_topk = apply_ocr_rerank(image_np, det_topk, _WORKER_ENGINE, _WORKER_LEXICON, _WORKER_CONFIG)
+    records = detection_to_coco_records(det_topk, image_id, _WORKER_TAXONOMY.class_idx_to_category_id)
+
+    if max_detections is not None and len(records) > max_detections:
+        records = sorted(records, key=lambda x: x["score"], reverse=True)[:max_detections]
+    return records
+
+
+def run_rerank_pipeline_parallel(
+    *,
+    topk_data: dict[str, Any],
+    images_dir: Path,
+    lexicon: dict[int, Any],  # unused in workers, kept for API symmetry
+    config: RerankConfig,
+    taxonomy: Taxonomy,
+    k: int,
+    workers: int,
+    use_gpu: bool,
+    max_detections_per_image: int | None = None,
+    taxonomy_path: Path = Path("taxonomy.json"),
+    hierarchy_map_path: Path | None = Path("hierarchy_map.json"),
+    lexicon_path: Path | None = None,
+) -> list[dict[str, Any]]:
+    """Multiprocess version of run_rerank_pipeline.
+
+    Each worker loads its own OCREngine + lexicon via _worker_init; the main
+    process distributes per-image work via a Pool. Returns the flattened
+    list of COCO prediction records.
+    """
+    import multiprocessing as mp
+
+    image_id_to_file: dict[int, str] = {
+        int(entry["image_id"]): str(entry["file_name"]) for entry in topk_data.get("images", [])
+    }
+    regions_by_image: dict[int, list[dict[str, Any]]] = defaultdict(list)
+    for region in topk_data.get("regions", []):
+        regions_by_image[int(region["image_id"])].append(region)
+
+    tasks: list[tuple[int, str, list[dict[str, Any]], int, int | None]] = []
+    for image_id, file_name in image_id_to_file.items():
+        regions = regions_by_image.get(int(image_id), [])
+        if not regions:
+            continue
+        tasks.append((image_id, file_name, regions, k, max_detections_per_image))
+
+    if not tasks:
+        return []
+
+    init_args = (
+        str(taxonomy_path),
+        str(hierarchy_map_path) if hierarchy_map_path else None,
+        str(lexicon_path) if lexicon_path else None,
+        str(images_dir),
+        asdict(config),
+        use_gpu,
+    )
+
+    ctx = mp.get_context("spawn")  # spawn avoids PyTorch fork-safety issues
+    print(
+        f"Launching {workers} OCR workers ({len(tasks)} images, {sum(len(t[2]) for t in tasks)} regions)",
+        file=sys.stderr,
+        flush=True,
+    )
+    predictions: list[dict[str, Any]] = []
+    try:
+        from tqdm import tqdm
+    except ImportError:
+        tqdm = None
+
+    with ctx.Pool(processes=workers, initializer=_worker_init, initargs=init_args) as pool:
+        iterator = pool.imap_unordered(_worker_process_image, tasks, chunksize=1)
+        if tqdm is not None:
+            iterator = tqdm(iterator, total=len(tasks), desc="OCR rerank (parallel)", file=sys.stderr, unit="img")
+        for image_records in iterator:
+            predictions.extend(image_records)
 
     return predictions
 

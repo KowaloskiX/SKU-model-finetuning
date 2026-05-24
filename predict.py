@@ -65,7 +65,7 @@ def main() -> None:
     parser.add_argument(
         "--annotations",
         type=Path,
-        default=Path("test_images.json"),
+        default=Path("test_imagess.json"),
         help="Path to test_images.json for image_id mapping (default: test_images.json)",
     )
     parser.add_argument(

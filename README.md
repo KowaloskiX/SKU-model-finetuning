@@ -11,6 +11,27 @@
 
 Wykrywanie obiektów (object detection) w formacie COCO. Metryka: **mAP@0.5**.
 
+## Opis Podejścia (Team 15)
+
+Oto krótki opis tego, jak podeszliśmy do problemu (i co ostatecznie zadziałało). Zależało nam na wyciągnięciu maxa z mAP@0.5, mieszcząc się w 30-minutowym timeoucie na T4.
+
+### 1. Model i Trening
+Bazujemy na **YOLO11m**. Uznaliśmy, że wersje "l" i "x" są za wolne pod restrykcyjną ewaluację, a "m" daje najlepszy stosunek szybkości do jakości.
+- **Hierarchical Loss:** Ponieważ mamy 369 klas i mnóstwo podobnych do siebie produktów (np. ta sama marka, inna pojemność), zmusiliśmy model do uczenia się taksonomii (najpierw zgadnij markę, potem wariant).
+- **Filtrowanie danych (Real vs Synthetic):** Zbiór treningowy to mix, ale na sam koniec zrobiliśmy fine-tuning tylko na prawdziwych zdjęciach z półek. Użyliśmy metadanych `images[*].source_dataset` żeby wyciąć z treningu obrazki syntetyczne (`SIDG_TRAIN` i `SIDG_SYNTH_TRAIN`). Dało to fajnego boosta do mAP.
+- Trening szedł w `imgsz=1280` z użyciem cosine LR i Mosaic.
+
+### 2. Inferencja (Jak zmaksymalizowaliśmy mAP@0.5)
+Nasz `predict.py` przeszedł sporo iteracji. Kluczowe decyzje:
+- **Wyłączenie slicingu (Slicing = zło na tym datasecie):** Na początku kafelkowaliśmy obraz, myśląc, że to pomoże przy małych butelkach. Wynik wpadł do basenu (27%). Okazało się, że slicing ciął produkty na pół i generował fałszywe duplikaty. Wyłączyliśmy to i puszczamy full-frame (1280px) z wbudowanym w YOLO TTA. Wynik od razu skoczył na 61% bez zmiany wag.
+- **3-Model WBF Ensemble:** Zamiast ufać jednej sieci, zrobiliśmy ensemble 3 najlepszych wariantów modeli. Głosują razem za pomocą Weighted Boxes Fusion.
+- **Max Recall (0.001 conf):** Metryka mAP@0.5 mocno karze za pominięcie obiektu (FN), a wybacza fałszywe alarmy (jeśli mają niższy score). Skręciliśmy `confidence` do 0.001, żeby złapać dosłownie wszystko, i ustawiliśmy hard limit 300 detekcji na zdjęcie, żeby JSON nie przekroczył 50MB. (Pro tip: odfiltrowujemy tu boxy o zerowych wymiarach, bo YOLO ma z tym buga przy niskim conf, co wywalało ewaluator).
+
+### 3. Kompromisy i Narzędzia
+- **Co wyrzuciliśmy:** Testowaliśmy OCR do czytania etykiet i dwuetapowe podejście z wycinaniem boxów (Crop-and-Reclassify), ale to było po prostu za wolne pod 30-minutowy limit na T4.
+- **Infrastruktura (Płatne Chmury):** Zgodnie z regulaminem zgłaszamy wykorzystanie płatnych usług chmurowych do trenowania modeli na mocnych GPU: Hugging Face Jobs (A100) oraz RunPod (A100)
+- **AI:** Używaliśmy asystentów Claude Code oraz Codex głównie do szybkiej refaktoryzacji pipeline'u inferencji, generowania boilerplate'u do testów i pomocy przy dokumentacji.
+
 ## Szybki start
 
 ```bash

@@ -32,6 +32,13 @@ class TrainConfig:
     lrf: float | None = None
     cos_lr: bool | None = None
     warmup_epochs: float | None = None
+    # Augmentation / freezing knobs (None => Ultralytics defaults: mosaic=1.0,
+    # close_mosaic=10, freeze=None). For a short refinement run from a converged
+    # model, set mosaic=0.0 -- mosaic-collaged images fight the polishing step.
+    # `freeze` can pin the first N backbone layers and refine only the head.
+    mosaic: float | None = None
+    close_mosaic: int | None = None
+    freeze: int | None = None
 
 
 @dataclass(frozen=True)
@@ -93,6 +100,24 @@ def parse_args() -> TrainConfig:
         default=None,
         help="Warmup epochs (Ultralytics default 3.0). Use 1.0 or less for short refinement runs.",
     )
+    parser.add_argument(
+        "--mosaic",
+        type=float,
+        default=None,
+        help="Mosaic augmentation probability (Ultralytics default 1.0). Set to 0.0 for refinement runs of already-converged models -- mosaic-collaged images fight final-stage polishing.",
+    )
+    parser.add_argument(
+        "--close-mosaic",
+        type=int,
+        default=None,
+        help="Disable mosaic for the last N epochs of training (Ultralytics default 10). With epochs<=10 this never fires; set --mosaic 0.0 instead for a short refinement run.",
+    )
+    parser.add_argument(
+        "--freeze",
+        type=int,
+        default=None,
+        help="Freeze the first N layers (backbone) and refine only the head. Useful to avoid catastrophic forgetting on a converged checkpoint. Common: --freeze 10.",
+    )
     args = parser.parse_args()
 
     return TrainConfig(
@@ -113,6 +138,9 @@ def parse_args() -> TrainConfig:
         lrf=args.lrf,
         cos_lr=args.cos_lr,
         warmup_epochs=args.warmup_epochs,
+        mosaic=args.mosaic,
+        close_mosaic=args.close_mosaic,
+        freeze=args.freeze,
     )
 
 
@@ -162,6 +190,12 @@ def build_train_kwargs(config: TrainConfig, *, device_info: DeviceInfo | None = 
         kwargs["cos_lr"] = config.cos_lr
     if config.warmup_epochs is not None:
         kwargs["warmup_epochs"] = config.warmup_epochs
+    if config.mosaic is not None:
+        kwargs["mosaic"] = config.mosaic
+    if config.close_mosaic is not None:
+        kwargs["close_mosaic"] = config.close_mosaic
+    if config.freeze is not None:
+        kwargs["freeze"] = config.freeze
     return kwargs
 
 

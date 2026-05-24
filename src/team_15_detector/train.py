@@ -24,6 +24,14 @@ class TrainConfig:
     patience: int = 20
     exist_ok: bool = False
     deterministic: bool = True
+    # Learning-rate / scheduler knobs (None => Ultralytics defaults: lr0=0.01,
+    # lrf=0.01, cos_lr=False, warmup_epochs=3.0). Override these for fine-tune
+    # refinement runs from an already-converged best.pt -- typical safe values:
+    #   lr0=0.0005, lrf=0.01, cos_lr=True, warmup_epochs=1.0, epochs=5-10
+    lr0: float | None = None
+    lrf: float | None = None
+    cos_lr: bool | None = None
+    warmup_epochs: float | None = None
 
 
 @dataclass(frozen=True)
@@ -40,20 +48,51 @@ def main() -> None:
 
 
 def parse_args() -> TrainConfig:
-    parser = argparse.ArgumentParser(description="Fine-tune a YOLO detector on the prepared Hackology dataset")
-    parser.add_argument("--data", type=Path, default=TrainConfig.data, help="YOLO dataset.yaml path from prepare-yolo-dataset")
-    parser.add_argument("--model", default=TrainConfig.model, help="Base model or checkpoint path")
+    parser = argparse.ArgumentParser(
+        description="Fine-tune a YOLO detector on the prepared Hackology dataset")
+    parser.add_argument("--data", type=Path, default=TrainConfig.data,
+                        help="YOLO dataset.yaml path from prepare-yolo-dataset")
+    parser.add_argument("--model", default=TrainConfig.model,
+                        help="Base model or checkpoint path")
     parser.add_argument("--epochs", type=int, default=TrainConfig.epochs)
     parser.add_argument("--imgsz", type=int, default=TrainConfig.imgsz)
-    parser.add_argument("--batch", type=parse_batch_value, default=TrainConfig.batch)
-    parser.add_argument("--device", default=TrainConfig.device, help="Ultralytics device: auto, 0, 0,1, mps, or cpu")
+    parser.add_argument("--batch", type=parse_batch_value,
+                        default=TrainConfig.batch)
+    parser.add_argument("--device", default=TrainConfig.device,
+                        help="Ultralytics device: auto, 0, 0,1, mps, or cpu")
     parser.add_argument("--project", type=Path, default=TrainConfig.project)
     parser.add_argument("--name", default=TrainConfig.name)
     parser.add_argument("--seed", type=int, default=TrainConfig.seed)
     parser.add_argument("--workers", type=int, default=TrainConfig.workers)
     parser.add_argument("--patience", type=int, default=TrainConfig.patience)
-    parser.add_argument("--exist-ok", action="store_true", help="Allow Ultralytics to reuse an existing run directory")
-    parser.add_argument("--non-deterministic", action="store_true", help="Disable deterministic training mode")
+    parser.add_argument("--exist-ok", action="store_true",
+                        help="Allow Ultralytics to reuse an existing run directory")
+    parser.add_argument("--non-deterministic", action="store_true",
+                        help="Disable deterministic training mode")
+    parser.add_argument(
+        "--lr0",
+        type=float,
+        default=None,
+        help="Initial learning rate (Ultralytics default 0.01). For fine-tune refinement from best.pt try 0.0005.",
+    )
+    parser.add_argument(
+        "--lrf",
+        type=float,
+        default=None,
+        help="Final LR fraction of lr0 (Ultralytics default 0.01).",
+    )
+    parser.add_argument(
+        "--cos-lr",
+        action=argparse.BooleanOptionalAction,
+        default=None,
+        help="Use cosine LR schedule (Ultralytics default False). Recommended ON for short fine-tune runs.",
+    )
+    parser.add_argument(
+        "--warmup-epochs",
+        type=float,
+        default=None,
+        help="Warmup epochs (Ultralytics default 3.0). Use 1.0 or less for short refinement runs.",
+    )
     args = parser.parse_args()
 
     return TrainConfig(
@@ -70,6 +109,10 @@ def parse_args() -> TrainConfig:
         patience=args.patience,
         exist_ok=args.exist_ok,
         deterministic=not args.non_deterministic,
+        lr0=args.lr0,
+        lrf=args.lrf,
+        cos_lr=args.cos_lr,
+        warmup_epochs=args.warmup_epochs,
     )
 
 
@@ -81,18 +124,21 @@ def train_model(config: TrainConfig) -> dict[str, Any]:
 
     model = YOLO(config.model)
     train_kwargs = build_train_kwargs(config)
-    print(f"Using training device: {train_kwargs['device']} (requested: {config.device})", file=sys.stderr)
+    print(
+        f"Using training device: {train_kwargs['device']} (requested: {config.device})", file=sys.stderr)
     results = model.train(**train_kwargs)
     save_dir = Path(results.save_dir)
-    metadata = build_training_metadata(config=config, save_dir=save_dir, repo_dir=Path.cwd(), train_kwargs=train_kwargs)
+    metadata = build_training_metadata(
+        config=config, save_dir=save_dir, repo_dir=Path.cwd(), train_kwargs=train_kwargs)
     metadata_path = save_dir / "train_metadata.json"
     metadata["outputs"]["metadata_path"] = str(metadata_path)
-    metadata_path.write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
+    metadata_path.write_text(json.dumps(
+        metadata, indent=2) + "\n", encoding="utf-8")
     return metadata
 
 
 def build_train_kwargs(config: TrainConfig, *, device_info: DeviceInfo | None = None) -> dict[str, Any]:
-    return {
+    kwargs: dict[str, Any] = {
         "data": str(config.data),
         "epochs": config.epochs,
         "imgsz": config.imgsz,
@@ -106,6 +152,17 @@ def build_train_kwargs(config: TrainConfig, *, device_info: DeviceInfo | None = 
         "exist_ok": config.exist_ok,
         "deterministic": config.deterministic,
     }
+    # Only forward LR knobs that the user explicitly set; otherwise let
+    # Ultralytics use its defaults so existing training runs reproduce exactly.
+    if config.lr0 is not None:
+        kwargs["lr0"] = config.lr0
+    if config.lrf is not None:
+        kwargs["lrf"] = config.lrf
+    if config.cos_lr is not None:
+        kwargs["cos_lr"] = config.cos_lr
+    if config.warmup_epochs is not None:
+        kwargs["warmup_epochs"] = config.warmup_epochs
+    return kwargs
 
 
 def parse_batch_value(value: str) -> int | float:
@@ -135,7 +192,8 @@ def resolve_device(device: str, *, device_info: DeviceInfo | None = None) -> int
         return "cpu"
     if normalized == "mps":
         if not info.mps_available:
-            raise ValueError("device=mps requested, but PyTorch MPS is not available")
+            raise ValueError(
+                "device=mps requested, but PyTorch MPS is not available")
         return "mps"
 
     if stripped.isdigit():
@@ -146,7 +204,8 @@ def resolve_device(device: str, *, device_info: DeviceInfo | None = None) -> int
             return "mps"
         if device_index == 0:
             return "cpu"
-        raise ValueError(f"device={stripped} requested, but only {info.cuda_device_count} CUDA device(s) are available")
+        raise ValueError(
+            f"device={stripped} requested, but only {info.cuda_device_count} CUDA device(s) are available")
     return stripped
 
 
@@ -159,7 +218,8 @@ def detect_device_info() -> DeviceInfo:
     cuda_available = bool(torch.cuda.is_available())
     cuda_device_count = int(torch.cuda.device_count()) if cuda_available else 0
     mps_backend = getattr(torch.backends, "mps", None)
-    mps_available = bool(mps_backend is not None and mps_backend.is_available())
+    mps_available = bool(
+        mps_backend is not None and mps_backend.is_available())
     return DeviceInfo(cuda_available=cuda_available, cuda_device_count=cuda_device_count, mps_available=mps_available)
 
 

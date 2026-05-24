@@ -136,7 +136,7 @@ def taxonomic_rollup(
             if best_parent is not None and best_sum >= rollup_threshold:
                 idxs = groups[best_parent]
                 argmax_in_group = idxs[int(np.argmax(top_scores[idxs]))]
-                out_scores[i] = best_sum
+                out_scores[i] = min(best_sum, 1.0)
                 out_labels[i] = int(top_labels[argmax_in_group])
                 keep_mask[i] = True
                 resolved = True

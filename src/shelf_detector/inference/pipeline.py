@@ -20,6 +20,23 @@ from shelf_detector.taxonomy import load_taxonomy
 IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".bmp", ".tiff"}
 
 
+def list_image_files(input_dir: Path) -> list[Path]:
+    """Return image files directly inside input_dir, sorted by file name."""
+    return sorted(
+        [path for path in input_dir.iterdir() if path.is_file() and path.suffix.lower() in IMAGE_EXTENSIONS],
+        key=lambda path: path.name,
+    )
+
+
+def resolve_prediction_image_dir(input_dir: Path) -> Path:
+    """Resolve common judge dataset layouts to the directory containing images."""
+    candidates = [input_dir, input_dir / "images", input_dir / "test" / "images", input_dir / "public_test" / "images"]
+    for candidate in candidates:
+        if candidate.is_dir() and list_image_files(candidate):
+            return candidate
+    return input_dir
+
+
 def load_image_id_map(annotations_path: Path) -> dict[str, int]:
     """Load mapping from file name to image_id from COCO-like annotations."""
     if not annotations_path.exists():
@@ -40,6 +57,11 @@ def iter_prediction_images(input_dir: Path, filename_to_id: dict[str, int]) -> l
         if path.exists():
             files.append(path)
     return files
+
+
+def fallback_image_id_map(image_paths: list[Path], *, start: int = 1) -> dict[str, int]:
+    """Build deterministic image IDs when the judge provides only an image folder."""
+    return {path.name: image_id for image_id, path in enumerate(image_paths, start=start)}
 
 
 def yolo_box_to_coco_bbox(x1: float, y1: float, x2: float, y2: float) -> list[float]:
@@ -379,6 +401,7 @@ def predict_directory(
 
     taxonomy = load_taxonomy(taxonomy_path)
     class_idx_to_category_id = taxonomy.class_idx_to_category_id
+    image_dir = resolve_prediction_image_dir(input_dir)
     filename_to_id = load_image_id_map(annotations_path)
 
     hierarchy_map = None
@@ -391,7 +414,16 @@ def predict_directory(
         else:
             hierarchy_map = load_hierarchy_map(rollup_hierarchy_path)
 
-    image_paths = iter_prediction_images(input_dir, filename_to_id)
+    image_paths = iter_prediction_images(image_dir, filename_to_id)
+    if not image_paths:
+        if filename_to_id:
+            print(
+                f"WARNING: no images in {image_dir} matched {annotations_path}; "
+                "falling back to sorted input images with synthetic image_id values.",
+                file=sys.stderr,
+            )
+        image_paths = list_image_files(image_dir)
+        filename_to_id = fallback_image_id_map(image_paths)
     if not image_paths:
         return []
 

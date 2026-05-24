@@ -4,7 +4,12 @@ import argparse
 import sys
 from pathlib import Path
 
-from shelf_detector.inference.pipeline import predict_directory
+from shelf_detector.inference.pipeline import (
+    iter_prediction_images,
+    load_image_id_map,
+    predict_directory,
+    resolve_prediction_image_dir,
+)
 from shelf_detector.inference.submission import write_predictions
 from shelf_detector.taxonomy import load_taxonomy as _load_taxonomy
 
@@ -231,6 +236,8 @@ def main() -> None:
         sys.exit(1)
 
     ensemble_paths = [p.strip() for p in args.ensemble.split(",") if p.strip()] if args.ensemble else []
+    image_dir = resolve_prediction_image_dir(args.input)
+    validate_image_ids = bool(iter_prediction_images(image_dir, load_image_id_map(args.annotations)))
 
     predictions = predict_directory(
         input_dir=args.input,
@@ -268,6 +275,7 @@ def main() -> None:
         args.output,
         annotations_path=args.annotations,
         taxonomy_path=args.taxonomy,
+        validate_image_ids=validate_image_ids,
     )
     print(f"Wrote {len(predictions)} predictions to {args.output}")
 

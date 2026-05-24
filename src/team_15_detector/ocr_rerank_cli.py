@@ -43,6 +43,7 @@ from team_15_detector.ocr_rerank import (
     OCREngine,
     RerankConfig,
     apply_ocr_rerank,
+    build_lexicon_from_hierarchy,
     build_lexicon_from_taxonomy,
     merge_lexicon_with_observed,
 )
@@ -68,7 +69,16 @@ def main() -> None:
     topk_data = json.loads(topk_path.read_text(encoding="utf-8"))
     taxonomy = load_taxonomy(args.taxonomy)
 
-    lexicon = build_lexicon_from_taxonomy(taxonomy)
+    if args.hierarchy_map is not None and args.hierarchy_map.exists():
+        lexicon = build_lexicon_from_hierarchy(taxonomy, args.hierarchy_map)
+        print(f"Loaded hierarchy from {args.hierarchy_map} for triage", file=sys.stderr)
+    else:
+        lexicon = build_lexicon_from_taxonomy(taxonomy)
+        if args.hierarchy_map is not None:
+            print(
+                f"NOTE: --hierarchy-map {args.hierarchy_map} not found; falling back to heuristic brand-token triage",
+                file=sys.stderr,
+            )
     if args.lexicon is not None and args.lexicon.exists():
         lexicon = merge_lexicon_with_observed(lexicon, args.lexicon)
         print(f"Loaded observed-token lexicon from {args.lexicon}", file=sys.stderr)
@@ -85,6 +95,7 @@ def main() -> None:
         margin_threshold=args.ocr_margin_threshold,
         blend_alpha=args.blend_alpha,
         max_ocr_per_image=args.max_ocr_per_image,
+        original_conf_gate=args.original_conf_gate,
     )
 
     k = int(topk_data.get("info", {}).get("k", 10))
@@ -142,6 +153,15 @@ def parse_args() -> argparse.Namespace:
         help="Optional observed-token lexicon JSON (produced by `build-ocr-lexicon`)",
     )
     parser.add_argument(
+        "--hierarchy-map",
+        type=Path,
+        default=Path("hierarchy_map.json"),
+        help=(
+            "Optional hierarchy_map.json. When present, triage uses authoritative L1_brand "
+            "/ L2_variant keys instead of the CamelCase brand-token heuristic."
+        ),
+    )
+    parser.add_argument(
         "--annotations",
         type=Path,
         default=Path("test_images.json"),
@@ -171,6 +191,16 @@ def parse_args() -> argparse.Namespace:
         type=int,
         default=RerankConfig.max_ocr_per_image,
         help="Hard cap on OCR calls per image (budget protection)",
+    )
+    parser.add_argument(
+        "--original-conf-gate",
+        type=float,
+        default=RerankConfig.original_conf_gate,
+        help=(
+            "Skip OCR override when the detector's original top-1 score is at or above "
+            "this value. Default 0.30 (validated on val_small: +0.32 mAP@0.5). Raise toward "
+            "1.01 to let OCR override more aggressively; lower to make OCR more conservative."
+        ),
     )
     parser.add_argument(
         "--max-detections-per-image",

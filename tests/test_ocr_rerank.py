@@ -101,6 +101,29 @@ def test_should_ocr_triggers_on_same_brand_topk_collision():
     assert reason == "same_brand_topk"
 
 
+def test_should_ocr_prefers_hierarchy_l1_brand_when_available():
+    # When L1 hierarchy keys are populated, triage uses them in preference to
+    # the CamelCase brand-token heuristic. ChiReg vs ChiRegXv would split
+    # under the heuristic but resolve correctly via the explicit L1 key.
+    sig = {
+        0: ClassSignature(0, "ChiReg_x", ("chi", "reg"), (), (), l1_brand="ChiReg", l2_variant="ChiReg|12Yo"),
+        1: ClassSignature(1, "ChiReg_y", ("chi", "reg"), (), (), l1_brand="ChiReg", l2_variant="ChiReg|14Yo"),
+    }
+    decision, reason = should_ocr((0.0, 0.0, 200.0, 200.0), [(0, 0.95), (1, 0.10)], sig, RerankConfig())
+    assert decision is True
+    assert reason == "same_brand_topk_l1"
+
+
+def test_should_ocr_does_not_trigger_on_cross_l1_brand_collision():
+    # Two confident candidates from *different* L1 brands → not OCR's job.
+    sig = {
+        0: ClassSignature(0, "Abel_x", ("abel",), (), (), l1_brand="Abel"),
+        1: ClassSignature(1, "Glen_y", ("glen",), (), (), l1_brand="Glen"),
+    }
+    decision, _ = should_ocr((0.0, 0.0, 200.0, 200.0), [(0, 0.95), (1, 0.30)], sig, RerankConfig())
+    assert decision is False
+
+
 def test_rerank_promotes_better_ocr_match():
     sig_12 = ClassSignature(0, "Abel_12Yo", ("abel",), ("12yo", "12"), ("abel", "12yo", "12"))
     sig_14 = ClassSignature(1, "Abel_14Yo", ("abel",), ("14yo", "14"), ("abel", "14yo", "14"))

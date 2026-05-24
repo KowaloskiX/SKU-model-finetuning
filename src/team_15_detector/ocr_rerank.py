@@ -19,7 +19,7 @@ from __future__ import annotations
 
 import json
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
@@ -38,6 +38,9 @@ class ClassSignature:
         (age, volume, pack size).
     observed_tokens: optional, OCR-derived tokens from training crops; bumps
         match score when present.
+    l1_brand / l2_variant: optional taxonomy parent keys, populated from
+        hierarchy_map.json when available. Used by triage to detect same-brand
+        top-K collisions more reliably than the brand-tokens heuristic.
     """
 
     class_idx: int
@@ -46,6 +49,8 @@ class ClassSignature:
     discriminative_tokens: tuple[str, ...]
     all_tokens: tuple[str, ...]
     observed_tokens: tuple[str, ...] = ()
+    l1_brand: str | None = None
+    l2_variant: str | None = None
 
 
 @dataclass(frozen=True)
@@ -64,6 +69,12 @@ class RerankConfig:
     same_brand_topk_trigger: bool = True
     min_ocr_signal_to_rerank: float = 0.2
     max_ocr_per_image: int = 40
+    # Only let OCR override the original top-1 when the detector's
+    # original confidence was below this value. Empirically (val_small):
+    # gate=1.01 → ~0.8 pt mAP regression; gate=0.30 → +0.32 pt over
+    # baseline. Confident YOLO predictions are usually right; OCR adds
+    # noise when it tries to correct them.
+    original_conf_gate: float = 0.30
 
 
 _CAMEL_RE = re.compile(r"[A-Z][a-z]+")
@@ -146,6 +157,35 @@ def build_lexicon_from_taxonomy(taxonomy: Any) -> dict[int, ClassSignature]:
     return {int(class_idx): parse_class_name(int(class_idx), str(name)) for class_idx, name in taxonomy.yolo_names.items()}
 
 
+def build_lexicon_from_hierarchy(taxonomy: Any, hierarchy_map_path: Path | str) -> dict[int, ClassSignature]:
+    """Like build_lexicon_from_taxonomy, but enriched with L1/L2 hierarchy keys.
+
+    The hierarchy keys make triage more reliable: instead of guessing brand
+    boundaries by CamelCase-splitting class names, we read the authoritative
+    L1_brand / L2_variant parent keys from hierarchy_map.json. Falls back to
+    the heuristic lexicon if any class cannot be resolved against the map.
+    """
+    hierarchy_map_path = Path(hierarchy_map_path)
+    base = build_lexicon_from_taxonomy(taxonomy)
+    if not hierarchy_map_path.exists():
+        return base
+
+    from team_15_detector.rollup import build_class_idx_lookup, load_hierarchy_map
+
+    hierarchy_map = load_hierarchy_map(hierarchy_map_path)
+    parent_lookup = build_class_idx_lookup(hierarchy_map, taxonomy.class_idx_to_category_id)
+
+    out: dict[int, ClassSignature] = {}
+    for class_idx, sig in base.items():
+        parents = parent_lookup.get(class_idx, {})
+        out[class_idx] = replace(
+            sig,
+            l1_brand=parents.get("L1_brand"),
+            l2_variant=parents.get("L2_variant"),
+        )
+    return out
+
+
 def merge_lexicon_with_observed(base: dict[int, ClassSignature], observed_path: Path | str) -> dict[int, ClassSignature]:
     """Attach OCR-observed tokens from an offline pass.
 
@@ -158,14 +198,7 @@ def merge_lexicon_with_observed(base: dict[int, ClassSignature], observed_path: 
     out: dict[int, ClassSignature] = {}
     for class_idx, sig in base.items():
         observed = observed_map.get(str(class_idx), [])
-        out[class_idx] = ClassSignature(
-            class_idx=sig.class_idx,
-            class_name=sig.class_name,
-            brand_tokens=sig.brand_tokens,
-            discriminative_tokens=sig.discriminative_tokens,
-            all_tokens=sig.all_tokens,
-            observed_tokens=tuple(observed),
-        )
+        out[class_idx] = replace(sig, observed_tokens=tuple(observed))
     return out
 
 
@@ -200,18 +233,25 @@ def should_ocr(
         if margin < config.margin_threshold:
             return True, f"close_margin={margin:.2f}"
     if config.same_brand_topk_trigger and len(candidates) >= 2:
-        brands_seen = set()
-        for label, _ in candidates:
-            sig = lexicon.get(label)
-            if sig is None:
-                continue
-            brands_seen.add(tuple(sig.brand_tokens))
-        # Same brand across multiple distinct classes in top-K → OCR's sweet spot.
         unique_labels = {label for label, _ in candidates}
-        if len(brands_seen) == 1 and len(unique_labels) >= 2:
-            only_brand = next(iter(brands_seen))
-            if only_brand:
-                return True, "same_brand_topk"
+        sigs = [lexicon.get(label) for label, _ in candidates]
+        sigs = [s for s in sigs if s is not None]
+
+        # Preferred path: use the authoritative L1 brand key from hierarchy_map.
+        # All candidates share L1, at least two differ at L2 or below → OCR sweet spot.
+        l1_keys = {s.l1_brand for s in sigs if s.l1_brand is not None}
+        if len(sigs) >= 2 and len(l1_keys) == 1 and len(unique_labels) >= 2:
+            l2_keys = {s.l2_variant for s in sigs if s.l2_variant is not None}
+            if len(l2_keys) >= 2 or any(s.l2_variant is None for s in sigs):
+                return True, "same_brand_topk_l1"
+
+        # Fallback: heuristic brand-tokens match for lexicons built without hierarchy.
+        if not l1_keys:
+            brands_seen = {tuple(s.brand_tokens) for s in sigs}
+            if len(brands_seen) == 1 and len(unique_labels) >= 2:
+                only_brand = next(iter(brands_seen))
+                if only_brand:
+                    return True, "same_brand_topk"
     return False, "confident"
 
 
@@ -394,6 +434,10 @@ def apply_ocr_rerank(
             break
         bbox = tuple(float(v) for v in det_topk.xyxy[idx].tolist())
         candidates = _topk_unique_labels(det_topk.top_k_labels[idx], det_topk.top_k_scores[idx])
+        original_top1_score = float(det_topk.scores[idx])
+        # Skip confident detections: they're usually right, OCR adds noise.
+        if original_top1_score >= config.original_conf_gate:
+            continue
         decision, _reason = should_ocr(bbox, candidates, lexicon, config)
         if not decision:
             continue
@@ -416,7 +460,12 @@ def apply_ocr_rerank(
         new_top_k_labels[idx] = new_lab
         new_top_k_scores[idx] = new_sc
         new_labels[idx] = reranked[0][0]
-        new_scores[idx] = reranked[0][1]
+        # Use the original detection's score as the output confidence: OCR
+        # rerank only changes the *label*, not the detector's objectness
+        # estimate. Writing the blended score here would otherwise depress
+        # correctly-relabelled detections below incorrect high-conf peers in
+        # the COCO mAP ranking.
+        new_scores[idx] = original_top1_score
 
     return DetectionWithTopK(
         xyxy=det_topk.xyxy,

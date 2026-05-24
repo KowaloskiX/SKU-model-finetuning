@@ -30,6 +30,7 @@ calibrate-temperature = "team_15_detector.calibration:main"
 collect-calibration-data = "team_15_detector.collect_calibration_data:main"
 build-ocr-lexicon = "team_15_detector.build_ocr_lexicon:main"
 ocr-rerank = "team_15_detector.ocr_rerank_cli:main"
+enrich-topk = "team_15_detector.topk_enrich_cli:main"
 
 [build-system]
 requires = ["hatchling"]

@@ -79,3 +79,8 @@ data/raw/*.bak
 data
 test-submissions
 **/test_predictions.json
+hf-artifacts
+
+runs/**
+!runs/**/
+!runs/**/best.pt

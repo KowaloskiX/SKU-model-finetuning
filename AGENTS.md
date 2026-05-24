@@ -22,13 +22,18 @@
 ## Commands
 - Install runtime deps: `uv sync` or `mise run install`.
 - Install dev deps: `uv sync --all-packages --all-extras` or `mise run install-dev`.
-- Run public-test inference: `uv run predict --input data/public_test/images/ --annotations test_images.json --output submissions/predictions.json`.
+- Prepare YOLO train/val data: `uv run prepare-yolo-dataset --annotations data/train/annotations.json --images data/train/images --taxonomy taxonomy.json --output data/yolo --train-ratio 0.85 --seed 42`.
+- Fine-tune first-pass YOLO: `uv run train-detector --data data/yolo/dataset.yaml --model yolov8n.pt --epochs 30 --imgsz 640 --batch 16 --device auto --seed 42`; `auto` selects CUDA, Apple MPS, then CPU.
+- Train on private Hugging Face Jobs: see `docs/huggingface-jobs-training.md`; all HF datasets/repos must remain private under your `$HF_DATASET_REPO`, and only training runs on HF.
+- Evaluate local val split: `uv run evaluate-detector --data data/yolo/dataset.yaml --model runs/train/yolov8n-finetune/weights/best.pt --imgsz 640 --batch 16 --device auto`.
+- Run public-test inference (full-frame): `uv run predict --input data/public_test/images/ --annotations test_images.json --output submissions/predictions.json`.
+- Run public-test inference (sliced): `uv run predict --input data/public_test/images/ --annotations test_images.json --output submissions/predictions.json --slicing --tile-size 1024 --tile-overlap 0.2 --confidence 0.15 --slice-iou-threshold 0.5`.
 - Run pre-commit checks: `mise run pre-commit` or `pre-commit run -a`; hooks run `ruff --fix`, `ruff-format`, YAML/JSON checks, and large-file checks.
 - Run all tests when present: `mise run test`; focused tests should use `uv run --all-packages --all-extras pytest tests/<path> -q`.
 
 ## Project Structure
 - Keep `predict.py` as a thin, stable CLI shim; do not break its flags when refactoring internals.
-- Put reusable implementation under `src/team_15_detector/` once logic grows beyond the baseline, and update `pyproject.toml` packaging/script config in the same change.
+- Put reusable implementation under `src/shelf_detector/` once logic grows beyond the baseline, and update `pyproject.toml` packaging/script config in the same change.
 - Mirror production modules with `tests/` for validation helpers, category mapping, COCO output formatting, and CLI argument behavior.
 - Keep notebooks in `notebooks/` for EDA/training only; production inference must run without notebook state or manual steps.
 - Keep generated outputs under `submissions/` only when intentionally submitting; use `test-submissions/` or ignored local files for experiments.

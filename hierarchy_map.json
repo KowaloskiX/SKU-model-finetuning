@@ -1,0 +1,6644 @@
+{
+  "1": {
+    "category_id": 1,
+    "name": "AbelAbuna_WHI_SinSco_BUT_700ml_00_00",
+    "brand": "AbelAbuna",
+    "super_category": "WHI",
+    "variant": "SinSco",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "AbelAbuna",
+      "L2_variant": "AbelAbuna|SinSco",
+      "L3_pkg": "AbelAbuna|SinSco|BUT",
+      "L4_vol": "AbelAbuna|SinSco|BUT|700ml"
+    }
+  },
+  "2": {
+    "category_id": 2,
+    "name": "AbelAbuna_WHI_SinSco_BUT_700ml_01_00",
+    "brand": "AbelAbuna",
+    "super_category": "WHI",
+    "variant": "SinSco",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "AbelAbuna",
+      "L2_variant": "AbelAbuna|SinSco",
+      "L3_pkg": "AbelAbuna|SinSco|BUT",
+      "L4_vol": "AbelAbuna|SinSco|BUT|700ml"
+    }
+  },
+  "3": {
+    "category_id": 3,
+    "name": "AbelAbuna_WHI_SinSco_TUB_700ml_00_00",
+    "brand": "AbelAbuna",
+    "super_category": "WHI",
+    "variant": "SinSco",
+    "packaging": "TUB",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "AbelAbuna",
+      "L2_variant": "AbelAbuna|SinSco",
+      "L3_pkg": "AbelAbuna|SinSco|TUB",
+      "L4_vol": "AbelAbuna|SinSco|TUB|700ml"
+    }
+  },
+  "4": {
+    "category_id": 4,
+    "name": "AbelAbuna_WHI_SinSco_TUB_700ml_01_00",
+    "brand": "AbelAbuna",
+    "super_category": "WHI",
+    "variant": "SinSco",
+    "packaging": "TUB",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "AbelAbuna",
+      "L2_variant": "AbelAbuna|SinSco",
+      "L3_pkg": "AbelAbuna|SinSco|TUB",
+      "L4_vol": "AbelAbuna|SinSco|TUB|700ml"
+    }
+  },
+  "5": {
+    "category_id": 5,
+    "name": "AbelCasgAnn_WHI_SinSco_BUT_700ml_00_00",
+    "brand": "AbelCasgAnn",
+    "super_category": "WHI",
+    "variant": "SinSco",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "AbelCasgAnn",
+      "L2_variant": "AbelCasgAnn|SinSco",
+      "L3_pkg": "AbelCasgAnn|SinSco|BUT",
+      "L4_vol": "AbelCasgAnn|SinSco|BUT|700ml"
+    }
+  },
+  "6": {
+    "category_id": 6,
+    "name": "AbelCasgAnn_WHI_SinSco_BUT_700ml_01_00",
+    "brand": "AbelCasgAnn",
+    "super_category": "WHI",
+    "variant": "SinSco",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "AbelCasgAnn",
+      "L2_variant": "AbelCasgAnn|SinSco",
+      "L3_pkg": "AbelCasgAnn|SinSco|BUT",
+      "L4_vol": "AbelCasgAnn|SinSco|BUT|700ml"
+    }
+  },
+  "7": {
+    "category_id": 7,
+    "name": "AbelCasgAnn_WHI_SinSco_TUB_700ml_00_00",
+    "brand": "AbelCasgAnn",
+    "super_category": "WHI",
+    "variant": "SinSco",
+    "packaging": "TUB",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "AbelCasgAnn",
+      "L2_variant": "AbelCasgAnn|SinSco",
+      "L3_pkg": "AbelCasgAnn|SinSco|TUB",
+      "L4_vol": "AbelCasgAnn|SinSco|TUB|700ml"
+    }
+  },
+  "8": {
+    "category_id": 8,
+    "name": "AbelCasgAnn_WHI_SinSco_TUB_700ml_01_00",
+    "brand": "AbelCasgAnn",
+    "super_category": "WHI",
+    "variant": "SinSco",
+    "packaging": "TUB",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "AbelCasgAnn",
+      "L2_variant": "AbelCasgAnn|SinSco",
+      "L3_pkg": "AbelCasgAnn|SinSco|TUB",
+      "L4_vol": "AbelCasgAnn|SinSco|TUB|700ml"
+    }
+  },
+  "9": {
+    "category_id": 9,
+    "name": "Abel_WHI_SinSco_12Yo_BUT_700ml_00_00",
+    "brand": "Abel",
+    "super_category": "WHI",
+    "variant": "SinSco_12Yo",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "Abel",
+      "L2_variant": "Abel|SinSco_12Yo",
+      "L3_pkg": "Abel|SinSco_12Yo|BUT",
+      "L4_vol": "Abel|SinSco_12Yo|BUT|700ml"
+    }
+  },
+  "10": {
+    "category_id": 10,
+    "name": "Abel_WHI_SinSco_12Yo_BUT_700ml_01_00",
+    "brand": "Abel",
+    "super_category": "WHI",
+    "variant": "SinSco_12Yo",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "Abel",
+      "L2_variant": "Abel|SinSco_12Yo",
+      "L3_pkg": "Abel|SinSco_12Yo|BUT",
+      "L4_vol": "Abel|SinSco_12Yo|BUT|700ml"
+    }
+  },
+  "11": {
+    "category_id": 11,
+    "name": "Abel_WHI_SinSco_12Yo_KAR_2SZK_700ml_00_00",
+    "brand": "Abel",
+    "super_category": "WHI",
+    "variant": "SinSco_12Yo",
+    "packaging": "KAR",
+    "set_qty": "2SZK",
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "Abel",
+      "L2_variant": "Abel|SinSco_12Yo",
+      "L3_pkg": "Abel|SinSco_12Yo|KAR",
+      "L4_vol": "Abel|SinSco_12Yo|KAR|2SZK|700ml"
+    }
+  },
+  "12": {
+    "category_id": 12,
+    "name": "Abel_WHI_SinSco_12Yo_KAR_2SZK_700ml_01_00",
+    "brand": "Abel",
+    "super_category": "WHI",
+    "variant": "SinSco_12Yo",
+    "packaging": "KAR",
+    "set_qty": "2SZK",
+    "volume": "700ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "Abel",
+      "L2_variant": "Abel|SinSco_12Yo",
+      "L3_pkg": "Abel|SinSco_12Yo|KAR",
+      "L4_vol": "Abel|SinSco_12Yo|KAR|2SZK|700ml"
+    }
+  },
+  "13": {
+    "category_id": 13,
+    "name": "Abel_WHI_SinSco_12Yo_TUB_700ml_00_00",
+    "brand": "Abel",
+    "super_category": "WHI",
+    "variant": "SinSco_12Yo",
+    "packaging": "TUB",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "Abel",
+      "L2_variant": "Abel|SinSco_12Yo",
+      "L3_pkg": "Abel|SinSco_12Yo|TUB",
+      "L4_vol": "Abel|SinSco_12Yo|TUB|700ml"
+    }
+  },
+  "14": {
+    "category_id": 14,
+    "name": "Abel_WHI_SinSco_12Yo_TUB_700ml_01_00",
+    "brand": "Abel",
+    "super_category": "WHI",
+    "variant": "SinSco_12Yo",
+    "packaging": "TUB",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "Abel",
+      "L2_variant": "Abel|SinSco_12Yo",
+      "L3_pkg": "Abel|SinSco_12Yo|TUB",
+      "L4_vol": "Abel|SinSco_12Yo|TUB|700ml"
+    }
+  },
+  "15": {
+    "category_id": 15,
+    "name": "Abel_WHI_SinSco_14Yo_BUT_700ml_00_00",
+    "brand": "Abel",
+    "super_category": "WHI",
+    "variant": "SinSco_14Yo",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "Abel",
+      "L2_variant": "Abel|SinSco_14Yo",
+      "L3_pkg": "Abel|SinSco_14Yo|BUT",
+      "L4_vol": "Abel|SinSco_14Yo|BUT|700ml"
+    }
+  },
+  "16": {
+    "category_id": 16,
+    "name": "Abel_WHI_SinSco_14Yo_TUB_700ml_00_00",
+    "brand": "Abel",
+    "super_category": "WHI",
+    "variant": "SinSco_14Yo",
+    "packaging": "TUB",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "Abel",
+      "L2_variant": "Abel|SinSco_14Yo",
+      "L3_pkg": "Abel|SinSco_14Yo|TUB",
+      "L4_vol": "Abel|SinSco_14Yo|TUB|700ml"
+    }
+  },
+  "17": {
+    "category_id": 17,
+    "name": "Abel_WHI_SinSco_16Yo_BUT_700ml_00_00",
+    "brand": "Abel",
+    "super_category": "WHI",
+    "variant": "SinSco_16Yo",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "Abel",
+      "L2_variant": "Abel|SinSco_16Yo",
+      "L3_pkg": "Abel|SinSco_16Yo|BUT",
+      "L4_vol": "Abel|SinSco_16Yo|BUT|700ml"
+    }
+  },
+  "18": {
+    "category_id": 18,
+    "name": "Abel_WHI_SinSco_16Yo_BUT_700ml_01_00",
+    "brand": "Abel",
+    "super_category": "WHI",
+    "variant": "SinSco_16Yo",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "Abel",
+      "L2_variant": "Abel|SinSco_16Yo",
+      "L3_pkg": "Abel|SinSco_16Yo|BUT",
+      "L4_vol": "Abel|SinSco_16Yo|BUT|700ml"
+    }
+  },
+  "19": {
+    "category_id": 19,
+    "name": "Abel_WHI_SinSco_16Yo_TUB_700ml_00_00",
+    "brand": "Abel",
+    "super_category": "WHI",
+    "variant": "SinSco_16Yo",
+    "packaging": "TUB",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "Abel",
+      "L2_variant": "Abel|SinSco_16Yo",
+      "L3_pkg": "Abel|SinSco_16Yo|TUB",
+      "L4_vol": "Abel|SinSco_16Yo|TUB|700ml"
+    }
+  },
+  "20": {
+    "category_id": 20,
+    "name": "Abel_WHI_SinSco_18Yo_BUT_500ml_01_00",
+    "brand": "Abel",
+    "super_category": "WHI",
+    "variant": "SinSco_18Yo",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "500ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "Abel",
+      "L2_variant": "Abel|SinSco_18Yo",
+      "L3_pkg": "Abel|SinSco_18Yo|BUT",
+      "L4_vol": "Abel|SinSco_18Yo|BUT|500ml"
+    }
+  },
+  "21": {
+    "category_id": 21,
+    "name": "Abel_WHI_SinSco_18Yo_BUT_700ml_01_00",
+    "brand": "Abel",
+    "super_category": "WHI",
+    "variant": "SinSco_18Yo",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "Abel",
+      "L2_variant": "Abel|SinSco_18Yo",
+      "L3_pkg": "Abel|SinSco_18Yo|BUT",
+      "L4_vol": "Abel|SinSco_18Yo|BUT|700ml"
+    }
+  },
+  "22": {
+    "category_id": 22,
+    "name": "Abel_WHI_SinSco_18Yo_TUB_500ml_01_00",
+    "brand": "Abel",
+    "super_category": "WHI",
+    "variant": "SinSco_18Yo",
+    "packaging": "TUB",
+    "set_qty": null,
+    "volume": "500ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "Abel",
+      "L2_variant": "Abel|SinSco_18Yo",
+      "L3_pkg": "Abel|SinSco_18Yo|TUB",
+      "L4_vol": "Abel|SinSco_18Yo|TUB|500ml"
+    }
+  },
+  "23": {
+    "category_id": 23,
+    "name": "AbsuElyx_WOD_Czy_BUT_700ml_00_00",
+    "brand": "AbsuElyx",
+    "super_category": "WOD",
+    "variant": "Czy",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WOD",
+      "L1_brand": "AbsuElyx",
+      "L2_variant": "AbsuElyx|Czy",
+      "L3_pkg": "AbsuElyx|Czy|BUT",
+      "L4_vol": "AbsuElyx|Czy|BUT|700ml"
+    }
+  },
+  "24": {
+    "category_id": 24,
+    "name": "AbsuElyx_WOD_Czy_BUT_700ml_01_00",
+    "brand": "AbsuElyx",
+    "super_category": "WOD",
+    "variant": "Czy",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "WOD",
+      "L1_brand": "AbsuElyx",
+      "L2_variant": "AbsuElyx|Czy",
+      "L3_pkg": "AbsuElyx|Czy|BUT",
+      "L4_vol": "AbsuElyx|Czy|BUT|700ml"
+    }
+  },
+  "25": {
+    "category_id": 25,
+    "name": "AbsuExtra_WOD_Sma_BUT_700ml_00_00",
+    "brand": "AbsuExtra",
+    "super_category": "WOD",
+    "variant": "Sma",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WOD",
+      "L1_brand": "AbsuExtra",
+      "L2_variant": "AbsuExtra|Sma",
+      "L3_pkg": "AbsuExtra|Sma|BUT",
+      "L4_vol": "AbsuExtra|Sma|BUT|700ml"
+    }
+  },
+  "26": {
+    "category_id": 26,
+    "name": "AbsuGrape_WOD_Sma_BUT_700ml_00_00",
+    "brand": "AbsuGrape",
+    "super_category": "WOD",
+    "variant": "Sma",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WOD",
+      "L1_brand": "AbsuGrape",
+      "L2_variant": "AbsuGrape|Sma",
+      "L3_pkg": "AbsuGrape|Sma|BUT",
+      "L4_vol": "AbsuGrape|Sma|BUT|700ml"
+    }
+  },
+  "27": {
+    "category_id": 27,
+    "name": "AbsuGrape_WOD_Sma_BUT_700ml_01_00",
+    "brand": "AbsuGrape",
+    "super_category": "WOD",
+    "variant": "Sma",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "WOD",
+      "L1_brand": "AbsuGrape",
+      "L2_variant": "AbsuGrape|Sma",
+      "L3_pkg": "AbsuGrape|Sma|BUT",
+      "L4_vol": "AbsuGrape|Sma|BUT|700ml"
+    }
+  },
+  "28": {
+    "category_id": 28,
+    "name": "AbsuKuran_WOD_Sma_BUT_700ml_00_00",
+    "brand": "AbsuKuran",
+    "super_category": "WOD",
+    "variant": "Sma",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WOD",
+      "L1_brand": "AbsuKuran",
+      "L2_variant": "AbsuKuran|Sma",
+      "L3_pkg": "AbsuKuran|Sma|BUT",
+      "L4_vol": "AbsuKuran|Sma|BUT|700ml"
+    }
+  },
+  "29": {
+    "category_id": 29,
+    "name": "AbsuLime_WOD_Sma_BUT_700ml_00_00",
+    "brand": "AbsuLime",
+    "super_category": "WOD",
+    "variant": "Sma",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WOD",
+      "L1_brand": "AbsuLime",
+      "L2_variant": "AbsuLime|Sma",
+      "L3_pkg": "AbsuLime|Sma|BUT",
+      "L4_vol": "AbsuLime|Sma|BUT|700ml"
+    }
+  },
+  "30": {
+    "category_id": 30,
+    "name": "AbsuLime_WOD_Sma_BUT_700ml_01_00",
+    "brand": "AbsuLime",
+    "super_category": "WOD",
+    "variant": "Sma",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "WOD",
+      "L1_brand": "AbsuLime",
+      "L2_variant": "AbsuLime|Sma",
+      "L3_pkg": "AbsuLime|Sma|BUT",
+      "L4_vol": "AbsuLime|Sma|BUT|700ml"
+    }
+  },
+  "31": {
+    "category_id": 31,
+    "name": "AbsuPears_WOD_Sma_BUT_700ml_00_00",
+    "brand": "AbsuPears",
+    "super_category": "WOD",
+    "variant": "Sma",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WOD",
+      "L1_brand": "AbsuPears",
+      "L2_variant": "AbsuPears|Sma",
+      "L3_pkg": "AbsuPears|Sma|BUT",
+      "L4_vol": "AbsuPears|Sma|BUT|700ml"
+    }
+  },
+  "32": {
+    "category_id": 32,
+    "name": "AbsuPears_WOD_Sma_BUT_700ml_01_00",
+    "brand": "AbsuPears",
+    "super_category": "WOD",
+    "variant": "Sma",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "WOD",
+      "L1_brand": "AbsuPears",
+      "L2_variant": "AbsuPears|Sma",
+      "L3_pkg": "AbsuPears|Sma|BUT",
+      "L4_vol": "AbsuPears|Sma|BUT|700ml"
+    }
+  },
+  "33": {
+    "category_id": 33,
+    "name": "AbsuWildBer_WOD_Sma_BUT_700ml_00_00",
+    "brand": "AbsuWildBer",
+    "super_category": "WOD",
+    "variant": "Sma",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WOD",
+      "L1_brand": "AbsuWildBer",
+      "L2_variant": "AbsuWildBer|Sma",
+      "L3_pkg": "AbsuWildBer|Sma|BUT",
+      "L4_vol": "AbsuWildBer|Sma|BUT|700ml"
+    }
+  },
+  "34": {
+    "category_id": 34,
+    "name": "Absu_WOD_Czy_BUT_1000ml_00_00",
+    "brand": "Absu",
+    "super_category": "WOD",
+    "variant": "Czy",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "1000ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WOD",
+      "L1_brand": "Absu",
+      "L2_variant": "Absu|Czy",
+      "L3_pkg": "Absu|Czy|BUT",
+      "L4_vol": "Absu|Czy|BUT|1000ml"
+    }
+  },
+  "35": {
+    "category_id": 35,
+    "name": "Absu_WOD_Czy_BUT_1000ml_01_00",
+    "brand": "Absu",
+    "super_category": "WOD",
+    "variant": "Czy",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "1000ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "WOD",
+      "L1_brand": "Absu",
+      "L2_variant": "Absu|Czy",
+      "L3_pkg": "Absu|Czy|BUT",
+      "L4_vol": "Absu|Czy|BUT|1000ml"
+    }
+  },
+  "36": {
+    "category_id": 36,
+    "name": "Absu_WOD_Czy_BUT_500ml_00_00",
+    "brand": "Absu",
+    "super_category": "WOD",
+    "variant": "Czy",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "500ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WOD",
+      "L1_brand": "Absu",
+      "L2_variant": "Absu|Czy",
+      "L3_pkg": "Absu|Czy|BUT",
+      "L4_vol": "Absu|Czy|BUT|500ml"
+    }
+  },
+  "37": {
+    "category_id": 37,
+    "name": "Absu_WOD_Czy_BUT_500ml_01_00",
+    "brand": "Absu",
+    "super_category": "WOD",
+    "variant": "Czy",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "500ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "WOD",
+      "L1_brand": "Absu",
+      "L2_variant": "Absu|Czy",
+      "L3_pkg": "Absu|Czy|BUT",
+      "L4_vol": "Absu|Czy|BUT|500ml"
+    }
+  },
+  "38": {
+    "category_id": 38,
+    "name": "Absu_WOD_Czy_BUT_700ml_00_00",
+    "brand": "Absu",
+    "super_category": "WOD",
+    "variant": "Czy",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WOD",
+      "L1_brand": "Absu",
+      "L2_variant": "Absu|Czy",
+      "L3_pkg": "Absu|Czy|BUT",
+      "L4_vol": "Absu|Czy|BUT|700ml"
+    }
+  },
+  "39": {
+    "category_id": 39,
+    "name": "Absu_WOD_Czy_BUT_700ml_01_00",
+    "brand": "Absu",
+    "super_category": "WOD",
+    "variant": "Czy",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "WOD",
+      "L1_brand": "Absu",
+      "L2_variant": "Absu|Czy",
+      "L3_pkg": "Absu|Czy|BUT",
+      "L4_vol": "Absu|Czy|BUT|700ml"
+    }
+  },
+  "40": {
+    "category_id": 40,
+    "name": "Absu_WOD_Czy_KAR_2KIE_700ml_00_00",
+    "brand": "Absu",
+    "super_category": "WOD",
+    "variant": "Czy",
+    "packaging": "KAR",
+    "set_qty": "2KIE",
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WOD",
+      "L1_brand": "Absu",
+      "L2_variant": "Absu|Czy",
+      "L3_pkg": "Absu|Czy|KAR",
+      "L4_vol": "Absu|Czy|KAR|2KIE|700ml"
+    }
+  },
+  "41": {
+    "category_id": 41,
+    "name": "AraAkhta_BRA_10Yo_BUT_700ml_00_00",
+    "brand": "AraAkhta",
+    "super_category": "BRA",
+    "variant": "10Yo",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "BRA",
+      "L1_brand": "AraAkhta",
+      "L2_variant": "AraAkhta|10Yo",
+      "L3_pkg": "AraAkhta|10Yo|BUT",
+      "L4_vol": "AraAkhta|10Yo|BUT|700ml"
+    }
+  },
+  "42": {
+    "category_id": 42,
+    "name": "AraAkhta_BRA_10Yo_BUT_700ml_01_00",
+    "brand": "AraAkhta",
+    "super_category": "BRA",
+    "variant": "10Yo",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "BRA",
+      "L1_brand": "AraAkhta",
+      "L2_variant": "AraAkhta|10Yo",
+      "L3_pkg": "AraAkhta|10Yo|BUT",
+      "L4_vol": "AraAkhta|10Yo|BUT|700ml"
+    }
+  },
+  "43": {
+    "category_id": 43,
+    "name": "AraAkhta_BRA_10Yo_KAR_700ml_00_00",
+    "brand": "AraAkhta",
+    "super_category": "BRA",
+    "variant": "10Yo",
+    "packaging": "KAR",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "BRA",
+      "L1_brand": "AraAkhta",
+      "L2_variant": "AraAkhta|10Yo",
+      "L3_pkg": "AraAkhta|10Yo|KAR",
+      "L4_vol": "AraAkhta|10Yo|KAR|700ml"
+    }
+  },
+  "44": {
+    "category_id": 44,
+    "name": "AraAkhta_BRA_10Yo_KAR_700ml_01_00",
+    "brand": "AraAkhta",
+    "super_category": "BRA",
+    "variant": "10Yo",
+    "packaging": "KAR",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "BRA",
+      "L1_brand": "AraAkhta",
+      "L2_variant": "AraAkhta|10Yo",
+      "L3_pkg": "AraAkhta|10Yo|KAR",
+      "L4_vol": "AraAkhta|10Yo|KAR|700ml"
+    }
+  },
+  "45": {
+    "category_id": 45,
+    "name": "AraAni_BRA_6Yo_BUT_700ml_00_00",
+    "brand": "AraAni",
+    "super_category": "BRA",
+    "variant": "6Yo",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "BRA",
+      "L1_brand": "AraAni",
+      "L2_variant": "AraAni|6Yo",
+      "L3_pkg": "AraAni|6Yo|BUT",
+      "L4_vol": "AraAni|6Yo|BUT|700ml"
+    }
+  },
+  "46": {
+    "category_id": 46,
+    "name": "AraAni_BRA_6Yo_KAR_700ml_00_00",
+    "brand": "AraAni",
+    "super_category": "BRA",
+    "variant": "6Yo",
+    "packaging": "KAR",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "BRA",
+      "L1_brand": "AraAni",
+      "L2_variant": "AraAni|6Yo",
+      "L3_pkg": "AraAni|6Yo|KAR",
+      "L4_vol": "AraAni|6Yo|KAR|700ml"
+    }
+  },
+  "47": {
+    "category_id": 47,
+    "name": "AraAni_BRA_7Yo_BUT_700ml_00_00",
+    "brand": "AraAni",
+    "super_category": "BRA",
+    "variant": "7Yo",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "BRA",
+      "L1_brand": "AraAni",
+      "L2_variant": "AraAni|7Yo",
+      "L3_pkg": "AraAni|7Yo|BUT",
+      "L4_vol": "AraAni|7Yo|BUT|700ml"
+    }
+  },
+  "48": {
+    "category_id": 48,
+    "name": "AraAni_BRA_7Yo_KAR_700ml_00_00",
+    "brand": "AraAni",
+    "super_category": "BRA",
+    "variant": "7Yo",
+    "packaging": "KAR",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "BRA",
+      "L1_brand": "AraAni",
+      "L2_variant": "AraAni|7Yo",
+      "L3_pkg": "AraAni|7Yo|KAR",
+      "L4_vol": "AraAni|7Yo|KAR|700ml"
+    }
+  },
+  "49": {
+    "category_id": 49,
+    "name": "AraAni_BRA_7Yo_KAR_SID_700ml_00_00",
+    "brand": "AraAni",
+    "super_category": "BRA",
+    "variant": "7Yo",
+    "packaging": "KAR_SID",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "BRA",
+      "L1_brand": "AraAni",
+      "L2_variant": "AraAni|7Yo",
+      "L3_pkg": "AraAni|7Yo|KAR_SID",
+      "L4_vol": "AraAni|7Yo|KAR_SID|700ml"
+    }
+  },
+  "50": {
+    "category_id": 50,
+    "name": "AraNairi_BRA_20Yo_BUT_700ml_00_00",
+    "brand": "AraNairi",
+    "super_category": "BRA",
+    "variant": "20Yo",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "BRA",
+      "L1_brand": "AraNairi",
+      "L2_variant": "AraNairi|20Yo",
+      "L3_pkg": "AraNairi|20Yo|BUT",
+      "L4_vol": "AraNairi|20Yo|BUT|700ml"
+    }
+  },
+  "51": {
+    "category_id": 51,
+    "name": "AraNairi_BRA_20Yo_BUT_700ml_01_00",
+    "brand": "AraNairi",
+    "super_category": "BRA",
+    "variant": "20Yo",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "BRA",
+      "L1_brand": "AraNairi",
+      "L2_variant": "AraNairi|20Yo",
+      "L3_pkg": "AraNairi|20Yo|BUT",
+      "L4_vol": "AraNairi|20Yo|BUT|700ml"
+    }
+  },
+  "52": {
+    "category_id": 52,
+    "name": "AraNairi_BRA_20Yo_KAR_700ml_00_00",
+    "brand": "AraNairi",
+    "super_category": "BRA",
+    "variant": "20Yo",
+    "packaging": "KAR",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "BRA",
+      "L1_brand": "AraNairi",
+      "L2_variant": "AraNairi|20Yo",
+      "L3_pkg": "AraNairi|20Yo|KAR",
+      "L4_vol": "AraNairi|20Yo|KAR|700ml"
+    }
+  },
+  "53": {
+    "category_id": 53,
+    "name": "AraNairi_BRA_20Yo_KAR_700ml_01_00",
+    "brand": "AraNairi",
+    "super_category": "BRA",
+    "variant": "20Yo",
+    "packaging": "KAR",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "BRA",
+      "L1_brand": "AraNairi",
+      "L2_variant": "AraNairi|20Yo",
+      "L3_pkg": "AraNairi|20Yo|KAR",
+      "L4_vol": "AraNairi|20Yo|KAR|700ml"
+    }
+  },
+  "54": {
+    "category_id": 54,
+    "name": "AraVaspu_BRA_15Yo_BUT_700ml_00_00",
+    "brand": "AraVaspu",
+    "super_category": "BRA",
+    "variant": "15Yo",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "BRA",
+      "L1_brand": "AraVaspu",
+      "L2_variant": "AraVaspu|15Yo",
+      "L3_pkg": "AraVaspu|15Yo|BUT",
+      "L4_vol": "AraVaspu|15Yo|BUT|700ml"
+    }
+  },
+  "55": {
+    "category_id": 55,
+    "name": "AraVaspu_BRA_15Yo_BUT_700ml_01_00",
+    "brand": "AraVaspu",
+    "super_category": "BRA",
+    "variant": "15Yo",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "BRA",
+      "L1_brand": "AraVaspu",
+      "L2_variant": "AraVaspu|15Yo",
+      "L3_pkg": "AraVaspu|15Yo|BUT",
+      "L4_vol": "AraVaspu|15Yo|BUT|700ml"
+    }
+  },
+  "56": {
+    "category_id": 56,
+    "name": "AraVaspu_BRA_15Yo_KAR_700ml_00_00",
+    "brand": "AraVaspu",
+    "super_category": "BRA",
+    "variant": "15Yo",
+    "packaging": "KAR",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "BRA",
+      "L1_brand": "AraVaspu",
+      "L2_variant": "AraVaspu|15Yo",
+      "L3_pkg": "AraVaspu|15Yo|KAR",
+      "L4_vol": "AraVaspu|15Yo|KAR|700ml"
+    }
+  },
+  "57": {
+    "category_id": 57,
+    "name": "AraVaspu_BRA_15Yo_KAR_700ml_01_00",
+    "brand": "AraVaspu",
+    "super_category": "BRA",
+    "variant": "15Yo",
+    "packaging": "KAR",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "BRA",
+      "L1_brand": "AraVaspu",
+      "L2_variant": "AraVaspu|15Yo",
+      "L3_pkg": "AraVaspu|15Yo|KAR",
+      "L4_vol": "AraVaspu|15Yo|KAR|700ml"
+    }
+  },
+  "58": {
+    "category_id": 58,
+    "name": "Ara_BRA_3Yo_BUT_500ml_00_00",
+    "brand": "Ara",
+    "super_category": "BRA",
+    "variant": "3Yo",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "500ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "BRA",
+      "L1_brand": "Ara",
+      "L2_variant": "Ara|3Yo",
+      "L3_pkg": "Ara|3Yo|BUT",
+      "L4_vol": "Ara|3Yo|BUT|500ml"
+    }
+  },
+  "59": {
+    "category_id": 59,
+    "name": "Ara_BRA_3Yo_BUT_700ml_00_00",
+    "brand": "Ara",
+    "super_category": "BRA",
+    "variant": "3Yo",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "BRA",
+      "L1_brand": "Ara",
+      "L2_variant": "Ara|3Yo",
+      "L3_pkg": "Ara|3Yo|BUT",
+      "L4_vol": "Ara|3Yo|BUT|700ml"
+    }
+  },
+  "60": {
+    "category_id": 60,
+    "name": "Ara_BRA_3Yo_KAR_500ml_00_00",
+    "brand": "Ara",
+    "super_category": "BRA",
+    "variant": "3Yo",
+    "packaging": "KAR",
+    "set_qty": null,
+    "volume": "500ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "BRA",
+      "L1_brand": "Ara",
+      "L2_variant": "Ara|3Yo",
+      "L3_pkg": "Ara|3Yo|KAR",
+      "L4_vol": "Ara|3Yo|KAR|500ml"
+    }
+  },
+  "61": {
+    "category_id": 61,
+    "name": "Ara_BRA_3Yo_KAR_700ml_00_00",
+    "brand": "Ara",
+    "super_category": "BRA",
+    "variant": "3Yo",
+    "packaging": "KAR",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "BRA",
+      "L1_brand": "Ara",
+      "L2_variant": "Ara|3Yo",
+      "L3_pkg": "Ara|3Yo|KAR",
+      "L4_vol": "Ara|3Yo|KAR|700ml"
+    }
+  },
+  "62": {
+    "category_id": 62,
+    "name": "Ara_BRA_3Yo_KAR_SID_500ml_00_00",
+    "brand": "Ara",
+    "super_category": "BRA",
+    "variant": "3Yo",
+    "packaging": "KAR_SID",
+    "set_qty": null,
+    "volume": "500ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "BRA",
+      "L1_brand": "Ara",
+      "L2_variant": "Ara|3Yo",
+      "L3_pkg": "Ara|3Yo|KAR_SID",
+      "L4_vol": "Ara|3Yo|KAR_SID|500ml"
+    }
+  },
+  "63": {
+    "category_id": 63,
+    "name": "Ara_BRA_3Yo_KAR_SID_700ml_00_00",
+    "brand": "Ara",
+    "super_category": "BRA",
+    "variant": "3Yo",
+    "packaging": "KAR_SID",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "BRA",
+      "L1_brand": "Ara",
+      "L2_variant": "Ara|3Yo",
+      "L3_pkg": "Ara|3Yo|KAR_SID",
+      "L4_vol": "Ara|3Yo|KAR_SID|700ml"
+    }
+  },
+  "64": {
+    "category_id": 64,
+    "name": "Ara_BRA_5Yo_BUT_500ml_00_00",
+    "brand": "Ara",
+    "super_category": "BRA",
+    "variant": "5Yo",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "500ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "BRA",
+      "L1_brand": "Ara",
+      "L2_variant": "Ara|5Yo",
+      "L3_pkg": "Ara|5Yo|BUT",
+      "L4_vol": "Ara|5Yo|BUT|500ml"
+    }
+  },
+  "65": {
+    "category_id": 65,
+    "name": "Ara_BRA_5Yo_BUT_500ml_01_00",
+    "brand": "Ara",
+    "super_category": "BRA",
+    "variant": "5Yo",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "500ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "BRA",
+      "L1_brand": "Ara",
+      "L2_variant": "Ara|5Yo",
+      "L3_pkg": "Ara|5Yo|BUT",
+      "L4_vol": "Ara|5Yo|BUT|500ml"
+    }
+  },
+  "66": {
+    "category_id": 66,
+    "name": "Ara_BRA_5Yo_BUT_700ml_00_00",
+    "brand": "Ara",
+    "super_category": "BRA",
+    "variant": "5Yo",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "BRA",
+      "L1_brand": "Ara",
+      "L2_variant": "Ara|5Yo",
+      "L3_pkg": "Ara|5Yo|BUT",
+      "L4_vol": "Ara|5Yo|BUT|700ml"
+    }
+  },
+  "67": {
+    "category_id": 67,
+    "name": "Ara_BRA_5Yo_KAR_500ml_00_00",
+    "brand": "Ara",
+    "super_category": "BRA",
+    "variant": "5Yo",
+    "packaging": "KAR",
+    "set_qty": null,
+    "volume": "500ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "BRA",
+      "L1_brand": "Ara",
+      "L2_variant": "Ara|5Yo",
+      "L3_pkg": "Ara|5Yo|KAR",
+      "L4_vol": "Ara|5Yo|KAR|500ml"
+    }
+  },
+  "68": {
+    "category_id": 68,
+    "name": "Ara_BRA_5Yo_KAR_500ml_01_00",
+    "brand": "Ara",
+    "super_category": "BRA",
+    "variant": "5Yo",
+    "packaging": "KAR",
+    "set_qty": null,
+    "volume": "500ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "BRA",
+      "L1_brand": "Ara",
+      "L2_variant": "Ara|5Yo",
+      "L3_pkg": "Ara|5Yo|KAR",
+      "L4_vol": "Ara|5Yo|KAR|500ml"
+    }
+  },
+  "69": {
+    "category_id": 69,
+    "name": "Ara_BRA_5Yo_KAR_700ml_00_00",
+    "brand": "Ara",
+    "super_category": "BRA",
+    "variant": "5Yo",
+    "packaging": "KAR",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "BRA",
+      "L1_brand": "Ara",
+      "L2_variant": "Ara|5Yo",
+      "L3_pkg": "Ara|5Yo|KAR",
+      "L4_vol": "Ara|5Yo|KAR|700ml"
+    }
+  },
+  "70": {
+    "category_id": 70,
+    "name": "Ara_BRA_5Yo_KAR_SID_500ml_00_00",
+    "brand": "Ara",
+    "super_category": "BRA",
+    "variant": "5Yo",
+    "packaging": "KAR_SID",
+    "set_qty": null,
+    "volume": "500ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "BRA",
+      "L1_brand": "Ara",
+      "L2_variant": "Ara|5Yo",
+      "L3_pkg": "Ara|5Yo|KAR_SID",
+      "L4_vol": "Ara|5Yo|KAR_SID|500ml"
+    }
+  },
+  "71": {
+    "category_id": 71,
+    "name": "Ara_BRA_5Yo_KAR_SID_700ml_00_00",
+    "brand": "Ara",
+    "super_category": "BRA",
+    "variant": "5Yo",
+    "packaging": "KAR_SID",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "BRA",
+      "L1_brand": "Ara",
+      "L2_variant": "Ara|5Yo",
+      "L3_pkg": "Ara|5Yo|KAR_SID",
+      "L4_vol": "Ara|5Yo|KAR_SID|700ml"
+    }
+  },
+  "72": {
+    "category_id": 72,
+    "name": "BallBrasi_WHI_BleSco_BUT_700ml_00_00",
+    "brand": "BallBrasi",
+    "super_category": "WHI",
+    "variant": "BleSco",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "BallBrasi",
+      "L2_variant": "BallBrasi|BleSco",
+      "L3_pkg": "BallBrasi|BleSco|BUT",
+      "L4_vol": "BallBrasi|BleSco|BUT|700ml"
+    }
+  },
+  "73": {
+    "category_id": 73,
+    "name": "BallBrasi_WHI_BleSco_BUT_700ml_01_00",
+    "brand": "BallBrasi",
+    "super_category": "WHI",
+    "variant": "BleSco",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "BallBrasi",
+      "L2_variant": "BallBrasi|BleSco",
+      "L3_pkg": "BallBrasi|BleSco|BUT",
+      "L4_vol": "BallBrasi|BleSco|BUT|700ml"
+    }
+  },
+  "74": {
+    "category_id": 74,
+    "name": "BallFinesACDC_WHI_BleSco_BUT_700ml_00_00",
+    "brand": "BallFinesACDC",
+    "super_category": "WHI",
+    "variant": "BleSco",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "BallFinesACDC",
+      "L2_variant": "BallFinesACDC|BleSco",
+      "L3_pkg": "BallFinesACDC|BleSco|BUT",
+      "L4_vol": "BallFinesACDC|BleSco|BUT|700ml"
+    }
+  },
+  "75": {
+    "category_id": 75,
+    "name": "BallFinesQue_WHI_BleSco_BUT_700ml_00_00",
+    "brand": "BallFinesQue",
+    "super_category": "WHI",
+    "variant": "BleSco",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "BallFinesQue",
+      "L2_variant": "BallFinesQue|BleSco",
+      "L3_pkg": "BallFinesQue|BleSco|BUT",
+      "L4_vol": "BallFinesQue|BleSco|BUT|700ml"
+    }
+  },
+  "76": {
+    "category_id": 76,
+    "name": "BallFines_WHI_BleSco_BUT_1000ml_00_00",
+    "brand": "BallFines",
+    "super_category": "WHI",
+    "variant": "BleSco",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "1000ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "BallFines",
+      "L2_variant": "BallFines|BleSco",
+      "L3_pkg": "BallFines|BleSco|BUT",
+      "L4_vol": "BallFines|BleSco|BUT|1000ml"
+    }
+  },
+  "77": {
+    "category_id": 77,
+    "name": "BallFines_WHI_BleSco_BUT_1500ml_00_00",
+    "brand": "BallFines",
+    "super_category": "WHI",
+    "variant": "BleSco",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "1500ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "BallFines",
+      "L2_variant": "BallFines|BleSco",
+      "L3_pkg": "BallFines|BleSco|BUT",
+      "L4_vol": "BallFines|BleSco|BUT|1500ml"
+    }
+  },
+  "78": {
+    "category_id": 78,
+    "name": "BallFines_WHI_BleSco_BUT_200ml_00_00",
+    "brand": "BallFines",
+    "super_category": "WHI",
+    "variant": "BleSco",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "200ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "BallFines",
+      "L2_variant": "BallFines|BleSco",
+      "L3_pkg": "BallFines|BleSco|BUT",
+      "L4_vol": "BallFines|BleSco|BUT|200ml"
+    }
+  },
+  "79": {
+    "category_id": 79,
+    "name": "BallFines_WHI_BleSco_BUT_500ml_00_00",
+    "brand": "BallFines",
+    "super_category": "WHI",
+    "variant": "BleSco",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "500ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "BallFines",
+      "L2_variant": "BallFines|BleSco",
+      "L3_pkg": "BallFines|BleSco|BUT",
+      "L4_vol": "BallFines|BleSco|BUT|500ml"
+    }
+  },
+  "80": {
+    "category_id": 80,
+    "name": "BallFines_WHI_BleSco_BUT_700ml_00_00",
+    "brand": "BallFines",
+    "super_category": "WHI",
+    "variant": "BleSco",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "BallFines",
+      "L2_variant": "BallFines|BleSco",
+      "L3_pkg": "BallFines|BleSco|BUT",
+      "L4_vol": "BallFines|BleSco|BUT|700ml"
+    }
+  },
+  "81": {
+    "category_id": 81,
+    "name": "BallFines_WHI_BleSco_BUT_700ml_01_00",
+    "brand": "BallFines",
+    "super_category": "WHI",
+    "variant": "BleSco",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "BallFines",
+      "L2_variant": "BallFines|BleSco",
+      "L3_pkg": "BallFines|BleSco|BUT",
+      "L4_vol": "BallFines|BleSco|BUT|700ml"
+    }
+  },
+  "82": {
+    "category_id": 82,
+    "name": "BallFines_WHI_BleSco_BUT_700ml_02_00",
+    "brand": "BallFines",
+    "super_category": "WHI",
+    "variant": "BleSco",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "02_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "BallFines",
+      "L2_variant": "BallFines|BleSco",
+      "L3_pkg": "BallFines|BleSco|BUT",
+      "L4_vol": "BallFines|BleSco|BUT|700ml"
+    }
+  },
+  "83": {
+    "category_id": 83,
+    "name": "BallFines_WHI_BleSco_KAR_SZKMIN_700ml_00_00",
+    "brand": "BallFines",
+    "super_category": "WHI",
+    "variant": "BleSco",
+    "packaging": "KAR_SZKMIN",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "BallFines",
+      "L2_variant": "BallFines|BleSco",
+      "L3_pkg": "BallFines|BleSco|KAR_SZKMIN",
+      "L4_vol": "BallFines|BleSco|KAR_SZKMIN|700ml"
+    }
+  },
+  "84": {
+    "category_id": 84,
+    "name": "BallFines_WHI_BleSco_KAR_SZK_700ml_01_00",
+    "brand": "BallFines",
+    "super_category": "WHI",
+    "variant": "BleSco",
+    "packaging": "KAR_SZK",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "BallFines",
+      "L2_variant": "BallFines|BleSco",
+      "L3_pkg": "BallFines|BleSco|KAR_SZK",
+      "L4_vol": "BallFines|BleSco|KAR_SZK|700ml"
+    }
+  },
+  "85": {
+    "category_id": 85,
+    "name": "BallGlenb_WHI_SinSco_15Yo_BUT_700ml_00_00",
+    "brand": "BallGlenb",
+    "super_category": "WHI",
+    "variant": "SinSco_15Yo",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "BallGlenb",
+      "L2_variant": "BallGlenb|SinSco_15Yo",
+      "L3_pkg": "BallGlenb|SinSco_15Yo|BUT",
+      "L4_vol": "BallGlenb|SinSco_15Yo|BUT|700ml"
+    }
+  },
+  "86": {
+    "category_id": 86,
+    "name": "BallGlenb_WHI_SinSco_15Yo_TUB_700ml_00_00",
+    "brand": "BallGlenb",
+    "super_category": "WHI",
+    "variant": "SinSco_15Yo",
+    "packaging": "TUB",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "BallGlenb",
+      "L2_variant": "BallGlenb|SinSco_15Yo",
+      "L3_pkg": "BallGlenb|SinSco_15Yo|TUB",
+      "L4_vol": "BallGlenb|SinSco_15Yo|TUB|700ml"
+    }
+  },
+  "87": {
+    "category_id": 87,
+    "name": "BallGlent_WHI_SinSco_15Yo_BUT_700ml_00_00",
+    "brand": "BallGlent",
+    "super_category": "WHI",
+    "variant": "SinSco_15Yo",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "BallGlent",
+      "L2_variant": "BallGlent|SinSco_15Yo",
+      "L3_pkg": "BallGlent|SinSco_15Yo|BUT",
+      "L4_vol": "BallGlent|SinSco_15Yo|BUT|700ml"
+    }
+  },
+  "88": {
+    "category_id": 88,
+    "name": "BallGlent_WHI_SinSco_15Yo_TUB_700ml_00_00",
+    "brand": "BallGlent",
+    "super_category": "WHI",
+    "variant": "SinSco_15Yo",
+    "packaging": "TUB",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "BallGlent",
+      "L2_variant": "BallGlent|SinSco_15Yo",
+      "L3_pkg": "BallGlent|SinSco_15Yo|TUB",
+      "L4_vol": "BallGlent|SinSco_15Yo|TUB|700ml"
+    }
+  },
+  "89": {
+    "category_id": 89,
+    "name": "BallMilto_WHI_SinSco_15Yo_BUT_700ml_00_00",
+    "brand": "BallMilto",
+    "super_category": "WHI",
+    "variant": "SinSco_15Yo",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "BallMilto",
+      "L2_variant": "BallMilto|SinSco_15Yo",
+      "L3_pkg": "BallMilto|SinSco_15Yo|BUT",
+      "L4_vol": "BallMilto|SinSco_15Yo|BUT|700ml"
+    }
+  },
+  "90": {
+    "category_id": 90,
+    "name": "BallMilto_WHI_SinSco_15Yo_TUB_700ml_00_00",
+    "brand": "BallMilto",
+    "super_category": "WHI",
+    "variant": "SinSco_15Yo",
+    "packaging": "TUB",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "BallMilto",
+      "L2_variant": "BallMilto|SinSco_15Yo",
+      "L3_pkg": "BallMilto|SinSco_15Yo|TUB",
+      "L4_vol": "BallMilto|SinSco_15Yo|TUB|700ml"
+    }
+  },
+  "91": {
+    "category_id": 91,
+    "name": "BallPassi_WHI_BleSco_BUT_700ml_00_00",
+    "brand": "BallPassi",
+    "super_category": "WHI",
+    "variant": "BleSco",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "BallPassi",
+      "L2_variant": "BallPassi|BleSco",
+      "L3_pkg": "BallPassi|BleSco|BUT",
+      "L4_vol": "BallPassi|BleSco|BUT|700ml"
+    }
+  },
+  "92": {
+    "category_id": 92,
+    "name": "BallSunsh_WHI_BleSco_BUT_700ml_00_00",
+    "brand": "BallSunsh",
+    "super_category": "WHI",
+    "variant": "BleSco",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "BallSunsh",
+      "L2_variant": "BallSunsh|BleSco",
+      "L3_pkg": "BallSunsh|BleSco|BUT",
+      "L4_vol": "BallSunsh|BleSco|BUT|700ml"
+    }
+  },
+  "93": {
+    "category_id": 93,
+    "name": "BallSweetBle_WHI_BleSco_BUT_700ml_00_00",
+    "brand": "BallSweetBle",
+    "super_category": "WHI",
+    "variant": "BleSco",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "BallSweetBle",
+      "L2_variant": "BallSweetBle|BleSco",
+      "L3_pkg": "BallSweetBle|BleSco|BUT",
+      "L4_vol": "BallSweetBle|BleSco|BUT|700ml"
+    }
+  },
+  "94": {
+    "category_id": 94,
+    "name": "BallWild_WHI_BleSco_BUT_700ml_00_00",
+    "brand": "BallWild",
+    "super_category": "WHI",
+    "variant": "BleSco",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "BallWild",
+      "L2_variant": "BallWild|BleSco",
+      "L3_pkg": "BallWild|BleSco|BUT",
+      "L4_vol": "BallWild|BleSco|BUT|700ml"
+    }
+  },
+  "95": {
+    "category_id": 95,
+    "name": "Ball_WHI_BleSco_10Yo_BUT_700ml_00_00",
+    "brand": "Ball",
+    "super_category": "WHI",
+    "variant": "BleSco_10Yo",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "Ball",
+      "L2_variant": "Ball|BleSco_10Yo",
+      "L3_pkg": "Ball|BleSco_10Yo|BUT",
+      "L4_vol": "Ball|BleSco_10Yo|BUT|700ml"
+    }
+  },
+  "96": {
+    "category_id": 96,
+    "name": "Ball_WHI_BleSco_12Yo_BUT_700ml_00_00",
+    "brand": "Ball",
+    "super_category": "WHI",
+    "variant": "BleSco_12Yo",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "Ball",
+      "L2_variant": "Ball|BleSco_12Yo",
+      "L3_pkg": "Ball|BleSco_12Yo|BUT",
+      "L4_vol": "Ball|BleSco_12Yo|BUT|700ml"
+    }
+  },
+  "97": {
+    "category_id": 97,
+    "name": "Ball_WHI_BleSco_12Yo_KAR_2SZK_700ml_01_00",
+    "brand": "Ball",
+    "super_category": "WHI",
+    "variant": "BleSco_12Yo",
+    "packaging": "KAR",
+    "set_qty": "2SZK",
+    "volume": "700ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "Ball",
+      "L2_variant": "Ball|BleSco_12Yo",
+      "L3_pkg": "Ball|BleSco_12Yo|KAR",
+      "L4_vol": "Ball|BleSco_12Yo|KAR|2SZK|700ml"
+    }
+  },
+  "98": {
+    "category_id": 98,
+    "name": "Ball_WHI_BleSco_12Yo_KAR_700ml_00_00",
+    "brand": "Ball",
+    "super_category": "WHI",
+    "variant": "BleSco_12Yo",
+    "packaging": "KAR",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "Ball",
+      "L2_variant": "Ball|BleSco_12Yo",
+      "L3_pkg": "Ball|BleSco_12Yo|KAR",
+      "L4_vol": "Ball|BleSco_12Yo|KAR|700ml"
+    }
+  },
+  "99": {
+    "category_id": 99,
+    "name": "Ball_WHI_BleSco_12Yo_KAR_PIE_700ml_01_00",
+    "brand": "Ball",
+    "super_category": "WHI",
+    "variant": "BleSco_12Yo",
+    "packaging": "KAR_PIE",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "Ball",
+      "L2_variant": "Ball|BleSco_12Yo",
+      "L3_pkg": "Ball|BleSco_12Yo|KAR_PIE",
+      "L4_vol": "Ball|BleSco_12Yo|KAR_PIE|700ml"
+    }
+  },
+  "100": {
+    "category_id": 100,
+    "name": "Ball_WHI_BleSco_12Yo_KAR_PIE_700ml_02_00",
+    "brand": "Ball",
+    "super_category": "WHI",
+    "variant": "BleSco_12Yo",
+    "packaging": "KAR_PIE",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "02_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "Ball",
+      "L2_variant": "Ball|BleSco_12Yo",
+      "L3_pkg": "Ball|BleSco_12Yo|KAR_PIE",
+      "L4_vol": "Ball|BleSco_12Yo|KAR_PIE|700ml"
+    }
+  },
+  "101": {
+    "category_id": 101,
+    "name": "Ball_WHI_BleSco_17Yo_BUT_700ml_00_00",
+    "brand": "Ball",
+    "super_category": "WHI",
+    "variant": "BleSco_17Yo",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "Ball",
+      "L2_variant": "Ball|BleSco_17Yo",
+      "L3_pkg": "Ball|BleSco_17Yo|BUT",
+      "L4_vol": "Ball|BleSco_17Yo|BUT|700ml"
+    }
+  },
+  "102": {
+    "category_id": 102,
+    "name": "Ball_WHI_BleSco_17Yo_BUT_700ml_01_00",
+    "brand": "Ball",
+    "super_category": "WHI",
+    "variant": "BleSco_17Yo",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "Ball",
+      "L2_variant": "Ball|BleSco_17Yo",
+      "L3_pkg": "Ball|BleSco_17Yo|BUT",
+      "L4_vol": "Ball|BleSco_17Yo|BUT|700ml"
+    }
+  },
+  "103": {
+    "category_id": 103,
+    "name": "Ball_WHI_BleSco_17Yo_KAR_700ml_00_00",
+    "brand": "Ball",
+    "super_category": "WHI",
+    "variant": "BleSco_17Yo",
+    "packaging": "KAR",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "Ball",
+      "L2_variant": "Ball|BleSco_17Yo",
+      "L3_pkg": "Ball|BleSco_17Yo|KAR",
+      "L4_vol": "Ball|BleSco_17Yo|KAR|700ml"
+    }
+  },
+  "104": {
+    "category_id": 104,
+    "name": "Ball_WHI_BleSco_17Yo_KAR_700ml_01_00",
+    "brand": "Ball",
+    "super_category": "WHI",
+    "variant": "BleSco_17Yo",
+    "packaging": "KAR",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "Ball",
+      "L2_variant": "Ball|BleSco_17Yo",
+      "L3_pkg": "Ball|BleSco_17Yo|KAR",
+      "L4_vol": "Ball|BleSco_17Yo|KAR|700ml"
+    }
+  },
+  "105": {
+    "category_id": 105,
+    "name": "Ball_WHI_BleSco_21Yo_BUT_700ml_00_00",
+    "brand": "Ball",
+    "super_category": "WHI",
+    "variant": "BleSco_21Yo",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "Ball",
+      "L2_variant": "Ball|BleSco_21Yo",
+      "L3_pkg": "Ball|BleSco_21Yo|BUT",
+      "L4_vol": "Ball|BleSco_21Yo|BUT|700ml"
+    }
+  },
+  "106": {
+    "category_id": 106,
+    "name": "Ball_WHI_BleSco_21Yo_BUT_700ml_01_00",
+    "brand": "Ball",
+    "super_category": "WHI",
+    "variant": "BleSco_21Yo",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "Ball",
+      "L2_variant": "Ball|BleSco_21Yo",
+      "L3_pkg": "Ball|BleSco_21Yo|BUT",
+      "L4_vol": "Ball|BleSco_21Yo|BUT|700ml"
+    }
+  },
+  "107": {
+    "category_id": 107,
+    "name": "Ball_WHI_BleSco_21Yo_KAR_700ml_00_00",
+    "brand": "Ball",
+    "super_category": "WHI",
+    "variant": "BleSco_21Yo",
+    "packaging": "KAR",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "Ball",
+      "L2_variant": "Ball|BleSco_21Yo",
+      "L3_pkg": "Ball|BleSco_21Yo|KAR",
+      "L4_vol": "Ball|BleSco_21Yo|KAR|700ml"
+    }
+  },
+  "108": {
+    "category_id": 108,
+    "name": "Ball_WHI_BleSco_21Yo_KAR_700ml_02_00",
+    "brand": "Ball",
+    "super_category": "WHI",
+    "variant": "BleSco_21Yo",
+    "packaging": "KAR",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "02_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "Ball",
+      "L2_variant": "Ball|BleSco_21Yo",
+      "L3_pkg": "Ball|BleSco_21Yo|KAR",
+      "L4_vol": "Ball|BleSco_21Yo|KAR|700ml"
+    }
+  },
+  "109": {
+    "category_id": 109,
+    "name": "Ball_WHI_BleSco_30Yo_BUT_700ml_00_00",
+    "brand": "Ball",
+    "super_category": "WHI",
+    "variant": "BleSco_30Yo",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "Ball",
+      "L2_variant": "Ball|BleSco_30Yo",
+      "L3_pkg": "Ball|BleSco_30Yo|BUT",
+      "L4_vol": "Ball|BleSco_30Yo|BUT|700ml"
+    }
+  },
+  "110": {
+    "category_id": 110,
+    "name": "Ball_WHI_BleSco_30Yo_BUT_700ml_01_00",
+    "brand": "Ball",
+    "super_category": "WHI",
+    "variant": "BleSco_30Yo",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "Ball",
+      "L2_variant": "Ball|BleSco_30Yo",
+      "L3_pkg": "Ball|BleSco_30Yo|BUT",
+      "L4_vol": "Ball|BleSco_30Yo|BUT|700ml"
+    }
+  },
+  "111": {
+    "category_id": 111,
+    "name": "Ball_WHI_BleSco_30Yo_KAR_700ml_00_00",
+    "brand": "Ball",
+    "super_category": "WHI",
+    "variant": "BleSco_30Yo",
+    "packaging": "KAR",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "Ball",
+      "L2_variant": "Ball|BleSco_30Yo",
+      "L3_pkg": "Ball|BleSco_30Yo|KAR",
+      "L4_vol": "Ball|BleSco_30Yo|KAR|700ml"
+    }
+  },
+  "112": {
+    "category_id": 112,
+    "name": "Ball_WHI_BleSco_7Yo_BUT_700ml_00_00",
+    "brand": "Ball",
+    "super_category": "WHI",
+    "variant": "BleSco_7Yo",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "Ball",
+      "L2_variant": "Ball|BleSco_7Yo",
+      "L3_pkg": "Ball|BleSco_7Yo|BUT",
+      "L4_vol": "Ball|BleSco_7Yo|BUT|700ml"
+    }
+  },
+  "113": {
+    "category_id": 113,
+    "name": "Bec_LIK_BUT_500ml_00_00",
+    "brand": "Bec",
+    "super_category": "LIK",
+    "variant": "",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "500ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "LIK",
+      "L1_brand": "Bec",
+      "L2_variant": "Bec",
+      "L3_pkg": "Bec|BUT",
+      "L4_vol": "Bec|BUT|500ml"
+    }
+  },
+  "114": {
+    "category_id": 114,
+    "name": "Bec_LIK_BUT_700ml_00_00",
+    "brand": "Bec",
+    "super_category": "LIK",
+    "variant": "",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "LIK",
+      "L1_brand": "Bec",
+      "L2_variant": "Bec",
+      "L3_pkg": "Bec|BUT",
+      "L4_vol": "Bec|BUT|700ml"
+    }
+  },
+  "115": {
+    "category_id": 115,
+    "name": "Bee24_GIN_BUT_700ml_01_00",
+    "brand": "Bee24",
+    "super_category": "GIN",
+    "variant": "",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "GIN",
+      "L1_brand": "Bee24",
+      "L2_variant": "Bee24",
+      "L3_pkg": "Bee24|BUT",
+      "L4_vol": "Bee24|BUT|700ml"
+    }
+  },
+  "116": {
+    "category_id": 116,
+    "name": "BeeBloodOra_GIN_BUT_700ml_00_00",
+    "brand": "BeeBloodOra",
+    "super_category": "GIN",
+    "variant": "",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "GIN",
+      "L1_brand": "BeeBloodOra",
+      "L2_variant": "BeeBloodOra",
+      "L3_pkg": "BeeBloodOra|BUT",
+      "L4_vol": "BeeBloodOra|BUT|700ml"
+    }
+  },
+  "117": {
+    "category_id": 117,
+    "name": "BeePink_GIN_BUT_700ml_00_00",
+    "brand": "BeePink",
+    "super_category": "GIN",
+    "variant": "",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "GIN",
+      "L1_brand": "BeePink",
+      "L2_variant": "BeePink",
+      "L3_pkg": "BeePink|BUT",
+      "L4_vol": "BeePink|BUT|700ml"
+    }
+  },
+  "118": {
+    "category_id": 118,
+    "name": "BeePink_GIN_BUT_700ml_02_00",
+    "brand": "BeePink",
+    "super_category": "GIN",
+    "variant": "",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "02_00",
+    "parent_keys": {
+      "L0_super": "GIN",
+      "L1_brand": "BeePink",
+      "L2_variant": "BeePink",
+      "L3_pkg": "BeePink|BUT",
+      "L4_vol": "BeePink|BUT|700ml"
+    }
+  },
+  "119": {
+    "category_id": 119,
+    "name": "Bee_GIN_BUT_700ml_00_00",
+    "brand": "Bee",
+    "super_category": "GIN",
+    "variant": "",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "GIN",
+      "L1_brand": "Bee",
+      "L2_variant": "Bee",
+      "L3_pkg": "Bee|BUT",
+      "L4_vol": "Bee|BUT|700ml"
+    }
+  },
+  "120": {
+    "category_id": 120,
+    "name": "Bee_GIN_BUT_700ml_03_00",
+    "brand": "Bee",
+    "super_category": "GIN",
+    "variant": "",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "03_00",
+    "parent_keys": {
+      "L0_super": "GIN",
+      "L1_brand": "Bee",
+      "L2_variant": "Bee",
+      "L3_pkg": "Bee|BUT",
+      "L4_vol": "Bee|BUT|700ml"
+    }
+  },
+  "121": {
+    "category_id": 121,
+    "name": "BumCream_RUM_BUT_700ml_00_00",
+    "brand": "BumCream",
+    "super_category": "RUM",
+    "variant": "",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "RUM",
+      "L1_brand": "BumCream",
+      "L2_variant": "BumCream",
+      "L3_pkg": "BumCream|BUT",
+      "L4_vol": "BumCream|BUT|700ml"
+    }
+  },
+  "122": {
+    "category_id": 122,
+    "name": "BumOrigi_RUM_BUT_700ml_00_00",
+    "brand": "BumOrigi",
+    "super_category": "RUM",
+    "variant": "",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "RUM",
+      "L1_brand": "BumOrigi",
+      "L2_variant": "BumOrigi",
+      "L3_pkg": "BumOrigi|BUT",
+      "L4_vol": "BumOrigi|BUT|700ml"
+    }
+  },
+  "123": {
+    "category_id": 123,
+    "name": "BumXo_RUM_BUT_700ml_00_00",
+    "brand": "BumXo",
+    "super_category": "RUM",
+    "variant": "",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "RUM",
+      "L1_brand": "BumXo",
+      "L2_variant": "BumXo",
+      "L3_pkg": "BumXo|BUT",
+      "L4_vol": "BumXo|BUT|700ml"
+    }
+  },
+  "124": {
+    "category_id": 124,
+    "name": "ChiRegExtraAmeRyeCas_WHI_BleSco_13Yo_BUT_700ml_00_00",
+    "brand": "ChiRegExtraAmeRyeCas",
+    "super_category": "WHI",
+    "variant": "BleSco_13Yo",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "ChiRegExtraAmeRyeCas",
+      "L2_variant": "ChiRegExtraAmeRyeCas|BleSco_13Yo",
+      "L3_pkg": "ChiRegExtraAmeRyeCas|BleSco_13Yo|BUT",
+      "L4_vol": "ChiRegExtraAmeRyeCas|BleSco_13Yo|BUT|700ml"
+    }
+  },
+  "125": {
+    "category_id": 125,
+    "name": "ChiRegExtraAmeRyeCas_WHI_BleSco_13Yo_BUT_700ml_02_00",
+    "brand": "ChiRegExtraAmeRyeCas",
+    "super_category": "WHI",
+    "variant": "BleSco_13Yo",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "02_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "ChiRegExtraAmeRyeCas",
+      "L2_variant": "ChiRegExtraAmeRyeCas|BleSco_13Yo",
+      "L3_pkg": "ChiRegExtraAmeRyeCas|BleSco_13Yo|BUT",
+      "L4_vol": "ChiRegExtraAmeRyeCas|BleSco_13Yo|BUT|700ml"
+    }
+  },
+  "126": {
+    "category_id": 126,
+    "name": "ChiRegExtraAmeRyeCas_WHI_BleSco_13Yo_KAR_700ml_00_00",
+    "brand": "ChiRegExtraAmeRyeCas",
+    "super_category": "WHI",
+    "variant": "BleSco_13Yo",
+    "packaging": "KAR",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "ChiRegExtraAmeRyeCas",
+      "L2_variant": "ChiRegExtraAmeRyeCas|BleSco_13Yo",
+      "L3_pkg": "ChiRegExtraAmeRyeCas|BleSco_13Yo|KAR",
+      "L4_vol": "ChiRegExtraAmeRyeCas|BleSco_13Yo|KAR|700ml"
+    }
+  },
+  "127": {
+    "category_id": 127,
+    "name": "ChiRegExtraAmeRyeCas_WHI_BleSco_13Yo_KAR_700ml_02_00",
+    "brand": "ChiRegExtraAmeRyeCas",
+    "super_category": "WHI",
+    "variant": "BleSco_13Yo",
+    "packaging": "KAR",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "02_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "ChiRegExtraAmeRyeCas",
+      "L2_variant": "ChiRegExtraAmeRyeCas|BleSco_13Yo",
+      "L3_pkg": "ChiRegExtraAmeRyeCas|BleSco_13Yo|KAR",
+      "L4_vol": "ChiRegExtraAmeRyeCas|BleSco_13Yo|KAR|700ml"
+    }
+  },
+  "128": {
+    "category_id": 128,
+    "name": "ChiRegExtraBou_WHI_BleSco_13Yo_BUT_700ml_00_00",
+    "brand": "ChiRegExtraBou",
+    "super_category": "WHI",
+    "variant": "BleSco_13Yo",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "ChiRegExtraBou",
+      "L2_variant": "ChiRegExtraBou|BleSco_13Yo",
+      "L3_pkg": "ChiRegExtraBou|BleSco_13Yo|BUT",
+      "L4_vol": "ChiRegExtraBou|BleSco_13Yo|BUT|700ml"
+    }
+  },
+  "129": {
+    "category_id": 129,
+    "name": "ChiRegExtraBou_WHI_BleSco_13Yo_KAR_700ml_00_00",
+    "brand": "ChiRegExtraBou",
+    "super_category": "WHI",
+    "variant": "BleSco_13Yo",
+    "packaging": "KAR",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "ChiRegExtraBou",
+      "L2_variant": "ChiRegExtraBou|BleSco_13Yo",
+      "L3_pkg": "ChiRegExtraBou|BleSco_13Yo|KAR",
+      "L4_vol": "ChiRegExtraBou|BleSco_13Yo|KAR|700ml"
+    }
+  },
+  "130": {
+    "category_id": 130,
+    "name": "ChiRegExtraShe_WHI_BleSco_13Yo_BUT_700ml_00_00",
+    "brand": "ChiRegExtraShe",
+    "super_category": "WHI",
+    "variant": "BleSco_13Yo",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "ChiRegExtraShe",
+      "L2_variant": "ChiRegExtraShe|BleSco_13Yo",
+      "L3_pkg": "ChiRegExtraShe|BleSco_13Yo|BUT",
+      "L4_vol": "ChiRegExtraShe|BleSco_13Yo|BUT|700ml"
+    }
+  },
+  "131": {
+    "category_id": 131,
+    "name": "ChiRegExtraShe_WHI_BleSco_13Yo_BUT_700ml_01_00",
+    "brand": "ChiRegExtraShe",
+    "super_category": "WHI",
+    "variant": "BleSco_13Yo",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "ChiRegExtraShe",
+      "L2_variant": "ChiRegExtraShe|BleSco_13Yo",
+      "L3_pkg": "ChiRegExtraShe|BleSco_13Yo|BUT",
+      "L4_vol": "ChiRegExtraShe|BleSco_13Yo|BUT|700ml"
+    }
+  },
+  "132": {
+    "category_id": 132,
+    "name": "ChiRegExtraShe_WHI_BleSco_13Yo_KAR_700ml_00_00",
+    "brand": "ChiRegExtraShe",
+    "super_category": "WHI",
+    "variant": "BleSco_13Yo",
+    "packaging": "KAR",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "ChiRegExtraShe",
+      "L2_variant": "ChiRegExtraShe|BleSco_13Yo",
+      "L3_pkg": "ChiRegExtraShe|BleSco_13Yo|KAR",
+      "L4_vol": "ChiRegExtraShe|BleSco_13Yo|KAR|700ml"
+    }
+  },
+  "133": {
+    "category_id": 133,
+    "name": "ChiRegExtraShe_WHI_BleSco_13Yo_KAR_700ml_02_00",
+    "brand": "ChiRegExtraShe",
+    "super_category": "WHI",
+    "variant": "BleSco_13Yo",
+    "packaging": "KAR",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "02_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "ChiRegExtraShe",
+      "L2_variant": "ChiRegExtraShe|BleSco_13Yo",
+      "L3_pkg": "ChiRegExtraShe|BleSco_13Yo|KAR",
+      "L4_vol": "ChiRegExtraShe|BleSco_13Yo|KAR|700ml"
+    }
+  },
+  "134": {
+    "category_id": 134,
+    "name": "ChiRegMizun_WHI_BleSco_BUT_700ml_00_00",
+    "brand": "ChiRegMizun",
+    "super_category": "WHI",
+    "variant": "BleSco",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "ChiRegMizun",
+      "L2_variant": "ChiRegMizun|BleSco",
+      "L3_pkg": "ChiRegMizun|BleSco|BUT",
+      "L4_vol": "ChiRegMizun|BleSco|BUT|700ml"
+    }
+  },
+  "135": {
+    "category_id": 135,
+    "name": "ChiRegMizun_WHI_BleSco_KAR_700ml_00_00",
+    "brand": "ChiRegMizun",
+    "super_category": "WHI",
+    "variant": "BleSco",
+    "packaging": "KAR",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "ChiRegMizun",
+      "L2_variant": "ChiRegMizun|BleSco",
+      "L3_pkg": "ChiRegMizun|BleSco|KAR",
+      "L4_vol": "ChiRegMizun|BleSco|KAR|700ml"
+    }
+  },
+  "136": {
+    "category_id": 136,
+    "name": "ChiRegUltis_WHI_BleSco_BUT_700ml_00_00",
+    "brand": "ChiRegUltis",
+    "super_category": "WHI",
+    "variant": "BleSco",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "ChiRegUltis",
+      "L2_variant": "ChiRegUltis|BleSco",
+      "L3_pkg": "ChiRegUltis|BleSco|BUT",
+      "L4_vol": "ChiRegUltis|BleSco|BUT|700ml"
+    }
+  },
+  "137": {
+    "category_id": 137,
+    "name": "ChiRegUltis_WHI_BleSco_KAR_700ml_00_00",
+    "brand": "ChiRegUltis",
+    "super_category": "WHI",
+    "variant": "BleSco",
+    "packaging": "KAR",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "ChiRegUltis",
+      "L2_variant": "ChiRegUltis|BleSco",
+      "L3_pkg": "ChiRegUltis|BleSco|KAR",
+      "L4_vol": "ChiRegUltis|BleSco|KAR|700ml"
+    }
+  },
+  "138": {
+    "category_id": 138,
+    "name": "ChiRegXv_WHI_BleSco_15Yo_BUT_700ml_00_00",
+    "brand": "ChiRegXv",
+    "super_category": "WHI",
+    "variant": "BleSco_15Yo",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "ChiRegXv",
+      "L2_variant": "ChiRegXv|BleSco_15Yo",
+      "L3_pkg": "ChiRegXv|BleSco_15Yo|BUT",
+      "L4_vol": "ChiRegXv|BleSco_15Yo|BUT|700ml"
+    }
+  },
+  "139": {
+    "category_id": 139,
+    "name": "ChiRegXv_WHI_BleSco_15Yo_BUT_700ml_01_00",
+    "brand": "ChiRegXv",
+    "super_category": "WHI",
+    "variant": "BleSco_15Yo",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "ChiRegXv",
+      "L2_variant": "ChiRegXv|BleSco_15Yo",
+      "L3_pkg": "ChiRegXv|BleSco_15Yo|BUT",
+      "L4_vol": "ChiRegXv|BleSco_15Yo|BUT|700ml"
+    }
+  },
+  "140": {
+    "category_id": 140,
+    "name": "ChiRegXv_WHI_BleSco_15Yo_KAR_700ml_00_00",
+    "brand": "ChiRegXv",
+    "super_category": "WHI",
+    "variant": "BleSco_15Yo",
+    "packaging": "KAR",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "ChiRegXv",
+      "L2_variant": "ChiRegXv|BleSco_15Yo",
+      "L3_pkg": "ChiRegXv|BleSco_15Yo|KAR",
+      "L4_vol": "ChiRegXv|BleSco_15Yo|KAR|700ml"
+    }
+  },
+  "141": {
+    "category_id": 141,
+    "name": "ChiRegXv_WHI_BleSco_15Yo_KAR_700ml_01_00",
+    "brand": "ChiRegXv",
+    "super_category": "WHI",
+    "variant": "BleSco_15Yo",
+    "packaging": "KAR",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "ChiRegXv",
+      "L2_variant": "ChiRegXv|BleSco_15Yo",
+      "L3_pkg": "ChiRegXv|BleSco_15Yo|KAR",
+      "L4_vol": "ChiRegXv|BleSco_15Yo|KAR|700ml"
+    }
+  },
+  "142": {
+    "category_id": 142,
+    "name": "ChiRegXv_WHI_BleSco_15Yo_KAR_700ml_02_00",
+    "brand": "ChiRegXv",
+    "super_category": "WHI",
+    "variant": "BleSco_15Yo",
+    "packaging": "KAR",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "02_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "ChiRegXv",
+      "L2_variant": "ChiRegXv|BleSco_15Yo",
+      "L3_pkg": "ChiRegXv|BleSco_15Yo|KAR",
+      "L4_vol": "ChiRegXv|BleSco_15Yo|KAR|700ml"
+    }
+  },
+  "143": {
+    "category_id": 143,
+    "name": "ChiRegXv_WHI_BleSco_15Yo_KAR_700ml_03_00",
+    "brand": "ChiRegXv",
+    "super_category": "WHI",
+    "variant": "BleSco_15Yo",
+    "packaging": "KAR",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "03_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "ChiRegXv",
+      "L2_variant": "ChiRegXv|BleSco_15Yo",
+      "L3_pkg": "ChiRegXv|BleSco_15Yo|KAR",
+      "L4_vol": "ChiRegXv|BleSco_15Yo|KAR|700ml"
+    }
+  },
+  "144": {
+    "category_id": 144,
+    "name": "ChiReg_WHI_BleSco_12Yo_BUT_1000ml_00_00",
+    "brand": "ChiReg",
+    "super_category": "WHI",
+    "variant": "BleSco_12Yo",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "1000ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "ChiReg",
+      "L2_variant": "ChiReg|BleSco_12Yo",
+      "L3_pkg": "ChiReg|BleSco_12Yo|BUT",
+      "L4_vol": "ChiReg|BleSco_12Yo|BUT|1000ml"
+    }
+  },
+  "145": {
+    "category_id": 145,
+    "name": "ChiReg_WHI_BleSco_12Yo_BUT_1000ml_02_00",
+    "brand": "ChiReg",
+    "super_category": "WHI",
+    "variant": "BleSco_12Yo",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "1000ml",
+    "viewpoint": "02_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "ChiReg",
+      "L2_variant": "ChiReg|BleSco_12Yo",
+      "L3_pkg": "ChiReg|BleSco_12Yo|BUT",
+      "L4_vol": "ChiReg|BleSco_12Yo|BUT|1000ml"
+    }
+  },
+  "146": {
+    "category_id": 146,
+    "name": "ChiReg_WHI_BleSco_12Yo_BUT_200ml_00_00",
+    "brand": "ChiReg",
+    "super_category": "WHI",
+    "variant": "BleSco_12Yo",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "200ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "ChiReg",
+      "L2_variant": "ChiReg|BleSco_12Yo",
+      "L3_pkg": "ChiReg|BleSco_12Yo|BUT",
+      "L4_vol": "ChiReg|BleSco_12Yo|BUT|200ml"
+    }
+  },
+  "147": {
+    "category_id": 147,
+    "name": "ChiReg_WHI_BleSco_12Yo_BUT_500ml_00_00",
+    "brand": "ChiReg",
+    "super_category": "WHI",
+    "variant": "BleSco_12Yo",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "500ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "ChiReg",
+      "L2_variant": "ChiReg|BleSco_12Yo",
+      "L3_pkg": "ChiReg|BleSco_12Yo|BUT",
+      "L4_vol": "ChiReg|BleSco_12Yo|BUT|500ml"
+    }
+  },
+  "148": {
+    "category_id": 148,
+    "name": "ChiReg_WHI_BleSco_12Yo_BUT_500ml_02_00",
+    "brand": "ChiReg",
+    "super_category": "WHI",
+    "variant": "BleSco_12Yo",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "500ml",
+    "viewpoint": "02_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "ChiReg",
+      "L2_variant": "ChiReg|BleSco_12Yo",
+      "L3_pkg": "ChiReg|BleSco_12Yo|BUT",
+      "L4_vol": "ChiReg|BleSco_12Yo|BUT|500ml"
+    }
+  },
+  "149": {
+    "category_id": 149,
+    "name": "ChiReg_WHI_BleSco_12Yo_BUT_700ml_00_00",
+    "brand": "ChiReg",
+    "super_category": "WHI",
+    "variant": "BleSco_12Yo",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "ChiReg",
+      "L2_variant": "ChiReg|BleSco_12Yo",
+      "L3_pkg": "ChiReg|BleSco_12Yo|BUT",
+      "L4_vol": "ChiReg|BleSco_12Yo|BUT|700ml"
+    }
+  },
+  "150": {
+    "category_id": 150,
+    "name": "ChiReg_WHI_BleSco_12Yo_BUT_700ml_02_00",
+    "brand": "ChiReg",
+    "super_category": "WHI",
+    "variant": "BleSco_12Yo",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "02_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "ChiReg",
+      "L2_variant": "ChiReg|BleSco_12Yo",
+      "L3_pkg": "ChiReg|BleSco_12Yo|BUT",
+      "L4_vol": "ChiReg|BleSco_12Yo|BUT|700ml"
+    }
+  },
+  "151": {
+    "category_id": 151,
+    "name": "ChiReg_WHI_BleSco_12Yo_KAR_1000ml_15_00",
+    "brand": "ChiReg",
+    "super_category": "WHI",
+    "variant": "BleSco_12Yo",
+    "packaging": "KAR",
+    "set_qty": null,
+    "volume": "1000ml",
+    "viewpoint": "15_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "ChiReg",
+      "L2_variant": "ChiReg|BleSco_12Yo",
+      "L3_pkg": "ChiReg|BleSco_12Yo|KAR",
+      "L4_vol": "ChiReg|BleSco_12Yo|KAR|1000ml"
+    }
+  },
+  "152": {
+    "category_id": 152,
+    "name": "ChiReg_WHI_BleSco_12Yo_KAR_1000ml_16_00",
+    "brand": "ChiReg",
+    "super_category": "WHI",
+    "variant": "BleSco_12Yo",
+    "packaging": "KAR",
+    "set_qty": null,
+    "volume": "1000ml",
+    "viewpoint": "16_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "ChiReg",
+      "L2_variant": "ChiReg|BleSco_12Yo",
+      "L3_pkg": "ChiReg|BleSco_12Yo|KAR",
+      "L4_vol": "ChiReg|BleSco_12Yo|KAR|1000ml"
+    }
+  },
+  "153": {
+    "category_id": 153,
+    "name": "ChiReg_WHI_BleSco_12Yo_KAR_2SZK_700ml_01_00",
+    "brand": "ChiReg",
+    "super_category": "WHI",
+    "variant": "BleSco_12Yo",
+    "packaging": "KAR",
+    "set_qty": "2SZK",
+    "volume": "700ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "ChiReg",
+      "L2_variant": "ChiReg|BleSco_12Yo",
+      "L3_pkg": "ChiReg|BleSco_12Yo|KAR",
+      "L4_vol": "ChiReg|BleSco_12Yo|KAR|2SZK|700ml"
+    }
+  },
+  "154": {
+    "category_id": 154,
+    "name": "ChiReg_WHI_BleSco_12Yo_KAR_2SZK_700ml_03_00",
+    "brand": "ChiReg",
+    "super_category": "WHI",
+    "variant": "BleSco_12Yo",
+    "packaging": "KAR",
+    "set_qty": "2SZK",
+    "volume": "700ml",
+    "viewpoint": "03_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "ChiReg",
+      "L2_variant": "ChiReg|BleSco_12Yo",
+      "L3_pkg": "ChiReg|BleSco_12Yo|KAR",
+      "L4_vol": "ChiReg|BleSco_12Yo|KAR|2SZK|700ml"
+    }
+  },
+  "155": {
+    "category_id": 155,
+    "name": "ChiReg_WHI_BleSco_12Yo_KAR_2SZK_700ml_08_00",
+    "brand": "ChiReg",
+    "super_category": "WHI",
+    "variant": "BleSco_12Yo",
+    "packaging": "KAR",
+    "set_qty": "2SZK",
+    "volume": "700ml",
+    "viewpoint": "08_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "ChiReg",
+      "L2_variant": "ChiReg|BleSco_12Yo",
+      "L3_pkg": "ChiReg|BleSco_12Yo|KAR",
+      "L4_vol": "ChiReg|BleSco_12Yo|KAR|2SZK|700ml"
+    }
+  },
+  "156": {
+    "category_id": 156,
+    "name": "ChiReg_WHI_BleSco_12Yo_KAR_700ml_00_00",
+    "brand": "ChiReg",
+    "super_category": "WHI",
+    "variant": "BleSco_12Yo",
+    "packaging": "KAR",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "ChiReg",
+      "L2_variant": "ChiReg|BleSco_12Yo",
+      "L3_pkg": "ChiReg|BleSco_12Yo|KAR",
+      "L4_vol": "ChiReg|BleSco_12Yo|KAR|700ml"
+    }
+  },
+  "157": {
+    "category_id": 157,
+    "name": "ChiReg_WHI_BleSco_12Yo_KAR_700ml_01_00",
+    "brand": "ChiReg",
+    "super_category": "WHI",
+    "variant": "BleSco_12Yo",
+    "packaging": "KAR",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "ChiReg",
+      "L2_variant": "ChiReg|BleSco_12Yo",
+      "L3_pkg": "ChiReg|BleSco_12Yo|KAR",
+      "L4_vol": "ChiReg|BleSco_12Yo|KAR|700ml"
+    }
+  },
+  "158": {
+    "category_id": 158,
+    "name": "ChiReg_WHI_BleSco_12Yo_KAR_700ml_15_00",
+    "brand": "ChiReg",
+    "super_category": "WHI",
+    "variant": "BleSco_12Yo",
+    "packaging": "KAR",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "15_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "ChiReg",
+      "L2_variant": "ChiReg|BleSco_12Yo",
+      "L3_pkg": "ChiReg|BleSco_12Yo|KAR",
+      "L4_vol": "ChiReg|BleSco_12Yo|KAR|700ml"
+    }
+  },
+  "159": {
+    "category_id": 159,
+    "name": "ChiReg_WHI_BleSco_18Yo_BUT_700ml_00_00",
+    "brand": "ChiReg",
+    "super_category": "WHI",
+    "variant": "BleSco_18Yo",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "ChiReg",
+      "L2_variant": "ChiReg|BleSco_18Yo",
+      "L3_pkg": "ChiReg|BleSco_18Yo|BUT",
+      "L4_vol": "ChiReg|BleSco_18Yo|BUT|700ml"
+    }
+  },
+  "160": {
+    "category_id": 160,
+    "name": "ChiReg_WHI_BleSco_18Yo_KAR_2SZK_700ml_01_00",
+    "brand": "ChiReg",
+    "super_category": "WHI",
+    "variant": "BleSco_18Yo",
+    "packaging": "KAR",
+    "set_qty": "2SZK",
+    "volume": "700ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "ChiReg",
+      "L2_variant": "ChiReg|BleSco_18Yo",
+      "L3_pkg": "ChiReg|BleSco_18Yo|KAR",
+      "L4_vol": "ChiReg|BleSco_18Yo|KAR|2SZK|700ml"
+    }
+  },
+  "161": {
+    "category_id": 161,
+    "name": "ChiReg_WHI_BleSco_18Yo_KAR_700ml_01_00",
+    "brand": "ChiReg",
+    "super_category": "WHI",
+    "variant": "BleSco_18Yo",
+    "packaging": "KAR",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "ChiReg",
+      "L2_variant": "ChiReg|BleSco_18Yo",
+      "L3_pkg": "ChiReg|BleSco_18Yo|KAR",
+      "L4_vol": "ChiReg|BleSco_18Yo|KAR|700ml"
+    }
+  },
+  "162": {
+    "category_id": 162,
+    "name": "ChiReg_WHI_BleSco_18Yo_KAR_700ml_02_00",
+    "brand": "ChiReg",
+    "super_category": "WHI",
+    "variant": "BleSco_18Yo",
+    "packaging": "KAR",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "02_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "ChiReg",
+      "L2_variant": "ChiReg|BleSco_18Yo",
+      "L3_pkg": "ChiReg|BleSco_18Yo|KAR",
+      "L4_vol": "ChiReg|BleSco_18Yo|KAR|700ml"
+    }
+  },
+  "163": {
+    "category_id": 163,
+    "name": "ChiReg_WHI_BleSco_18Yo_KAR_700ml_08_00",
+    "brand": "ChiReg",
+    "super_category": "WHI",
+    "variant": "BleSco_18Yo",
+    "packaging": "KAR",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "08_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "ChiReg",
+      "L2_variant": "ChiReg|BleSco_18Yo",
+      "L3_pkg": "ChiReg|BleSco_18Yo|KAR",
+      "L4_vol": "ChiReg|BleSco_18Yo|KAR|700ml"
+    }
+  },
+  "164": {
+    "category_id": 164,
+    "name": "ChiReg_WHI_BleSco_25Yo_BUT_700ml_00_00",
+    "brand": "ChiReg",
+    "super_category": "WHI",
+    "variant": "BleSco_25Yo",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "ChiReg",
+      "L2_variant": "ChiReg|BleSco_25Yo",
+      "L3_pkg": "ChiReg|BleSco_25Yo|BUT",
+      "L4_vol": "ChiReg|BleSco_25Yo|BUT|700ml"
+    }
+  },
+  "165": {
+    "category_id": 165,
+    "name": "ChiReg_WHI_BleSco_25Yo_KAR_700ml_01_00",
+    "brand": "ChiReg",
+    "super_category": "WHI",
+    "variant": "BleSco_25Yo",
+    "packaging": "KAR",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "ChiReg",
+      "L2_variant": "ChiReg|BleSco_25Yo",
+      "L3_pkg": "ChiReg|BleSco_25Yo|KAR",
+      "L4_vol": "ChiReg|BleSco_25Yo|KAR|700ml"
+    }
+  },
+  "166": {
+    "category_id": 166,
+    "name": "FouRosSinglBar_WHI_Bou_BUT_700ml_00_00",
+    "brand": "FouRosSinglBar",
+    "super_category": "WHI",
+    "variant": "Bou",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "FouRosSinglBar",
+      "L2_variant": "FouRosSinglBar|Bou",
+      "L3_pkg": "FouRosSinglBar|Bou|BUT",
+      "L4_vol": "FouRosSinglBar|Bou|BUT|700ml"
+    }
+  },
+  "167": {
+    "category_id": 167,
+    "name": "FouRosSmallBat_WHI_Bou_BUT_700ml_00_00",
+    "brand": "FouRosSmallBat",
+    "super_category": "WHI",
+    "variant": "Bou",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "FouRosSmallBat",
+      "L2_variant": "FouRosSmallBat|Bou",
+      "L3_pkg": "FouRosSmallBat|Bou|BUT",
+      "L4_vol": "FouRosSmallBat|Bou|BUT|700ml"
+    }
+  },
+  "168": {
+    "category_id": 168,
+    "name": "Gol_RUM_BUT_200ml_00_00",
+    "brand": "Gol",
+    "super_category": "RUM",
+    "variant": "",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "200ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "RUM",
+      "L1_brand": "Gol",
+      "L2_variant": "Gol",
+      "L3_pkg": "Gol|BUT",
+      "L4_vol": "Gol|BUT|200ml"
+    }
+  },
+  "169": {
+    "category_id": 169,
+    "name": "Gol_RUM_BUT_500ml_00_00",
+    "brand": "Gol",
+    "super_category": "RUM",
+    "variant": "",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "500ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "RUM",
+      "L1_brand": "Gol",
+      "L2_variant": "Gol",
+      "L3_pkg": "Gol|BUT",
+      "L4_vol": "Gol|BUT|500ml"
+    }
+  },
+  "170": {
+    "category_id": 170,
+    "name": "Gol_RUM_BUT_500ml_02_00",
+    "brand": "Gol",
+    "super_category": "RUM",
+    "variant": "",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "500ml",
+    "viewpoint": "02_00",
+    "parent_keys": {
+      "L0_super": "RUM",
+      "L1_brand": "Gol",
+      "L2_variant": "Gol",
+      "L3_pkg": "Gol|BUT",
+      "L4_vol": "Gol|BUT|500ml"
+    }
+  },
+  "171": {
+    "category_id": 171,
+    "name": "HavClubEsp_RUM_BUT_700ml_00_00",
+    "brand": "HavClubEsp",
+    "super_category": "RUM",
+    "variant": "",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "RUM",
+      "L1_brand": "HavClubEsp",
+      "L2_variant": "HavClubEsp",
+      "L3_pkg": "HavClubEsp|BUT",
+      "L4_vol": "HavClubEsp|BUT|700ml"
+    }
+  },
+  "172": {
+    "category_id": 172,
+    "name": "HavClubEsp_RUM_BUT_700ml_02_00",
+    "brand": "HavClubEsp",
+    "super_category": "RUM",
+    "variant": "",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "02_00",
+    "parent_keys": {
+      "L0_super": "RUM",
+      "L1_brand": "HavClubEsp",
+      "L2_variant": "HavClubEsp",
+      "L3_pkg": "HavClubEsp|BUT",
+      "L4_vol": "HavClubEsp|BUT|700ml"
+    }
+  },
+  "173": {
+    "category_id": 173,
+    "name": "HavClubSelDeMae_RUM_BUT_700ml_01_00",
+    "brand": "HavClubSelDeMae",
+    "super_category": "RUM",
+    "variant": "",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "RUM",
+      "L1_brand": "HavClubSelDeMae",
+      "L2_variant": "HavClubSelDeMae",
+      "L3_pkg": "HavClubSelDeMae|BUT",
+      "L4_vol": "HavClubSelDeMae|BUT|700ml"
+    }
+  },
+  "174": {
+    "category_id": 174,
+    "name": "HavClubSelDeMae_RUM_BUT_700ml_02_00",
+    "brand": "HavClubSelDeMae",
+    "super_category": "RUM",
+    "variant": "",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "02_00",
+    "parent_keys": {
+      "L0_super": "RUM",
+      "L1_brand": "HavClubSelDeMae",
+      "L2_variant": "HavClubSelDeMae",
+      "L3_pkg": "HavClubSelDeMae|BUT",
+      "L4_vol": "HavClubSelDeMae|BUT|700ml"
+    }
+  },
+  "175": {
+    "category_id": 175,
+    "name": "HavClubSelDeMae_RUM_KAR_700ml_00_00",
+    "brand": "HavClubSelDeMae",
+    "super_category": "RUM",
+    "variant": "",
+    "packaging": "KAR",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "RUM",
+      "L1_brand": "HavClubSelDeMae",
+      "L2_variant": "HavClubSelDeMae",
+      "L3_pkg": "HavClubSelDeMae|KAR",
+      "L4_vol": "HavClubSelDeMae|KAR|700ml"
+    }
+  },
+  "176": {
+    "category_id": 176,
+    "name": "HavClubSelDeMae_RUM_TUB_700ml_00_00",
+    "brand": "HavClubSelDeMae",
+    "super_category": "RUM",
+    "variant": "",
+    "packaging": "TUB",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "RUM",
+      "L1_brand": "HavClubSelDeMae",
+      "L2_variant": "HavClubSelDeMae",
+      "L3_pkg": "HavClubSelDeMae|TUB",
+      "L4_vol": "HavClubSelDeMae|TUB|700ml"
+    }
+  },
+  "177": {
+    "category_id": 177,
+    "name": "HavClubSelDeMae_RUM_TUB_700ml_01_00",
+    "brand": "HavClubSelDeMae",
+    "super_category": "RUM",
+    "variant": "",
+    "packaging": "TUB",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "RUM",
+      "L1_brand": "HavClubSelDeMae",
+      "L2_variant": "HavClubSelDeMae",
+      "L3_pkg": "HavClubSelDeMae|TUB",
+      "L4_vol": "HavClubSelDeMae|TUB|700ml"
+    }
+  },
+  "178": {
+    "category_id": 178,
+    "name": "HavClub_RUM_3Yo_BUT_700ml_00_00",
+    "brand": "HavClub",
+    "super_category": "RUM",
+    "variant": "3Yo",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "RUM",
+      "L1_brand": "HavClub",
+      "L2_variant": "HavClub|3Yo",
+      "L3_pkg": "HavClub|3Yo|BUT",
+      "L4_vol": "HavClub|3Yo|BUT|700ml"
+    }
+  },
+  "179": {
+    "category_id": 179,
+    "name": "HavClub_RUM_3Yo_BUT_700ml_01_00",
+    "brand": "HavClub",
+    "super_category": "RUM",
+    "variant": "3Yo",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "RUM",
+      "L1_brand": "HavClub",
+      "L2_variant": "HavClub|3Yo",
+      "L3_pkg": "HavClub|3Yo|BUT",
+      "L4_vol": "HavClub|3Yo|BUT|700ml"
+    }
+  },
+  "180": {
+    "category_id": 180,
+    "name": "HavClub_RUM_7Yo_BUT_700ml_00_00",
+    "brand": "HavClub",
+    "super_category": "RUM",
+    "variant": "7Yo",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "RUM",
+      "L1_brand": "HavClub",
+      "L2_variant": "HavClub|7Yo",
+      "L3_pkg": "HavClub|7Yo|BUT",
+      "L4_vol": "HavClub|7Yo|BUT|700ml"
+    }
+  },
+  "181": {
+    "category_id": 181,
+    "name": "JacCreSauviMosTwiPic_WIN_MusWytBia_BUT_750ml_00_00",
+    "brand": "JacCreSauviMosTwiPic",
+    "super_category": "WIN",
+    "variant": "MusWytBia",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "750ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WIN",
+      "L1_brand": "JacCreSauviMosTwiPic",
+      "L2_variant": "JacCreSauviMosTwiPic|MusWytBia",
+      "L3_pkg": "JacCreSauviMosTwiPic|MusWytBia|BUT",
+      "L4_vol": "JacCreSauviMosTwiPic|MusWytBia|BUT|750ml"
+    }
+  },
+  "182": {
+    "category_id": 182,
+    "name": "JamBlackBar_WHI_BleIri_BUT_700ml_01_00",
+    "brand": "JamBlackBar",
+    "super_category": "WHI",
+    "variant": "BleIri",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "JamBlackBar",
+      "L2_variant": "JamBlackBar|BleIri",
+      "L3_pkg": "JamBlackBar|BleIri|BUT",
+      "L4_vol": "JamBlackBar|BleIri|BUT|700ml"
+    }
+  },
+  "183": {
+    "category_id": 183,
+    "name": "JamBlackBar_WHI_BleIri_KAR_700ml_00_00",
+    "brand": "JamBlackBar",
+    "super_category": "WHI",
+    "variant": "BleIri",
+    "packaging": "KAR",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "JamBlackBar",
+      "L2_variant": "JamBlackBar|BleIri",
+      "L3_pkg": "JamBlackBar|BleIri|KAR",
+      "L4_vol": "JamBlackBar|BleIri|KAR|700ml"
+    }
+  },
+  "184": {
+    "category_id": 184,
+    "name": "JamBlackBar_WHI_BleIri_KAR_700ml_01_00",
+    "brand": "JamBlackBar",
+    "super_category": "WHI",
+    "variant": "BleIri",
+    "packaging": "KAR",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "JamBlackBar",
+      "L2_variant": "JamBlackBar|BleIri",
+      "L3_pkg": "JamBlackBar|BleIri|KAR",
+      "L4_vol": "JamBlackBar|BleIri|KAR|700ml"
+    }
+  },
+  "185": {
+    "category_id": 185,
+    "name": "JamBlendDog_WHI_BleIri_BUT_700ml_00_00",
+    "brand": "JamBlendDog",
+    "super_category": "WHI",
+    "variant": "BleIri",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "JamBlendDog",
+      "L2_variant": "JamBlendDog|BleIri",
+      "L3_pkg": "JamBlendDog|BleIri|BUT",
+      "L4_vol": "JamBlendDog|BleIri|BUT|700ml"
+    }
+  },
+  "186": {
+    "category_id": 186,
+    "name": "JamCaskmIpa_WHI_BleIri_BUT_700ml_00_00",
+    "brand": "JamCaskmIpa",
+    "super_category": "WHI",
+    "variant": "BleIri",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "JamCaskmIpa",
+      "L2_variant": "JamCaskmIpa|BleIri",
+      "L3_pkg": "JamCaskmIpa|BleIri|BUT",
+      "L4_vol": "JamCaskmIpa|BleIri|BUT|700ml"
+    }
+  },
+  "187": {
+    "category_id": 187,
+    "name": "JamCaskmIpa_WHI_BleIri_BUT_700ml_01_00",
+    "brand": "JamCaskmIpa",
+    "super_category": "WHI",
+    "variant": "BleIri",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "JamCaskmIpa",
+      "L2_variant": "JamCaskmIpa|BleIri",
+      "L3_pkg": "JamCaskmIpa|BleIri|BUT",
+      "L4_vol": "JamCaskmIpa|BleIri|BUT|700ml"
+    }
+  },
+  "188": {
+    "category_id": 188,
+    "name": "JamCaskmIpa_WHI_BleIri_KAR_700ml_00_00",
+    "brand": "JamCaskmIpa",
+    "super_category": "WHI",
+    "variant": "BleIri",
+    "packaging": "KAR",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "JamCaskmIpa",
+      "L2_variant": "JamCaskmIpa|BleIri",
+      "L3_pkg": "JamCaskmIpa|BleIri|KAR",
+      "L4_vol": "JamCaskmIpa|BleIri|KAR|700ml"
+    }
+  },
+  "189": {
+    "category_id": 189,
+    "name": "JamCaskmIpa_WHI_BleIri_KAR_700ml_01_00",
+    "brand": "JamCaskmIpa",
+    "super_category": "WHI",
+    "variant": "BleIri",
+    "packaging": "KAR",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "JamCaskmIpa",
+      "L2_variant": "JamCaskmIpa|BleIri",
+      "L3_pkg": "JamCaskmIpa|BleIri|KAR",
+      "L4_vol": "JamCaskmIpa|BleIri|KAR|700ml"
+    }
+  },
+  "190": {
+    "category_id": 190,
+    "name": "JamCaskmSto_WHI_BleIri_BUT_700ml_00_00",
+    "brand": "JamCaskmSto",
+    "super_category": "WHI",
+    "variant": "BleIri",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "JamCaskmSto",
+      "L2_variant": "JamCaskmSto|BleIri",
+      "L3_pkg": "JamCaskmSto|BleIri|BUT",
+      "L4_vol": "JamCaskmSto|BleIri|BUT|700ml"
+    }
+  },
+  "191": {
+    "category_id": 191,
+    "name": "JamCaskmSto_WHI_BleIri_BUT_700ml_02_00",
+    "brand": "JamCaskmSto",
+    "super_category": "WHI",
+    "variant": "BleIri",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "02_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "JamCaskmSto",
+      "L2_variant": "JamCaskmSto|BleIri",
+      "L3_pkg": "JamCaskmSto|BleIri|BUT",
+      "L4_vol": "JamCaskmSto|BleIri|BUT|700ml"
+    }
+  },
+  "192": {
+    "category_id": 192,
+    "name": "JamCaskmSto_WHI_BleIri_BUT_700ml_03_00",
+    "brand": "JamCaskmSto",
+    "super_category": "WHI",
+    "variant": "BleIri",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "03_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "JamCaskmSto",
+      "L2_variant": "JamCaskmSto|BleIri",
+      "L3_pkg": "JamCaskmSto|BleIri|BUT",
+      "L4_vol": "JamCaskmSto|BleIri|BUT|700ml"
+    }
+  },
+  "193": {
+    "category_id": 193,
+    "name": "JamCaskmSto_WHI_BleIri_KAR_700ml_00_00",
+    "brand": "JamCaskmSto",
+    "super_category": "WHI",
+    "variant": "BleIri",
+    "packaging": "KAR",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "JamCaskmSto",
+      "L2_variant": "JamCaskmSto|BleIri",
+      "L3_pkg": "JamCaskmSto|BleIri|KAR",
+      "L4_vol": "JamCaskmSto|BleIri|KAR|700ml"
+    }
+  },
+  "194": {
+    "category_id": 194,
+    "name": "JamCaskmSto_WHI_BleIri_KAR_700ml_01_00",
+    "brand": "JamCaskmSto",
+    "super_category": "WHI",
+    "variant": "BleIri",
+    "packaging": "KAR",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "JamCaskmSto",
+      "L2_variant": "JamCaskmSto|BleIri",
+      "L3_pkg": "JamCaskmSto|BleIri|KAR",
+      "L4_vol": "JamCaskmSto|BleIri|KAR|700ml"
+    }
+  },
+  "195": {
+    "category_id": 195,
+    "name": "JamCoopeCro_WHI_BleIri_BUT_700ml_00_00",
+    "brand": "JamCoopeCro",
+    "super_category": "WHI",
+    "variant": "BleIri",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "JamCoopeCro",
+      "L2_variant": "JamCoopeCro|BleIri",
+      "L3_pkg": "JamCoopeCro|BleIri|BUT",
+      "L4_vol": "JamCoopeCro|BleIri|BUT|700ml"
+    }
+  },
+  "196": {
+    "category_id": 196,
+    "name": "JamCrest_WHI_BleIri_BUT_700ml_00_00",
+    "brand": "JamCrest",
+    "super_category": "WHI",
+    "variant": "BleIri",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "JamCrest",
+      "L2_variant": "JamCrest|BleIri",
+      "L3_pkg": "JamCrest|BleIri|BUT",
+      "L4_vol": "JamCrest|BleIri|BUT|700ml"
+    }
+  },
+  "197": {
+    "category_id": 197,
+    "name": "JamCrest_WHI_BleIri_BUT_700ml_01_00",
+    "brand": "JamCrest",
+    "super_category": "WHI",
+    "variant": "BleIri",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "JamCrest",
+      "L2_variant": "JamCrest|BleIri",
+      "L3_pkg": "JamCrest|BleIri|BUT",
+      "L4_vol": "JamCrest|BleIri|BUT|700ml"
+    }
+  },
+  "198": {
+    "category_id": 198,
+    "name": "JamCrest_WHI_BleIri_KAR_700ml_00_00",
+    "brand": "JamCrest",
+    "super_category": "WHI",
+    "variant": "BleIri",
+    "packaging": "KAR",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "JamCrest",
+      "L2_variant": "JamCrest|BleIri",
+      "L3_pkg": "JamCrest|BleIri|KAR",
+      "L4_vol": "JamCrest|BleIri|KAR|700ml"
+    }
+  },
+  "199": {
+    "category_id": 199,
+    "name": "JamCrest_WHI_BleIri_KAR_700ml_01_00",
+    "brand": "JamCrest",
+    "super_category": "WHI",
+    "variant": "BleIri",
+    "packaging": "KAR",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "JamCrest",
+      "L2_variant": "JamCrest|BleIri",
+      "L3_pkg": "JamCrest|BleIri|KAR",
+      "L4_vol": "JamCrest|BleIri|KAR|700ml"
+    }
+  },
+  "200": {
+    "category_id": 200,
+    "name": "JamDistiSaf_WHI_BleIri_BUT_700ml_00_00",
+    "brand": "JamDistiSaf",
+    "super_category": "WHI",
+    "variant": "BleIri",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "JamDistiSaf",
+      "L2_variant": "JamDistiSaf|BleIri",
+      "L3_pkg": "JamDistiSaf|BleIri|BUT",
+      "L4_vol": "JamDistiSaf|BleIri|BUT|700ml"
+    }
+  },
+  "201": {
+    "category_id": 201,
+    "name": "JamOrang_WHI_BleIri_BUT_700ml_00_00",
+    "brand": "JamOrang",
+    "super_category": "WHI",
+    "variant": "BleIri",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "JamOrang",
+      "L2_variant": "JamOrang|BleIri",
+      "L3_pkg": "JamOrang|BleIri|BUT",
+      "L4_vol": "JamOrang|BleIri|BUT|700ml"
+    }
+  },
+  "202": {
+    "category_id": 202,
+    "name": "Jam_WHI_BleIri_BUT_1000ml_00_00",
+    "brand": "Jam",
+    "super_category": "WHI",
+    "variant": "BleIri",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "1000ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "Jam",
+      "L2_variant": "Jam|BleIri",
+      "L3_pkg": "Jam|BleIri|BUT",
+      "L4_vol": "Jam|BleIri|BUT|1000ml"
+    }
+  },
+  "203": {
+    "category_id": 203,
+    "name": "Jam_WHI_BleIri_BUT_200ml_01_00",
+    "brand": "Jam",
+    "super_category": "WHI",
+    "variant": "BleIri",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "200ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "Jam",
+      "L2_variant": "Jam|BleIri",
+      "L3_pkg": "Jam|BleIri|BUT",
+      "L4_vol": "Jam|BleIri|BUT|200ml"
+    }
+  },
+  "204": {
+    "category_id": 204,
+    "name": "Jam_WHI_BleIri_BUT_500ml_00_00",
+    "brand": "Jam",
+    "super_category": "WHI",
+    "variant": "BleIri",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "500ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "Jam",
+      "L2_variant": "Jam|BleIri",
+      "L3_pkg": "Jam|BleIri|BUT",
+      "L4_vol": "Jam|BleIri|BUT|500ml"
+    }
+  },
+  "205": {
+    "category_id": 205,
+    "name": "Jam_WHI_BleIri_BUT_700ml_00_00",
+    "brand": "Jam",
+    "super_category": "WHI",
+    "variant": "BleIri",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "Jam",
+      "L2_variant": "Jam|BleIri",
+      "L3_pkg": "Jam|BleIri|BUT",
+      "L4_vol": "Jam|BleIri|BUT|700ml"
+    }
+  },
+  "206": {
+    "category_id": 206,
+    "name": "Jam_WHI_BleIri_KAR_MIN_700ml_00_00",
+    "brand": "Jam",
+    "super_category": "WHI",
+    "variant": "BleIri",
+    "packaging": "KAR_MIN",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "Jam",
+      "L2_variant": "Jam|BleIri",
+      "L3_pkg": "Jam|BleIri|KAR_MIN",
+      "L4_vol": "Jam|BleIri|KAR_MIN|700ml"
+    }
+  },
+  "207": {
+    "category_id": 207,
+    "name": "Jam_WHI_BleIri_KAR_MIN_700ml_01_00",
+    "brand": "Jam",
+    "super_category": "WHI",
+    "variant": "BleIri",
+    "packaging": "KAR_MIN",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "Jam",
+      "L2_variant": "Jam|BleIri",
+      "L3_pkg": "Jam|BleIri|KAR_MIN",
+      "L4_vol": "Jam|BleIri|KAR_MIN|700ml"
+    }
+  },
+  "208": {
+    "category_id": 208,
+    "name": "Kah_LIK_BUT_700ml_00_00",
+    "brand": "Kah",
+    "super_category": "LIK",
+    "variant": "",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "LIK",
+      "L1_brand": "Kah",
+      "L2_variant": "Kah",
+      "L3_pkg": "Kah|BUT",
+      "L4_vol": "Kah|BUT|700ml"
+    }
+  },
+  "209": {
+    "category_id": 209,
+    "name": "Kah_LIK_BUT_700ml_02_00",
+    "brand": "Kah",
+    "super_category": "LIK",
+    "variant": "",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "02_00",
+    "parent_keys": {
+      "L0_super": "LIK",
+      "L1_brand": "Kah",
+      "L2_variant": "Kah",
+      "L3_pkg": "Kah|BUT",
+      "L4_vol": "Kah|BUT|700ml"
+    }
+  },
+  "210": {
+    "category_id": 210,
+    "name": "LilBlanc_LIK_BUT_750ml_01_00",
+    "brand": "LilBlanc",
+    "super_category": "LIK",
+    "variant": "",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "750ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "LIK",
+      "L1_brand": "LilBlanc",
+      "L2_variant": "LilBlanc",
+      "L3_pkg": "LilBlanc|BUT",
+      "L4_vol": "LilBlanc|BUT|750ml"
+    }
+  },
+  "211": {
+    "category_id": 211,
+    "name": "LilBlanc_LIK_BUT_750ml_02_00",
+    "brand": "LilBlanc",
+    "super_category": "LIK",
+    "variant": "",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "750ml",
+    "viewpoint": "02_00",
+    "parent_keys": {
+      "L0_super": "LIK",
+      "L1_brand": "LilBlanc",
+      "L2_variant": "LilBlanc",
+      "L3_pkg": "LilBlanc|BUT",
+      "L4_vol": "LilBlanc|BUT|750ml"
+    }
+  },
+  "212": {
+    "category_id": 212,
+    "name": "LilRose_LIK_BUT_750ml_00_00",
+    "brand": "LilRose",
+    "super_category": "LIK",
+    "variant": "",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "750ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "LIK",
+      "L1_brand": "LilRose",
+      "L2_variant": "LilRose",
+      "L3_pkg": "LilRose|BUT",
+      "L4_vol": "LilRose|BUT|750ml"
+    }
+  },
+  "213": {
+    "category_id": 213,
+    "name": "LilRose_LIK_BUT_750ml_01_00",
+    "brand": "LilRose",
+    "super_category": "LIK",
+    "variant": "",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "750ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "LIK",
+      "L1_brand": "LilRose",
+      "L2_variant": "LilRose",
+      "L3_pkg": "LilRose|BUT",
+      "L4_vol": "LilRose|BUT|750ml"
+    }
+  },
+  "214": {
+    "category_id": 214,
+    "name": "Luk_WOD_Czy_BUT_1000ml_00_00",
+    "brand": "Luk",
+    "super_category": "WOD",
+    "variant": "Czy",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "1000ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WOD",
+      "L1_brand": "Luk",
+      "L2_variant": "Luk|Czy",
+      "L3_pkg": "Luk|Czy|BUT",
+      "L4_vol": "Luk|Czy|BUT|1000ml"
+    }
+  },
+  "215": {
+    "category_id": 215,
+    "name": "Luk_WOD_Czy_BUT_200ml_00_00",
+    "brand": "Luk",
+    "super_category": "WOD",
+    "variant": "Czy",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "200ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WOD",
+      "L1_brand": "Luk",
+      "L2_variant": "Luk|Czy",
+      "L3_pkg": "Luk|Czy|BUT",
+      "L4_vol": "Luk|Czy|BUT|200ml"
+    }
+  },
+  "216": {
+    "category_id": 216,
+    "name": "Luk_WOD_Czy_BUT_500ml_00_00",
+    "brand": "Luk",
+    "super_category": "WOD",
+    "variant": "Czy",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "500ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WOD",
+      "L1_brand": "Luk",
+      "L2_variant": "Luk|Czy",
+      "L3_pkg": "Luk|Czy|BUT",
+      "L4_vol": "Luk|Czy|BUT|500ml"
+    }
+  },
+  "217": {
+    "category_id": 217,
+    "name": "Luk_WOD_Czy_BUT_700ml_00_00",
+    "brand": "Luk",
+    "super_category": "WOD",
+    "variant": "Czy",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WOD",
+      "L1_brand": "Luk",
+      "L2_variant": "Luk|Czy",
+      "L3_pkg": "Luk|Czy|BUT",
+      "L4_vol": "Luk|Czy|BUT|700ml"
+    }
+  },
+  "218": {
+    "category_id": 218,
+    "name": "MalLime_LIK_BUT_700ml_00_00",
+    "brand": "MalLime",
+    "super_category": "LIK",
+    "variant": "",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "LIK",
+      "L1_brand": "MalLime",
+      "L2_variant": "MalLime",
+      "L3_pkg": "MalLime|BUT",
+      "L4_vol": "MalLime|BUT|700ml"
+    }
+  },
+  "219": {
+    "category_id": 219,
+    "name": "MalPassiFru_LIK_BUT_700ml_01_00",
+    "brand": "MalPassiFru",
+    "super_category": "LIK",
+    "variant": "",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "LIK",
+      "L1_brand": "MalPassiFru",
+      "L2_variant": "MalPassiFru",
+      "L3_pkg": "MalPassiFru|BUT",
+      "L4_vol": "MalPassiFru|BUT|700ml"
+    }
+  },
+  "220": {
+    "category_id": 220,
+    "name": "Mal_LIK_BUT_500ml_00_00",
+    "brand": "Mal",
+    "super_category": "LIK",
+    "variant": "",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "500ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "LIK",
+      "L1_brand": "Mal",
+      "L2_variant": "Mal",
+      "L3_pkg": "Mal|BUT",
+      "L4_vol": "Mal|BUT|500ml"
+    }
+  },
+  "221": {
+    "category_id": 221,
+    "name": "Mal_LIK_BUT_700ml_00_00",
+    "brand": "Mal",
+    "super_category": "LIK",
+    "variant": "",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "LIK",
+      "L1_brand": "Mal",
+      "L2_variant": "Mal",
+      "L3_pkg": "Mal|BUT",
+      "L4_vol": "Mal|BUT|700ml"
+    }
+  },
+  "222": {
+    "category_id": 222,
+    "name": "MalfConAra_GIN_BUT_700ml_00_00",
+    "brand": "MalfConAra",
+    "super_category": "GIN",
+    "variant": "",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "GIN",
+      "L1_brand": "MalfConAra",
+      "L2_variant": "MalfConAra",
+      "L3_pkg": "MalfConAra|BUT",
+      "L4_vol": "MalfConAra|BUT|700ml"
+    }
+  },
+  "223": {
+    "category_id": 223,
+    "name": "MalfConLim_GIN_BUT_700ml_00_00",
+    "brand": "MalfConLim",
+    "super_category": "GIN",
+    "variant": "",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "GIN",
+      "L1_brand": "MalfConLim",
+      "L2_variant": "MalfConLim",
+      "L3_pkg": "MalfConLim|BUT",
+      "L4_vol": "MalfConLim|BUT|700ml"
+    }
+  },
+  "224": {
+    "category_id": 224,
+    "name": "MalfOrigiIta_GIN_BUT_700ml_00_00",
+    "brand": "MalfOrigiIta",
+    "super_category": "GIN",
+    "variant": "",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "GIN",
+      "L1_brand": "MalfOrigiIta",
+      "L2_variant": "MalfOrigiIta",
+      "L3_pkg": "MalfOrigiIta|BUT",
+      "L4_vol": "MalfOrigiIta|BUT|700ml"
+    }
+  },
+  "225": {
+    "category_id": 225,
+    "name": "MalfRosaIta_GIN_BUT_700ml_00_00",
+    "brand": "MalfRosaIta",
+    "super_category": "GIN",
+    "variant": "",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "GIN",
+      "L1_brand": "MalfRosaIta",
+      "L2_variant": "MalfRosaIta",
+      "L3_pkg": "MalfRosaIta|BUT",
+      "L4_vol": "MalfRosaIta|BUT|700ml"
+    }
+  },
+  "226": {
+    "category_id": 226,
+    "name": "MarBlueSwi_KON_BUT_700ml_00_00",
+    "brand": "MarBlueSwi",
+    "super_category": "KON",
+    "variant": "",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "KON",
+      "L1_brand": "MarBlueSwi",
+      "L2_variant": "MarBlueSwi",
+      "L3_pkg": "MarBlueSwi|BUT",
+      "L4_vol": "MarBlueSwi|BUT|700ml"
+    }
+  },
+  "227": {
+    "category_id": 227,
+    "name": "MarBlueSwi_KON_KAR_700ml_00_00",
+    "brand": "MarBlueSwi",
+    "super_category": "KON",
+    "variant": "",
+    "packaging": "KAR",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "KON",
+      "L1_brand": "MarBlueSwi",
+      "L2_variant": "MarBlueSwi",
+      "L3_pkg": "MarBlueSwi|KAR",
+      "L4_vol": "MarBlueSwi|KAR|700ml"
+    }
+  },
+  "228": {
+    "category_id": 228,
+    "name": "MarCordoBle_KON_BUT_700ml_00_00",
+    "brand": "MarCordoBle",
+    "super_category": "KON",
+    "variant": "",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "KON",
+      "L1_brand": "MarCordoBle",
+      "L2_variant": "MarCordoBle",
+      "L3_pkg": "MarCordoBle|BUT",
+      "L4_vol": "MarCordoBle|BUT|700ml"
+    }
+  },
+  "229": {
+    "category_id": 229,
+    "name": "MarCordoBle_KON_KAR_700ml_00_00",
+    "brand": "MarCordoBle",
+    "super_category": "KON",
+    "variant": "",
+    "packaging": "KAR",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "KON",
+      "L1_brand": "MarCordoBle",
+      "L2_variant": "MarCordoBle",
+      "L3_pkg": "MarCordoBle|KAR",
+      "L4_vol": "MarCordoBle|KAR|700ml"
+    }
+  },
+  "230": {
+    "category_id": 230,
+    "name": "MarMedai_KON_BUT_700ml_02_00",
+    "brand": "MarMedai",
+    "super_category": "KON",
+    "variant": "",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "02_00",
+    "parent_keys": {
+      "L0_super": "KON",
+      "L1_brand": "MarMedai",
+      "L2_variant": "MarMedai",
+      "L3_pkg": "MarMedai|BUT",
+      "L4_vol": "MarMedai|BUT|700ml"
+    }
+  },
+  "231": {
+    "category_id": 231,
+    "name": "MarMedai_KON_BUT_700ml_03_00",
+    "brand": "MarMedai",
+    "super_category": "KON",
+    "variant": "",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "03_00",
+    "parent_keys": {
+      "L0_super": "KON",
+      "L1_brand": "MarMedai",
+      "L2_variant": "MarMedai",
+      "L3_pkg": "MarMedai|BUT",
+      "L4_vol": "MarMedai|BUT|700ml"
+    }
+  },
+  "232": {
+    "category_id": 232,
+    "name": "MarMedai_KON_KAR_700ml_03_00",
+    "brand": "MarMedai",
+    "super_category": "KON",
+    "variant": "",
+    "packaging": "KAR",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "03_00",
+    "parent_keys": {
+      "L0_super": "KON",
+      "L1_brand": "MarMedai",
+      "L2_variant": "MarMedai",
+      "L3_pkg": "MarMedai|KAR",
+      "L4_vol": "MarMedai|KAR|700ml"
+    }
+  },
+  "233": {
+    "category_id": 233,
+    "name": "MarMedai_KON_KAR_700ml_04_00",
+    "brand": "MarMedai",
+    "super_category": "KON",
+    "variant": "",
+    "packaging": "KAR",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "04_00",
+    "parent_keys": {
+      "L0_super": "KON",
+      "L1_brand": "MarMedai",
+      "L2_variant": "MarMedai",
+      "L3_pkg": "MarMedai|KAR",
+      "L4_vol": "MarMedai|KAR|700ml"
+    }
+  },
+  "234": {
+    "category_id": 234,
+    "name": "MarMedai_KON_KAR_700ml_05_00",
+    "brand": "MarMedai",
+    "super_category": "KON",
+    "variant": "",
+    "packaging": "KAR",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "05_00",
+    "parent_keys": {
+      "L0_super": "KON",
+      "L1_brand": "MarMedai",
+      "L2_variant": "MarMedai",
+      "L3_pkg": "MarMedai|KAR",
+      "L4_vol": "MarMedai|KAR|700ml"
+    }
+  },
+  "235": {
+    "category_id": 235,
+    "name": "MarMedai_KON_KAR_700ml_06_00",
+    "brand": "MarMedai",
+    "super_category": "KON",
+    "variant": "",
+    "packaging": "KAR",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "06_00",
+    "parent_keys": {
+      "L0_super": "KON",
+      "L1_brand": "MarMedai",
+      "L2_variant": "MarMedai",
+      "L3_pkg": "MarMedai|KAR",
+      "L4_vol": "MarMedai|KAR|700ml"
+    }
+  },
+  "236": {
+    "category_id": 236,
+    "name": "MarVsSinDis_KON_BUT_700ml_00_00",
+    "brand": "MarVsSinDis",
+    "super_category": "KON",
+    "variant": "",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "KON",
+      "L1_brand": "MarVsSinDis",
+      "L2_variant": "MarVsSinDis",
+      "L3_pkg": "MarVsSinDis|BUT",
+      "L4_vol": "MarVsSinDis|BUT|700ml"
+    }
+  },
+  "237": {
+    "category_id": 237,
+    "name": "MarVsSinDis_KON_KAR_700ml_02_00",
+    "brand": "MarVsSinDis",
+    "super_category": "KON",
+    "variant": "",
+    "packaging": "KAR",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "02_00",
+    "parent_keys": {
+      "L0_super": "KON",
+      "L1_brand": "MarVsSinDis",
+      "L2_variant": "MarVsSinDis",
+      "L3_pkg": "MarVsSinDis|KAR",
+      "L4_vol": "MarVsSinDis|KAR|700ml"
+    }
+  },
+  "238": {
+    "category_id": 238,
+    "name": "MarVs_KON_BUT_700ml_00_00",
+    "brand": "MarVs",
+    "super_category": "KON",
+    "variant": "",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "KON",
+      "L1_brand": "MarVs",
+      "L2_variant": "MarVs",
+      "L3_pkg": "MarVs|BUT",
+      "L4_vol": "MarVs|BUT|700ml"
+    }
+  },
+  "239": {
+    "category_id": 239,
+    "name": "MarVs_KON_KAR_700ml_00_00",
+    "brand": "MarVs",
+    "super_category": "KON",
+    "variant": "",
+    "packaging": "KAR",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "KON",
+      "L1_brand": "MarVs",
+      "L2_variant": "MarVs",
+      "L3_pkg": "MarVs|KAR",
+      "L4_vol": "MarVs|KAR|700ml"
+    }
+  },
+  "240": {
+    "category_id": 240,
+    "name": "MarVs_KON_KAR_700ml_01_00",
+    "brand": "MarVs",
+    "super_category": "KON",
+    "variant": "",
+    "packaging": "KAR",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "KON",
+      "L1_brand": "MarVs",
+      "L2_variant": "MarVs",
+      "L3_pkg": "MarVs|KAR",
+      "L4_vol": "MarVs|KAR|700ml"
+    }
+  },
+  "241": {
+    "category_id": 241,
+    "name": "MarVsopRedBar_KON_KAR_2SZK_700ml_00_00",
+    "brand": "MarVsopRedBar",
+    "super_category": "KON",
+    "variant": "",
+    "packaging": "KAR",
+    "set_qty": "2SZK",
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "KON",
+      "L1_brand": "MarVsopRedBar",
+      "L2_variant": "MarVsopRedBar",
+      "L3_pkg": "MarVsopRedBar|KAR",
+      "L4_vol": "MarVsopRedBar|KAR|2SZK|700ml"
+    }
+  },
+  "242": {
+    "category_id": 242,
+    "name": "MarXo_KON_BUT_700ml_00_00",
+    "brand": "MarXo",
+    "super_category": "KON",
+    "variant": "",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "KON",
+      "L1_brand": "MarXo",
+      "L2_variant": "MarXo",
+      "L3_pkg": "MarXo|BUT",
+      "L4_vol": "MarXo|BUT|700ml"
+    }
+  },
+  "243": {
+    "category_id": 243,
+    "name": "MarXo_KON_BUT_700ml_01_00",
+    "brand": "MarXo",
+    "super_category": "KON",
+    "variant": "",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "KON",
+      "L1_brand": "MarXo",
+      "L2_variant": "MarXo",
+      "L3_pkg": "MarXo|BUT",
+      "L4_vol": "MarXo|BUT|700ml"
+    }
+  },
+  "244": {
+    "category_id": 244,
+    "name": "MarXo_KON_KAR_700ml_00_00",
+    "brand": "MarXo",
+    "super_category": "KON",
+    "variant": "",
+    "packaging": "KAR",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "KON",
+      "L1_brand": "MarXo",
+      "L2_variant": "MarXo",
+      "L3_pkg": "MarXo|KAR",
+      "L4_vol": "MarXo|KAR|700ml"
+    }
+  },
+  "245": {
+    "category_id": 245,
+    "name": "Mon47Dry_GIN_BUT_500ml_00_00",
+    "brand": "Mon47Dry",
+    "super_category": "GIN",
+    "variant": "",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "500ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "GIN",
+      "L1_brand": "Mon47Dry",
+      "L2_variant": "Mon47Dry",
+      "L3_pkg": "Mon47Dry|BUT",
+      "L4_vol": "Mon47Dry|BUT|500ml"
+    }
+  },
+  "246": {
+    "category_id": 246,
+    "name": "Mon47Sloe_GIN_BUT_500ml_00_00",
+    "brand": "Mon47Sloe",
+    "super_category": "GIN",
+    "variant": "",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "500ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "GIN",
+      "L1_brand": "Mon47Sloe",
+      "L2_variant": "Mon47Sloe",
+      "L3_pkg": "Mon47Sloe|BUT",
+      "L4_vol": "Mon47Sloe|BUT|500ml"
+    }
+  },
+  "247": {
+    "category_id": 247,
+    "name": "MumDemiSec_SZA_BUT_750ml_00_00",
+    "brand": "MumDemiSec",
+    "super_category": "SZA",
+    "variant": "",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "750ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "SZA",
+      "L1_brand": "MumDemiSec",
+      "L2_variant": "MumDemiSec",
+      "L3_pkg": "MumDemiSec|BUT",
+      "L4_vol": "MumDemiSec|BUT|750ml"
+    }
+  },
+  "248": {
+    "category_id": 248,
+    "name": "MumGrandCorRos_SZA_BUT_750ml_00_00",
+    "brand": "MumGrandCorRos",
+    "super_category": "SZA",
+    "variant": "",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "750ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "SZA",
+      "L1_brand": "MumGrandCorRos",
+      "L2_variant": "MumGrandCorRos",
+      "L3_pkg": "MumGrandCorRos|BUT",
+      "L4_vol": "MumGrandCorRos|BUT|750ml"
+    }
+  },
+  "249": {
+    "category_id": 249,
+    "name": "MumGrandCor_SZA_BUT_750ml_00_00",
+    "brand": "MumGrandCor",
+    "super_category": "SZA",
+    "variant": "",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "750ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "SZA",
+      "L1_brand": "MumGrandCor",
+      "L2_variant": "MumGrandCor",
+      "L3_pkg": "MumGrandCor|BUT",
+      "L4_vol": "MumGrandCor|BUT|750ml"
+    }
+  },
+  "250": {
+    "category_id": 250,
+    "name": "MumGrandCor_SZA_KAR_750ml_00_00",
+    "brand": "MumGrandCor",
+    "super_category": "SZA",
+    "variant": "",
+    "packaging": "KAR",
+    "set_qty": null,
+    "volume": "750ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "SZA",
+      "L1_brand": "MumGrandCor",
+      "L2_variant": "MumGrandCor",
+      "L3_pkg": "MumGrandCor|KAR",
+      "L4_vol": "MumGrandCor|KAR|750ml"
+    }
+  },
+  "251": {
+    "category_id": 251,
+    "name": "MumIceExt_SZA_BUT_750ml_00_00",
+    "brand": "MumIceExt",
+    "super_category": "SZA",
+    "variant": "",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "750ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "SZA",
+      "L1_brand": "MumIceExt",
+      "L2_variant": "MumIceExt",
+      "L3_pkg": "MumIceExt|BUT",
+      "L4_vol": "MumIceExt|BUT|750ml"
+    }
+  },
+  "252": {
+    "category_id": 252,
+    "name": "MumOlymp_SZA_BUT_750ml_01_00",
+    "brand": "MumOlymp",
+    "super_category": "SZA",
+    "variant": "",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "750ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "SZA",
+      "L1_brand": "MumOlymp",
+      "L2_variant": "MumOlymp",
+      "L3_pkg": "MumOlymp|BUT",
+      "L4_vol": "MumOlymp|BUT|750ml"
+    }
+  },
+  "253": {
+    "category_id": 253,
+    "name": "MumRose_SZA_BUT_750ml_00_00",
+    "brand": "MumRose",
+    "super_category": "SZA",
+    "variant": "",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "750ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "SZA",
+      "L1_brand": "MumRose",
+      "L2_variant": "MumRose",
+      "L3_pkg": "MumRose|BUT",
+      "L4_vol": "MumRose|BUT|750ml"
+    }
+  },
+  "254": {
+    "category_id": 254,
+    "name": "MumRouge_SZA_BUT_750ml_00_00",
+    "brand": "MumRouge",
+    "super_category": "SZA",
+    "variant": "",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "750ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "SZA",
+      "L1_brand": "MumRouge",
+      "L2_variant": "MumRouge",
+      "L3_pkg": "MumRouge|BUT",
+      "L4_vol": "MumRouge|BUT|750ml"
+    }
+  },
+  "255": {
+    "category_id": 255,
+    "name": "MumRouge_SZA_KAR_750ml_02_00",
+    "brand": "MumRouge",
+    "super_category": "SZA",
+    "variant": "",
+    "packaging": "KAR",
+    "set_qty": null,
+    "volume": "750ml",
+    "viewpoint": "02_00",
+    "parent_keys": {
+      "L0_super": "SZA",
+      "L1_brand": "MumRouge",
+      "L2_variant": "MumRouge",
+      "L3_pkg": "MumRouge|KAR",
+      "L4_vol": "MumRouge|KAR|750ml"
+    }
+  },
+  "256": {
+    "category_id": 256,
+    "name": "OlmAltosPla_TEQ_BUT_700ml_00_00",
+    "brand": "OlmAltosPla",
+    "super_category": "TEQ",
+    "variant": "",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "TEQ",
+      "L1_brand": "OlmAltosPla",
+      "L2_variant": "OlmAltosPla",
+      "L3_pkg": "OlmAltosPla|BUT",
+      "L4_vol": "OlmAltosPla|BUT|700ml"
+    }
+  },
+  "257": {
+    "category_id": 257,
+    "name": "OlmAltosRep_TEQ_BUT_700ml_00_00",
+    "brand": "OlmAltosRep",
+    "super_category": "TEQ",
+    "variant": "",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "TEQ",
+      "L1_brand": "OlmAltosRep",
+      "L2_variant": "OlmAltosRep",
+      "L3_pkg": "OlmAltosRep|BUT",
+      "L4_vol": "OlmAltosRep|BUT|700ml"
+    }
+  },
+  "258": {
+    "category_id": 258,
+    "name": "OlmBlanc_TEQ_BUT_700ml_00_00",
+    "brand": "OlmBlanc",
+    "super_category": "TEQ",
+    "variant": "",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "TEQ",
+      "L1_brand": "OlmBlanc",
+      "L2_variant": "OlmBlanc",
+      "L3_pkg": "OlmBlanc|BUT",
+      "L4_vol": "OlmBlanc|BUT|700ml"
+    }
+  },
+  "259": {
+    "category_id": 259,
+    "name": "OlmBlanc_TEQ_BUT_700ml_02_00",
+    "brand": "OlmBlanc",
+    "super_category": "TEQ",
+    "variant": "",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "02_00",
+    "parent_keys": {
+      "L0_super": "TEQ",
+      "L1_brand": "OlmBlanc",
+      "L2_variant": "OlmBlanc",
+      "L3_pkg": "OlmBlanc|BUT",
+      "L4_vol": "OlmBlanc|BUT|700ml"
+    }
+  },
+  "260": {
+    "category_id": 260,
+    "name": "OlmGold_TEQ_BUT_700ml_00_00",
+    "brand": "OlmGold",
+    "super_category": "TEQ",
+    "variant": "",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "TEQ",
+      "L1_brand": "OlmGold",
+      "L2_variant": "OlmGold",
+      "L3_pkg": "OlmGold|BUT",
+      "L4_vol": "OlmGold|BUT|700ml"
+    }
+  },
+  "261": {
+    "category_id": 261,
+    "name": "OlmGold_TEQ_BUT_700ml_02_00",
+    "brand": "OlmGold",
+    "super_category": "TEQ",
+    "variant": "",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "02_00",
+    "parent_keys": {
+      "L0_super": "TEQ",
+      "L1_brand": "OlmGold",
+      "L2_variant": "OlmGold",
+      "L3_pkg": "OlmGold|BUT",
+      "L4_vol": "OlmGold|BUT|700ml"
+    }
+  },
+  "262": {
+    "category_id": 262,
+    "name": "OstBlack_WOD_Czy_BUT_700ml_00_00",
+    "brand": "OstBlack",
+    "super_category": "WOD",
+    "variant": "Czy",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WOD",
+      "L1_brand": "OstBlack",
+      "L2_variant": "OstBlack|Czy",
+      "L3_pkg": "OstBlack|Czy|BUT",
+      "L4_vol": "OstBlack|Czy|BUT|700ml"
+    }
+  },
+  "263": {
+    "category_id": 263,
+    "name": "Ost_WOD_Czy_BUT_1000ml_00_00",
+    "brand": "Ost",
+    "super_category": "WOD",
+    "variant": "Czy",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "1000ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WOD",
+      "L1_brand": "Ost",
+      "L2_variant": "Ost|Czy",
+      "L3_pkg": "Ost|Czy|BUT",
+      "L4_vol": "Ost|Czy|BUT|1000ml"
+    }
+  },
+  "264": {
+    "category_id": 264,
+    "name": "Ost_WOD_Czy_BUT_1750ml_00_00",
+    "brand": "Ost",
+    "super_category": "WOD",
+    "variant": "Czy",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "1750ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WOD",
+      "L1_brand": "Ost",
+      "L2_variant": "Ost|Czy",
+      "L3_pkg": "Ost|Czy|BUT",
+      "L4_vol": "Ost|Czy|BUT|1750ml"
+    }
+  },
+  "265": {
+    "category_id": 265,
+    "name": "Ost_WOD_Czy_BUT_3000ml_00_00",
+    "brand": "Ost",
+    "super_category": "WOD",
+    "variant": "Czy",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "3000ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WOD",
+      "L1_brand": "Ost",
+      "L2_variant": "Ost|Czy",
+      "L3_pkg": "Ost|Czy|BUT",
+      "L4_vol": "Ost|Czy|BUT|3000ml"
+    }
+  },
+  "266": {
+    "category_id": 266,
+    "name": "Ost_WOD_Czy_BUT_500ml_00_00",
+    "brand": "Ost",
+    "super_category": "WOD",
+    "variant": "Czy",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "500ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WOD",
+      "L1_brand": "Ost",
+      "L2_variant": "Ost|Czy",
+      "L3_pkg": "Ost|Czy|BUT",
+      "L4_vol": "Ost|Czy|BUT|500ml"
+    }
+  },
+  "267": {
+    "category_id": 267,
+    "name": "Ost_WOD_Czy_BUT_700ml_00_00",
+    "brand": "Ost",
+    "super_category": "WOD",
+    "variant": "Czy",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WOD",
+      "L1_brand": "Ost",
+      "L2_variant": "Ost|Czy",
+      "L3_pkg": "Ost|Czy|BUT",
+      "L4_vol": "Ost|Czy|BUT|700ml"
+    }
+  },
+  "268": {
+    "category_id": 268,
+    "name": "Ost_WOD_Czy_KAR_KIEMIO_700ml_00_00",
+    "brand": "Ost",
+    "super_category": "WOD",
+    "variant": "Czy",
+    "packaging": "KAR_KIEMIO",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WOD",
+      "L1_brand": "Ost",
+      "L2_variant": "Ost|Czy",
+      "L3_pkg": "Ost|Czy|KAR_KIEMIO",
+      "L4_vol": "Ost|Czy|KAR_KIEMIO|700ml"
+    }
+  },
+  "269": {
+    "category_id": 269,
+    "name": "PanTadAroni_WOD_Sma_BUT_500ml_00_00",
+    "brand": "PanTadAroni",
+    "super_category": "WOD",
+    "variant": "Sma",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "500ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WOD",
+      "L1_brand": "PanTadAroni",
+      "L2_variant": "PanTadAroni|Sma",
+      "L3_pkg": "PanTadAroni|Sma|BUT",
+      "L4_vol": "PanTadAroni|Sma|BUT|500ml"
+    }
+  },
+  "270": {
+    "category_id": 270,
+    "name": "PanTadAroni_WOD_Sma_BUT_500ml_01_00",
+    "brand": "PanTadAroni",
+    "super_category": "WOD",
+    "variant": "Sma",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "500ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "WOD",
+      "L1_brand": "PanTadAroni",
+      "L2_variant": "PanTadAroni|Sma",
+      "L3_pkg": "PanTadAroni|Sma|BUT",
+      "L4_vol": "PanTadAroni|Sma|BUT|500ml"
+    }
+  },
+  "271": {
+    "category_id": 271,
+    "name": "PanTadAroni_WOD_Sma_BUT_500ml_02_00",
+    "brand": "PanTadAroni",
+    "super_category": "WOD",
+    "variant": "Sma",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "500ml",
+    "viewpoint": "02_00",
+    "parent_keys": {
+      "L0_super": "WOD",
+      "L1_brand": "PanTadAroni",
+      "L2_variant": "PanTadAroni|Sma",
+      "L3_pkg": "PanTadAroni|Sma|BUT",
+      "L4_vol": "PanTadAroni|Sma|BUT|500ml"
+    }
+  },
+  "272": {
+    "category_id": 272,
+    "name": "PanTadPrzep_WOD_Sma_BUT_500ml_00_00",
+    "brand": "PanTadPrzep",
+    "super_category": "WOD",
+    "variant": "Sma",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "500ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WOD",
+      "L1_brand": "PanTadPrzep",
+      "L2_variant": "PanTadPrzep|Sma",
+      "L3_pkg": "PanTadPrzep|Sma|BUT",
+      "L4_vol": "PanTadPrzep|Sma|BUT|500ml"
+    }
+  },
+  "273": {
+    "category_id": 273,
+    "name": "PanTadPrzep_WOD_Sma_BUT_500ml_01_00",
+    "brand": "PanTadPrzep",
+    "super_category": "WOD",
+    "variant": "Sma",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "500ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "WOD",
+      "L1_brand": "PanTadPrzep",
+      "L2_variant": "PanTadPrzep|Sma",
+      "L3_pkg": "PanTadPrzep|Sma|BUT",
+      "L4_vol": "PanTadPrzep|Sma|BUT|500ml"
+    }
+  },
+  "274": {
+    "category_id": 274,
+    "name": "PanTad_WOD_Czy_BUT_500ml_00_00",
+    "brand": "PanTad",
+    "super_category": "WOD",
+    "variant": "Czy",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "500ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WOD",
+      "L1_brand": "PanTad",
+      "L2_variant": "PanTad|Czy",
+      "L3_pkg": "PanTad|Czy|BUT",
+      "L4_vol": "PanTad|Czy|BUT|500ml"
+    }
+  },
+  "275": {
+    "category_id": 275,
+    "name": "PanTad_WOD_Czy_BUT_500ml_05_00",
+    "brand": "PanTad",
+    "super_category": "WOD",
+    "variant": "Czy",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "500ml",
+    "viewpoint": "05_00",
+    "parent_keys": {
+      "L0_super": "WOD",
+      "L1_brand": "PanTad",
+      "L2_variant": "PanTad|Czy",
+      "L3_pkg": "PanTad|Czy|BUT",
+      "L4_vol": "PanTad|Czy|BUT|500ml"
+    }
+  },
+  "276": {
+    "category_id": 276,
+    "name": "PanTad_WOD_Czy_BUT_700ml_00_00",
+    "brand": "PanTad",
+    "super_category": "WOD",
+    "variant": "Czy",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WOD",
+      "L1_brand": "PanTad",
+      "L2_variant": "PanTad|Czy",
+      "L3_pkg": "PanTad|Czy|BUT",
+      "L4_vol": "PanTad|Czy|BUT|700ml"
+    }
+  },
+  "277": {
+    "category_id": 277,
+    "name": "PanTad_WOD_Czy_BUT_700ml_02_00",
+    "brand": "PanTad",
+    "super_category": "WOD",
+    "variant": "Czy",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "02_00",
+    "parent_keys": {
+      "L0_super": "WOD",
+      "L1_brand": "PanTad",
+      "L2_variant": "PanTad|Czy",
+      "L3_pkg": "PanTad|Czy|BUT",
+      "L4_vol": "PanTad|Czy|BUT|700ml"
+    }
+  },
+  "278": {
+    "category_id": 278,
+    "name": "PanTad_WOD_Czy_BUT_700ml_06_00",
+    "brand": "PanTad",
+    "super_category": "WOD",
+    "variant": "Czy",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "06_00",
+    "parent_keys": {
+      "L0_super": "WOD",
+      "L1_brand": "PanTad",
+      "L2_variant": "PanTad|Czy",
+      "L3_pkg": "PanTad|Czy|BUT",
+      "L4_vol": "PanTad|Czy|BUT|700ml"
+    }
+  },
+  "279": {
+    "category_id": 279,
+    "name": "PanZosSlonyKar_LIK_BUT_500ml_00_00",
+    "brand": "PanZosSlonyKar",
+    "super_category": "LIK",
+    "variant": "",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "500ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "LIK",
+      "L1_brand": "PanZosSlonyKar",
+      "L2_variant": "PanZosSlonyKar",
+      "L3_pkg": "PanZosSlonyKar|BUT",
+      "L4_vol": "PanZosSlonyKar|BUT|500ml"
+    }
+  },
+  "280": {
+    "category_id": 280,
+    "name": "Pas_WHI_BleSco_BUT_1000ml_00_00",
+    "brand": "Pas",
+    "super_category": "WHI",
+    "variant": "BleSco",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "1000ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "Pas",
+      "L2_variant": "Pas|BleSco",
+      "L3_pkg": "Pas|BleSco|BUT",
+      "L4_vol": "Pas|BleSco|BUT|1000ml"
+    }
+  },
+  "281": {
+    "category_id": 281,
+    "name": "Pas_WHI_BleSco_BUT_200ml_00_00",
+    "brand": "Pas",
+    "super_category": "WHI",
+    "variant": "BleSco",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "200ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "Pas",
+      "L2_variant": "Pas|BleSco",
+      "L3_pkg": "Pas|BleSco|BUT",
+      "L4_vol": "Pas|BleSco|BUT|200ml"
+    }
+  },
+  "282": {
+    "category_id": 282,
+    "name": "Pas_WHI_BleSco_BUT_500ml_00_00",
+    "brand": "Pas",
+    "super_category": "WHI",
+    "variant": "BleSco",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "500ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "Pas",
+      "L2_variant": "Pas|BleSco",
+      "L3_pkg": "Pas|BleSco|BUT",
+      "L4_vol": "Pas|BleSco|BUT|500ml"
+    }
+  },
+  "283": {
+    "category_id": 283,
+    "name": "Pas_WHI_BleSco_BUT_500ml_02_00",
+    "brand": "Pas",
+    "super_category": "WHI",
+    "variant": "BleSco",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "500ml",
+    "viewpoint": "02_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "Pas",
+      "L2_variant": "Pas|BleSco",
+      "L3_pkg": "Pas|BleSco|BUT",
+      "L4_vol": "Pas|BleSco|BUT|500ml"
+    }
+  },
+  "284": {
+    "category_id": 284,
+    "name": "Pas_WHI_BleSco_BUT_700ml_00_00",
+    "brand": "Pas",
+    "super_category": "WHI",
+    "variant": "BleSco",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "Pas",
+      "L2_variant": "Pas|BleSco",
+      "L3_pkg": "Pas|BleSco|BUT",
+      "L4_vol": "Pas|BleSco|BUT|700ml"
+    }
+  },
+  "285": {
+    "category_id": 285,
+    "name": "Pas_WHI_BleSco_BUT_700ml_02_00",
+    "brand": "Pas",
+    "super_category": "WHI",
+    "variant": "BleSco",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "02_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "Pas",
+      "L2_variant": "Pas|BleSco",
+      "L3_pkg": "Pas|BleSco|BUT",
+      "L4_vol": "Pas|BleSco|BUT|700ml"
+    }
+  },
+  "286": {
+    "category_id": 286,
+    "name": "PerJouBelleEpo_SZA_BUT_750ml_00_00",
+    "brand": "PerJouBelleEpo",
+    "super_category": "SZA",
+    "variant": "",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "750ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "SZA",
+      "L1_brand": "PerJouBelleEpo",
+      "L2_variant": "PerJouBelleEpo",
+      "L3_pkg": "PerJouBelleEpo|BUT",
+      "L4_vol": "PerJouBelleEpo|BUT|750ml"
+    }
+  },
+  "287": {
+    "category_id": 287,
+    "name": "PerJouGrandBru_SZA_BUT_750ml_01_00",
+    "brand": "PerJouGrandBru",
+    "super_category": "SZA",
+    "variant": "",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "750ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "SZA",
+      "L1_brand": "PerJouGrandBru",
+      "L2_variant": "PerJouGrandBru",
+      "L3_pkg": "PerJouGrandBru|BUT",
+      "L4_vol": "PerJouGrandBru|BUT|750ml"
+    }
+  },
+  "288": {
+    "category_id": 288,
+    "name": "Red_WHI_SinIri_12Yo_BUT_700ml_00_00",
+    "brand": "Red",
+    "super_category": "WHI",
+    "variant": "SinIri_12Yo",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "Red",
+      "L2_variant": "Red|SinIri_12Yo",
+      "L3_pkg": "Red|SinIri_12Yo|BUT",
+      "L4_vol": "Red|SinIri_12Yo|BUT|700ml"
+    }
+  },
+  "289": {
+    "category_id": 289,
+    "name": "Red_WHI_SinIri_12Yo_BUT_700ml_01_00",
+    "brand": "Red",
+    "super_category": "WHI",
+    "variant": "SinIri_12Yo",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "Red",
+      "L2_variant": "Red|SinIri_12Yo",
+      "L3_pkg": "Red|SinIri_12Yo|BUT",
+      "L4_vol": "Red|SinIri_12Yo|BUT|700ml"
+    }
+  },
+  "290": {
+    "category_id": 290,
+    "name": "Red_WHI_SinIri_12Yo_KAR_700ml_00_00",
+    "brand": "Red",
+    "super_category": "WHI",
+    "variant": "SinIri_12Yo",
+    "packaging": "KAR",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "Red",
+      "L2_variant": "Red|SinIri_12Yo",
+      "L3_pkg": "Red|SinIri_12Yo|KAR",
+      "L4_vol": "Red|SinIri_12Yo|KAR|700ml"
+    }
+  },
+  "291": {
+    "category_id": 291,
+    "name": "Red_WHI_SinIri_12Yo_KAR_700ml_01_00",
+    "brand": "Red",
+    "super_category": "WHI",
+    "variant": "SinIri_12Yo",
+    "packaging": "KAR",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "Red",
+      "L2_variant": "Red|SinIri_12Yo",
+      "L3_pkg": "Red|SinIri_12Yo|KAR",
+      "L4_vol": "Red|SinIri_12Yo|KAR|700ml"
+    }
+  },
+  "292": {
+    "category_id": 292,
+    "name": "Ric_LIK_BUT_700ml_00_00",
+    "brand": "Ric",
+    "super_category": "LIK",
+    "variant": "",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "LIK",
+      "L1_brand": "Ric",
+      "L2_variant": "Ric",
+      "L3_pkg": "Ric|BUT",
+      "L4_vol": "Ric|BUT|700ml"
+    }
+  },
+  "293": {
+    "category_id": 293,
+    "name": "RoySal_WHI_BleSco_21Yo_BUT_700ml_00_00",
+    "brand": "RoySal",
+    "super_category": "WHI",
+    "variant": "BleSco_21Yo",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "RoySal",
+      "L2_variant": "RoySal|BleSco_21Yo",
+      "L3_pkg": "RoySal|BleSco_21Yo|BUT",
+      "L4_vol": "RoySal|BleSco_21Yo|BUT|700ml"
+    }
+  },
+  "294": {
+    "category_id": 294,
+    "name": "RoySal_WHI_BleSco_21Yo_BUT_700ml_01_00",
+    "brand": "RoySal",
+    "super_category": "WHI",
+    "variant": "BleSco_21Yo",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "RoySal",
+      "L2_variant": "RoySal|BleSco_21Yo",
+      "L3_pkg": "RoySal|BleSco_21Yo|BUT",
+      "L4_vol": "RoySal|BleSco_21Yo|BUT|700ml"
+    }
+  },
+  "295": {
+    "category_id": 295,
+    "name": "RoySal_WHI_BleSco_21Yo_KAR_700ml_01_00",
+    "brand": "RoySal",
+    "super_category": "WHI",
+    "variant": "BleSco_21Yo",
+    "packaging": "KAR",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "RoySal",
+      "L2_variant": "RoySal|BleSco_21Yo",
+      "L3_pkg": "RoySal|BleSco_21Yo|KAR",
+      "L4_vol": "RoySal|BleSco_21Yo|KAR|700ml"
+    }
+  },
+  "296": {
+    "category_id": 296,
+    "name": "ScaGlans_WHI_SinSco_BUT_700ml_00_00",
+    "brand": "ScaGlans",
+    "super_category": "WHI",
+    "variant": "SinSco",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "ScaGlans",
+      "L2_variant": "ScaGlans|SinSco",
+      "L3_pkg": "ScaGlans|SinSco|BUT",
+      "L4_vol": "ScaGlans|SinSco|BUT|700ml"
+    }
+  },
+  "297": {
+    "category_id": 297,
+    "name": "ScaGlans_WHI_SinSco_KAR_700ml_00_00",
+    "brand": "ScaGlans",
+    "super_category": "WHI",
+    "variant": "SinSco",
+    "packaging": "KAR",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "ScaGlans",
+      "L2_variant": "ScaGlans|SinSco",
+      "L3_pkg": "ScaGlans|SinSco|KAR",
+      "L4_vol": "ScaGlans|SinSco|KAR|700ml"
+    }
+  },
+  "298": {
+    "category_id": 298,
+    "name": "ScaSkire_WHI_SinSco_BUT_700ml_00_00",
+    "brand": "ScaSkire",
+    "super_category": "WHI",
+    "variant": "SinSco",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "ScaSkire",
+      "L2_variant": "ScaSkire|SinSco",
+      "L3_pkg": "ScaSkire|SinSco|BUT",
+      "L4_vol": "ScaSkire|SinSco|BUT|700ml"
+    }
+  },
+  "299": {
+    "category_id": 299,
+    "name": "ScaSkire_WHI_SinSco_KAR_700ml_00_00",
+    "brand": "ScaSkire",
+    "super_category": "WHI",
+    "variant": "SinSco",
+    "packaging": "KAR",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "ScaSkire",
+      "L2_variant": "ScaSkire|SinSco",
+      "L3_pkg": "ScaSkire|SinSco|KAR",
+      "L4_vol": "ScaSkire|SinSco|KAR|700ml"
+    }
+  },
+  "300": {
+    "category_id": 300,
+    "name": "SeaGinLime_GIN_BUT_350ml_01_00",
+    "brand": "SeaGinLime",
+    "super_category": "GIN",
+    "variant": "",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "350ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "GIN",
+      "L1_brand": "SeaGinLime",
+      "L2_variant": "SeaGinLime",
+      "L3_pkg": "SeaGinLime|BUT",
+      "L4_vol": "SeaGinLime|BUT|350ml"
+    }
+  },
+  "301": {
+    "category_id": 301,
+    "name": "SeaGinLime_GIN_BUT_700ml_01_00",
+    "brand": "SeaGinLime",
+    "super_category": "GIN",
+    "variant": "",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "GIN",
+      "L1_brand": "SeaGinLime",
+      "L2_variant": "SeaGinLime",
+      "L3_pkg": "SeaGinLime|BUT",
+      "L4_vol": "SeaGinLime|BUT|700ml"
+    }
+  },
+  "302": {
+    "category_id": 302,
+    "name": "SeaGin_GIN_BUT_350ml_01_00",
+    "brand": "SeaGin",
+    "super_category": "GIN",
+    "variant": "",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "350ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "GIN",
+      "L1_brand": "SeaGin",
+      "L2_variant": "SeaGin",
+      "L3_pkg": "SeaGin|BUT",
+      "L4_vol": "SeaGin|BUT|350ml"
+    }
+  },
+  "303": {
+    "category_id": 303,
+    "name": "SeaGin_GIN_BUT_700ml_01_00",
+    "brand": "SeaGin",
+    "super_category": "GIN",
+    "variant": "",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "GIN",
+      "L1_brand": "SeaGin",
+      "L2_variant": "SeaGin",
+      "L3_pkg": "SeaGin|BUT",
+      "L4_vol": "SeaGin|BUT|700ml"
+    }
+  },
+  "304": {
+    "category_id": 304,
+    "name": "Siw_WOD_Sma_BUT_500ml_00_00",
+    "brand": "Siw",
+    "super_category": "WOD",
+    "variant": "Sma",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "500ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WOD",
+      "L1_brand": "Siw",
+      "L2_variant": "Siw|Sma",
+      "L3_pkg": "Siw|Sma|BUT",
+      "L4_vol": "Siw|Sma|BUT|500ml"
+    }
+  },
+  "305": {
+    "category_id": 305,
+    "name": "TheDea_WHI_BleSco_BUT_700ml_00_00",
+    "brand": "TheDea",
+    "super_category": "WHI",
+    "variant": "BleSco",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "TheDea",
+      "L2_variant": "TheDea|BleSco",
+      "L3_pkg": "TheDea|BleSco|BUT",
+      "L4_vol": "TheDea|BleSco|BUT|700ml"
+    }
+  },
+  "306": {
+    "category_id": 306,
+    "name": "TheGleFoundRes_WHI_SinSco_BUT_700ml_00_00",
+    "brand": "TheGleFoundRes",
+    "super_category": "WHI",
+    "variant": "SinSco",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "TheGleFoundRes",
+      "L2_variant": "TheGleFoundRes|SinSco",
+      "L3_pkg": "TheGleFoundRes|SinSco|BUT",
+      "L4_vol": "TheGleFoundRes|SinSco|BUT|700ml"
+    }
+  },
+  "307": {
+    "category_id": 307,
+    "name": "TheGleFoundRes_WHI_SinSco_BUT_700ml_01_00",
+    "brand": "TheGleFoundRes",
+    "super_category": "WHI",
+    "variant": "SinSco",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "TheGleFoundRes",
+      "L2_variant": "TheGleFoundRes|SinSco",
+      "L3_pkg": "TheGleFoundRes|SinSco|BUT",
+      "L4_vol": "TheGleFoundRes|SinSco|BUT|700ml"
+    }
+  },
+  "308": {
+    "category_id": 308,
+    "name": "TheGleFoundRes_WHI_SinSco_KAR_700ml_00_00",
+    "brand": "TheGleFoundRes",
+    "super_category": "WHI",
+    "variant": "SinSco",
+    "packaging": "KAR",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "TheGleFoundRes",
+      "L2_variant": "TheGleFoundRes|SinSco",
+      "L3_pkg": "TheGleFoundRes|SinSco|KAR",
+      "L4_vol": "TheGleFoundRes|SinSco|KAR|700ml"
+    }
+  },
+  "309": {
+    "category_id": 309,
+    "name": "TheGleFoundRes_WHI_SinSco_KAR_700ml_01_00",
+    "brand": "TheGleFoundRes",
+    "super_category": "WHI",
+    "variant": "SinSco",
+    "packaging": "KAR",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "TheGleFoundRes",
+      "L2_variant": "TheGleFoundRes|SinSco",
+      "L3_pkg": "TheGleFoundRes|SinSco|KAR",
+      "L4_vol": "TheGleFoundRes|SinSco|KAR|700ml"
+    }
+  },
+  "310": {
+    "category_id": 310,
+    "name": "TheGleIllicSti_WHI_SinSco_12Yo_BUT_700ml_00_00",
+    "brand": "TheGleIllicSti",
+    "super_category": "WHI",
+    "variant": "SinSco_12Yo",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "TheGleIllicSti",
+      "L2_variant": "TheGleIllicSti|SinSco_12Yo",
+      "L3_pkg": "TheGleIllicSti|SinSco_12Yo|BUT",
+      "L4_vol": "TheGleIllicSti|SinSco_12Yo|BUT|700ml"
+    }
+  },
+  "311": {
+    "category_id": 311,
+    "name": "TheGleLicenDra_WHI_SinSco_12Yo_BUT_700ml_00_00",
+    "brand": "TheGleLicenDra",
+    "super_category": "WHI",
+    "variant": "SinSco_12Yo",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "TheGleLicenDra",
+      "L2_variant": "TheGleLicenDra|SinSco_12Yo",
+      "L3_pkg": "TheGleLicenDra|SinSco_12Yo|BUT",
+      "L4_vol": "TheGleLicenDra|SinSco_12Yo|BUT|700ml"
+    }
+  },
+  "312": {
+    "category_id": 312,
+    "name": "TheGleLicenDra_WHI_SinSco_12Yo_KAR_700ml_00_00",
+    "brand": "TheGleLicenDra",
+    "super_category": "WHI",
+    "variant": "SinSco_12Yo",
+    "packaging": "KAR",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "TheGleLicenDra",
+      "L2_variant": "TheGleLicenDra|SinSco_12Yo",
+      "L3_pkg": "TheGleLicenDra|SinSco_12Yo|KAR",
+      "L4_vol": "TheGleLicenDra|SinSco_12Yo|KAR|700ml"
+    }
+  },
+  "313": {
+    "category_id": 313,
+    "name": "TheGleSinglCasSheBut_WHI_SinSco_14Yo_BUT_700ml_00_00",
+    "brand": "TheGleSinglCasSheBut",
+    "super_category": "WHI",
+    "variant": "SinSco_14Yo",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "TheGleSinglCasSheBut",
+      "L2_variant": "TheGleSinglCasSheBut|SinSco_14Yo",
+      "L3_pkg": "TheGleSinglCasSheBut|SinSco_14Yo|BUT",
+      "L4_vol": "TheGleSinglCasSheBut|SinSco_14Yo|BUT|700ml"
+    }
+  },
+  "314": {
+    "category_id": 314,
+    "name": "TheGleSinglCasSheBut_WHI_SinSco_14Yo_KAR_700ml_00_00",
+    "brand": "TheGleSinglCasSheBut",
+    "super_category": "WHI",
+    "variant": "SinSco_14Yo",
+    "packaging": "KAR",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "TheGleSinglCasSheBut",
+      "L2_variant": "TheGleSinglCasSheBut|SinSco_14Yo",
+      "L3_pkg": "TheGleSinglCasSheBut|SinSco_14Yo|KAR",
+      "L4_vol": "TheGleSinglCasSheBut|SinSco_14Yo|KAR|700ml"
+    }
+  },
+  "315": {
+    "category_id": 315,
+    "name": "TheGle_WHI_SinSco_12Yo_BUT_700ml_00_00",
+    "brand": "TheGle",
+    "super_category": "WHI",
+    "variant": "SinSco_12Yo",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "TheGle",
+      "L2_variant": "TheGle|SinSco_12Yo",
+      "L3_pkg": "TheGle|SinSco_12Yo|BUT",
+      "L4_vol": "TheGle|SinSco_12Yo|BUT|700ml"
+    }
+  },
+  "316": {
+    "category_id": 316,
+    "name": "TheGle_WHI_SinSco_12Yo_BUT_700ml_01_00",
+    "brand": "TheGle",
+    "super_category": "WHI",
+    "variant": "SinSco_12Yo",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "TheGle",
+      "L2_variant": "TheGle|SinSco_12Yo",
+      "L3_pkg": "TheGle|SinSco_12Yo|BUT",
+      "L4_vol": "TheGle|SinSco_12Yo|BUT|700ml"
+    }
+  },
+  "317": {
+    "category_id": 317,
+    "name": "TheGle_WHI_SinSco_12Yo_KAR_2SZK_700ml_00_00",
+    "brand": "TheGle",
+    "super_category": "WHI",
+    "variant": "SinSco_12Yo",
+    "packaging": "KAR",
+    "set_qty": "2SZK",
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "TheGle",
+      "L2_variant": "TheGle|SinSco_12Yo",
+      "L3_pkg": "TheGle|SinSco_12Yo|KAR",
+      "L4_vol": "TheGle|SinSco_12Yo|KAR|2SZK|700ml"
+    }
+  },
+  "318": {
+    "category_id": 318,
+    "name": "TheGle_WHI_SinSco_12Yo_KAR_2SZK_700ml_02_00",
+    "brand": "TheGle",
+    "super_category": "WHI",
+    "variant": "SinSco_12Yo",
+    "packaging": "KAR",
+    "set_qty": "2SZK",
+    "volume": "700ml",
+    "viewpoint": "02_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "TheGle",
+      "L2_variant": "TheGle|SinSco_12Yo",
+      "L3_pkg": "TheGle|SinSco_12Yo|KAR",
+      "L4_vol": "TheGle|SinSco_12Yo|KAR|2SZK|700ml"
+    }
+  },
+  "319": {
+    "category_id": 319,
+    "name": "TheGle_WHI_SinSco_12Yo_KAR_2SZK_700ml_03_00",
+    "brand": "TheGle",
+    "super_category": "WHI",
+    "variant": "SinSco_12Yo",
+    "packaging": "KAR",
+    "set_qty": "2SZK",
+    "volume": "700ml",
+    "viewpoint": "03_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "TheGle",
+      "L2_variant": "TheGle|SinSco_12Yo",
+      "L3_pkg": "TheGle|SinSco_12Yo|KAR",
+      "L4_vol": "TheGle|SinSco_12Yo|KAR|2SZK|700ml"
+    }
+  },
+  "320": {
+    "category_id": 320,
+    "name": "TheGle_WHI_SinSco_12Yo_KAR_700ml_00_00",
+    "brand": "TheGle",
+    "super_category": "WHI",
+    "variant": "SinSco_12Yo",
+    "packaging": "KAR",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "TheGle",
+      "L2_variant": "TheGle|SinSco_12Yo",
+      "L3_pkg": "TheGle|SinSco_12Yo|KAR",
+      "L4_vol": "TheGle|SinSco_12Yo|KAR|700ml"
+    }
+  },
+  "321": {
+    "category_id": 321,
+    "name": "TheGle_WHI_SinSco_12Yo_KAR_700ml_01_00",
+    "brand": "TheGle",
+    "super_category": "WHI",
+    "variant": "SinSco_12Yo",
+    "packaging": "KAR",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "TheGle",
+      "L2_variant": "TheGle|SinSco_12Yo",
+      "L3_pkg": "TheGle|SinSco_12Yo|KAR",
+      "L4_vol": "TheGle|SinSco_12Yo|KAR|700ml"
+    }
+  },
+  "322": {
+    "category_id": 322,
+    "name": "TheGle_WHI_SinSco_12Yo_KAR_SKA_700ml_00_00",
+    "brand": "TheGle",
+    "super_category": "WHI",
+    "variant": "SinSco_12Yo",
+    "packaging": "KAR_SKA",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "TheGle",
+      "L2_variant": "TheGle|SinSco_12Yo",
+      "L3_pkg": "TheGle|SinSco_12Yo|KAR_SKA",
+      "L4_vol": "TheGle|SinSco_12Yo|KAR_SKA|700ml"
+    }
+  },
+  "323": {
+    "category_id": 323,
+    "name": "TheGle_WHI_SinSco_15Yo_BUT_700ml_00_00",
+    "brand": "TheGle",
+    "super_category": "WHI",
+    "variant": "SinSco_15Yo",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "TheGle",
+      "L2_variant": "TheGle|SinSco_15Yo",
+      "L3_pkg": "TheGle|SinSco_15Yo|BUT",
+      "L4_vol": "TheGle|SinSco_15Yo|BUT|700ml"
+    }
+  },
+  "324": {
+    "category_id": 324,
+    "name": "TheGle_WHI_SinSco_15Yo_BUT_700ml_01_00",
+    "brand": "TheGle",
+    "super_category": "WHI",
+    "variant": "SinSco_15Yo",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "TheGle",
+      "L2_variant": "TheGle|SinSco_15Yo",
+      "L3_pkg": "TheGle|SinSco_15Yo|BUT",
+      "L4_vol": "TheGle|SinSco_15Yo|BUT|700ml"
+    }
+  },
+  "325": {
+    "category_id": 325,
+    "name": "TheGle_WHI_SinSco_15Yo_KAR_700ml_00_00",
+    "brand": "TheGle",
+    "super_category": "WHI",
+    "variant": "SinSco_15Yo",
+    "packaging": "KAR",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "TheGle",
+      "L2_variant": "TheGle|SinSco_15Yo",
+      "L3_pkg": "TheGle|SinSco_15Yo|KAR",
+      "L4_vol": "TheGle|SinSco_15Yo|KAR|700ml"
+    }
+  },
+  "326": {
+    "category_id": 326,
+    "name": "TheGle_WHI_SinSco_18Yo_BUT_700ml_00_00",
+    "brand": "TheGle",
+    "super_category": "WHI",
+    "variant": "SinSco_18Yo",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "TheGle",
+      "L2_variant": "TheGle|SinSco_18Yo",
+      "L3_pkg": "TheGle|SinSco_18Yo|BUT",
+      "L4_vol": "TheGle|SinSco_18Yo|BUT|700ml"
+    }
+  },
+  "327": {
+    "category_id": 327,
+    "name": "TheGle_WHI_SinSco_18Yo_KAR_700ml_00_00",
+    "brand": "TheGle",
+    "super_category": "WHI",
+    "variant": "SinSco_18Yo",
+    "packaging": "KAR",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "TheGle",
+      "L2_variant": "TheGle|SinSco_18Yo",
+      "L3_pkg": "TheGle|SinSco_18Yo|KAR",
+      "L4_vol": "TheGle|SinSco_18Yo|KAR|700ml"
+    }
+  },
+  "328": {
+    "category_id": 328,
+    "name": "TheGle_WHI_SinSco_21Yo_BUT_700ml_00_00",
+    "brand": "TheGle",
+    "super_category": "WHI",
+    "variant": "SinSco_21Yo",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "TheGle",
+      "L2_variant": "TheGle|SinSco_21Yo",
+      "L3_pkg": "TheGle|SinSco_21Yo|BUT",
+      "L4_vol": "TheGle|SinSco_21Yo|BUT|700ml"
+    }
+  },
+  "329": {
+    "category_id": 329,
+    "name": "TheGle_WHI_SinSco_21Yo_KAR_700ml_00_00",
+    "brand": "TheGle",
+    "super_category": "WHI",
+    "variant": "SinSco_21Yo",
+    "packaging": "KAR",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "TheGle",
+      "L2_variant": "TheGle|SinSco_21Yo",
+      "L3_pkg": "TheGle|SinSco_21Yo|KAR",
+      "L4_vol": "TheGle|SinSco_21Yo|KAR|700ml"
+    }
+  },
+  "330": {
+    "category_id": 330,
+    "name": "TheGle_WHI_SinSco_25Yo_BUT_700ml_00_00",
+    "brand": "TheGle",
+    "super_category": "WHI",
+    "variant": "SinSco_25Yo",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "TheGle",
+      "L2_variant": "TheGle|SinSco_25Yo",
+      "L3_pkg": "TheGle|SinSco_25Yo|BUT",
+      "L4_vol": "TheGle|SinSco_25Yo|BUT|700ml"
+    }
+  },
+  "331": {
+    "category_id": 331,
+    "name": "TheGle_WHI_SinSco_25Yo_SKR_700ml_00_00",
+    "brand": "TheGle",
+    "super_category": "WHI",
+    "variant": "SinSco_25Yo",
+    "packaging": "SKR",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WHI",
+      "L1_brand": "TheGle",
+      "L2_variant": "TheGle|SinSco_25Yo",
+      "L3_pkg": "TheGle|SinSco_25Yo|SKR",
+      "L4_vol": "TheGle|SinSco_25Yo|SKR|700ml"
+    }
+  },
+  "332": {
+    "category_id": 332,
+    "name": "WybCytry_WOD_Sma_BUT_500ml_00_00",
+    "brand": "WybCytry",
+    "super_category": "WOD",
+    "variant": "Sma",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "500ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WOD",
+      "L1_brand": "WybCytry",
+      "L2_variant": "WybCytry|Sma",
+      "L3_pkg": "WybCytry|Sma|BUT",
+      "L4_vol": "WybCytry|Sma|BUT|500ml"
+    }
+  },
+  "333": {
+    "category_id": 333,
+    "name": "WybCzarnPor_WOD_Sma_BUT_200ml_00_00",
+    "brand": "WybCzarnPor",
+    "super_category": "WOD",
+    "variant": "Sma",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "200ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WOD",
+      "L1_brand": "WybCzarnPor",
+      "L2_variant": "WybCzarnPor|Sma",
+      "L3_pkg": "WybCzarnPor|Sma|BUT",
+      "L4_vol": "WybCzarnPor|Sma|BUT|200ml"
+    }
+  },
+  "334": {
+    "category_id": 334,
+    "name": "WybCzarnPor_WOD_Sma_BUT_500ml_00_00",
+    "brand": "WybCzarnPor",
+    "super_category": "WOD",
+    "variant": "Sma",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "500ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WOD",
+      "L1_brand": "WybCzarnPor",
+      "L2_variant": "WybCzarnPor|Sma",
+      "L3_pkg": "WybCzarnPor|Sma|BUT",
+      "L4_vol": "WybCzarnPor|Sma|BUT|500ml"
+    }
+  },
+  "335": {
+    "category_id": 335,
+    "name": "WybCzarnPor_WOD_Sma_BUT_500ml_01_00",
+    "brand": "WybCzarnPor",
+    "super_category": "WOD",
+    "variant": "Sma",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "500ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "WOD",
+      "L1_brand": "WybCzarnPor",
+      "L2_variant": "WybCzarnPor|Sma",
+      "L3_pkg": "WybCzarnPor|Sma|BUT",
+      "L4_vol": "WybCzarnPor|Sma|BUT|500ml"
+    }
+  },
+  "336": {
+    "category_id": 336,
+    "name": "WybCzarnPor_WOD_Sma_BUT_500ml_02_00",
+    "brand": "WybCzarnPor",
+    "super_category": "WOD",
+    "variant": "Sma",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "500ml",
+    "viewpoint": "02_00",
+    "parent_keys": {
+      "L0_super": "WOD",
+      "L1_brand": "WybCzarnPor",
+      "L2_variant": "WybCzarnPor|Sma",
+      "L3_pkg": "WybCzarnPor|Sma|BUT",
+      "L4_vol": "WybCzarnPor|Sma|BUT|500ml"
+    }
+  },
+  "337": {
+    "category_id": 337,
+    "name": "WybExqui_WOD_Czy_BUT_700ml_00_00",
+    "brand": "WybExqui",
+    "super_category": "WOD",
+    "variant": "Czy",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WOD",
+      "L1_brand": "WybExqui",
+      "L2_variant": "WybExqui|Czy",
+      "L3_pkg": "WybExqui|Czy|BUT",
+      "L4_vol": "WybExqui|Czy|BUT|700ml"
+    }
+  },
+  "338": {
+    "category_id": 338,
+    "name": "WybExqui_WOD_Czy_KAR_700ml_00_00",
+    "brand": "WybExqui",
+    "super_category": "WOD",
+    "variant": "Czy",
+    "packaging": "KAR",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WOD",
+      "L1_brand": "WybExqui",
+      "L2_variant": "WybExqui|Czy",
+      "L3_pkg": "WybExqui|Czy|KAR",
+      "L4_vol": "WybExqui|Czy|KAR|700ml"
+    }
+  },
+  "339": {
+    "category_id": 339,
+    "name": "WybGrusz_WOD_Sma_BUT_200ml_00_00",
+    "brand": "WybGrusz",
+    "super_category": "WOD",
+    "variant": "Sma",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "200ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WOD",
+      "L1_brand": "WybGrusz",
+      "L2_variant": "WybGrusz|Sma",
+      "L3_pkg": "WybGrusz|Sma|BUT",
+      "L4_vol": "WybGrusz|Sma|BUT|200ml"
+    }
+  },
+  "340": {
+    "category_id": 340,
+    "name": "WybGrusz_WOD_Sma_BUT_500ml_00_00",
+    "brand": "WybGrusz",
+    "super_category": "WOD",
+    "variant": "Sma",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "500ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WOD",
+      "L1_brand": "WybGrusz",
+      "L2_variant": "WybGrusz|Sma",
+      "L3_pkg": "WybGrusz|Sma|BUT",
+      "L4_vol": "WybGrusz|Sma|BUT|500ml"
+    }
+  },
+  "341": {
+    "category_id": 341,
+    "name": "WybGrusz_WOD_Sma_BUT_500ml_01_00",
+    "brand": "WybGrusz",
+    "super_category": "WOD",
+    "variant": "Sma",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "500ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "WOD",
+      "L1_brand": "WybGrusz",
+      "L2_variant": "WybGrusz|Sma",
+      "L3_pkg": "WybGrusz|Sma|BUT",
+      "L4_vol": "WybGrusz|Sma|BUT|500ml"
+    }
+  },
+  "342": {
+    "category_id": 342,
+    "name": "WybGrusz_WOD_Sma_BUT_500ml_02_00",
+    "brand": "WybGrusz",
+    "super_category": "WOD",
+    "variant": "Sma",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "500ml",
+    "viewpoint": "02_00",
+    "parent_keys": {
+      "L0_super": "WOD",
+      "L1_brand": "WybGrusz",
+      "L2_variant": "WybGrusz|Sma",
+      "L3_pkg": "WybGrusz|Sma|BUT",
+      "L4_vol": "WybGrusz|Sma|BUT|500ml"
+    }
+  },
+  "343": {
+    "category_id": 343,
+    "name": "WybOdMis_WOD_Czy_BUT_700ml_00_00",
+    "brand": "WybOdMis",
+    "super_category": "WOD",
+    "variant": "Czy",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WOD",
+      "L1_brand": "WybOdMis",
+      "L2_variant": "WybOdMis|Czy",
+      "L3_pkg": "WybOdMis|Czy|BUT",
+      "L4_vol": "WybOdMis|Czy|BUT|700ml"
+    }
+  },
+  "344": {
+    "category_id": 344,
+    "name": "WybProst_WOD_Czy_BUT_500ml_00_00",
+    "brand": "WybProst",
+    "super_category": "WOD",
+    "variant": "Czy",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "500ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WOD",
+      "L1_brand": "WybProst",
+      "L2_variant": "WybProst|Czy",
+      "L3_pkg": "WybProst|Czy|BUT",
+      "L4_vol": "WybProst|Czy|BUT|500ml"
+    }
+  },
+  "345": {
+    "category_id": 345,
+    "name": "WybProst_WOD_Czy_BUT_500ml_02_00",
+    "brand": "WybProst",
+    "super_category": "WOD",
+    "variant": "Czy",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "500ml",
+    "viewpoint": "02_00",
+    "parent_keys": {
+      "L0_super": "WOD",
+      "L1_brand": "WybProst",
+      "L2_variant": "WybProst|Czy",
+      "L3_pkg": "WybProst|Czy|BUT",
+      "L4_vol": "WybProst|Czy|BUT|500ml"
+    }
+  },
+  "346": {
+    "category_id": 346,
+    "name": "WybProst_WOD_Czy_BUT_700ml_01_00",
+    "brand": "WybProst",
+    "super_category": "WOD",
+    "variant": "Czy",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "WOD",
+      "L1_brand": "WybProst",
+      "L2_variant": "WybProst|Czy",
+      "L3_pkg": "WybProst|Czy|BUT",
+      "L4_vol": "WybProst|Czy|BUT|700ml"
+    }
+  },
+  "347": {
+    "category_id": 347,
+    "name": "WybProst_WOD_Czy_BUT_700ml_02_00",
+    "brand": "WybProst",
+    "super_category": "WOD",
+    "variant": "Czy",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "02_00",
+    "parent_keys": {
+      "L0_super": "WOD",
+      "L1_brand": "WybProst",
+      "L2_variant": "WybProst|Czy",
+      "L3_pkg": "WybProst|Czy|BUT",
+      "L4_vol": "WybProst|Czy|BUT|700ml"
+    }
+  },
+  "348": {
+    "category_id": 348,
+    "name": "WybPszen_WOD_Czy_BUT_500ml_00_00",
+    "brand": "WybPszen",
+    "super_category": "WOD",
+    "variant": "Czy",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "500ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WOD",
+      "L1_brand": "WybPszen",
+      "L2_variant": "WybPszen|Czy",
+      "L3_pkg": "WybPszen|Czy|BUT",
+      "L4_vol": "WybPszen|Czy|BUT|500ml"
+    }
+  },
+  "349": {
+    "category_id": 349,
+    "name": "WybPszen_WOD_Czy_BUT_500ml_01_00",
+    "brand": "WybPszen",
+    "super_category": "WOD",
+    "variant": "Czy",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "500ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "WOD",
+      "L1_brand": "WybPszen",
+      "L2_variant": "WybPszen|Czy",
+      "L3_pkg": "WybPszen|Czy|BUT",
+      "L4_vol": "WybPszen|Czy|BUT|500ml"
+    }
+  },
+  "350": {
+    "category_id": 350,
+    "name": "WybPszen_WOD_Czy_BUT_500ml_02_00",
+    "brand": "WybPszen",
+    "super_category": "WOD",
+    "variant": "Czy",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "500ml",
+    "viewpoint": "02_00",
+    "parent_keys": {
+      "L0_super": "WOD",
+      "L1_brand": "WybPszen",
+      "L2_variant": "WybPszen|Czy",
+      "L3_pkg": "WybPszen|Czy|BUT",
+      "L4_vol": "WybPszen|Czy|BUT|500ml"
+    }
+  },
+  "351": {
+    "category_id": 351,
+    "name": "WybSliwk_WOD_Sma_BUT_200ml_00_00",
+    "brand": "WybSliwk",
+    "super_category": "WOD",
+    "variant": "Sma",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "200ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WOD",
+      "L1_brand": "WybSliwk",
+      "L2_variant": "WybSliwk|Sma",
+      "L3_pkg": "WybSliwk|Sma|BUT",
+      "L4_vol": "WybSliwk|Sma|BUT|200ml"
+    }
+  },
+  "352": {
+    "category_id": 352,
+    "name": "WybSliwk_WOD_Sma_BUT_200ml_01_00",
+    "brand": "WybSliwk",
+    "super_category": "WOD",
+    "variant": "Sma",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "200ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "WOD",
+      "L1_brand": "WybSliwk",
+      "L2_variant": "WybSliwk|Sma",
+      "L3_pkg": "WybSliwk|Sma|BUT",
+      "L4_vol": "WybSliwk|Sma|BUT|200ml"
+    }
+  },
+  "353": {
+    "category_id": 353,
+    "name": "WybSliwk_WOD_Sma_BUT_500ml_00_00",
+    "brand": "WybSliwk",
+    "super_category": "WOD",
+    "variant": "Sma",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "500ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WOD",
+      "L1_brand": "WybSliwk",
+      "L2_variant": "WybSliwk|Sma",
+      "L3_pkg": "WybSliwk|Sma|BUT",
+      "L4_vol": "WybSliwk|Sma|BUT|500ml"
+    }
+  },
+  "354": {
+    "category_id": 354,
+    "name": "WybSliwk_WOD_Sma_BUT_500ml_01_00",
+    "brand": "WybSliwk",
+    "super_category": "WOD",
+    "variant": "Sma",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "500ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "WOD",
+      "L1_brand": "WybSliwk",
+      "L2_variant": "WybSliwk|Sma",
+      "L3_pkg": "WybSliwk|Sma|BUT",
+      "L4_vol": "WybSliwk|Sma|BUT|500ml"
+    }
+  },
+  "355": {
+    "category_id": 355,
+    "name": "WybSliwk_WOD_Sma_BUT_500ml_02_00",
+    "brand": "WybSliwk",
+    "super_category": "WOD",
+    "variant": "Sma",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "500ml",
+    "viewpoint": "02_00",
+    "parent_keys": {
+      "L0_super": "WOD",
+      "L1_brand": "WybSliwk",
+      "L2_variant": "WybSliwk|Sma",
+      "L3_pkg": "WybSliwk|Sma|BUT",
+      "L4_vol": "WybSliwk|Sma|BUT|500ml"
+    }
+  },
+  "356": {
+    "category_id": 356,
+    "name": "WybWisni_WOD_Sma_BUT_200ml_00_00",
+    "brand": "WybWisni",
+    "super_category": "WOD",
+    "variant": "Sma",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "200ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WOD",
+      "L1_brand": "WybWisni",
+      "L2_variant": "WybWisni|Sma",
+      "L3_pkg": "WybWisni|Sma|BUT",
+      "L4_vol": "WybWisni|Sma|BUT|200ml"
+    }
+  },
+  "357": {
+    "category_id": 357,
+    "name": "WybWisni_WOD_Sma_BUT_200ml_01_00",
+    "brand": "WybWisni",
+    "super_category": "WOD",
+    "variant": "Sma",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "200ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "WOD",
+      "L1_brand": "WybWisni",
+      "L2_variant": "WybWisni|Sma",
+      "L3_pkg": "WybWisni|Sma|BUT",
+      "L4_vol": "WybWisni|Sma|BUT|200ml"
+    }
+  },
+  "358": {
+    "category_id": 358,
+    "name": "WybWisni_WOD_Sma_BUT_500ml_00_00",
+    "brand": "WybWisni",
+    "super_category": "WOD",
+    "variant": "Sma",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "500ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WOD",
+      "L1_brand": "WybWisni",
+      "L2_variant": "WybWisni|Sma",
+      "L3_pkg": "WybWisni|Sma|BUT",
+      "L4_vol": "WybWisni|Sma|BUT|500ml"
+    }
+  },
+  "359": {
+    "category_id": 359,
+    "name": "WybWisni_WOD_Sma_BUT_500ml_01_00",
+    "brand": "WybWisni",
+    "super_category": "WOD",
+    "variant": "Sma",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "500ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "WOD",
+      "L1_brand": "WybWisni",
+      "L2_variant": "WybWisni|Sma",
+      "L3_pkg": "WybWisni|Sma|BUT",
+      "L4_vol": "WybWisni|Sma|BUT|500ml"
+    }
+  },
+  "360": {
+    "category_id": 360,
+    "name": "WybWisni_WOD_Sma_BUT_500ml_02_00",
+    "brand": "WybWisni",
+    "super_category": "WOD",
+    "variant": "Sma",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "500ml",
+    "viewpoint": "02_00",
+    "parent_keys": {
+      "L0_super": "WOD",
+      "L1_brand": "WybWisni",
+      "L2_variant": "WybWisni|Sma",
+      "L3_pkg": "WybWisni|Sma|BUT",
+      "L4_vol": "WybWisni|Sma|BUT|500ml"
+    }
+  },
+  "361": {
+    "category_id": 361,
+    "name": "WybWisni_WOD_Sma_BUT_500ml_03_00",
+    "brand": "WybWisni",
+    "super_category": "WOD",
+    "variant": "Sma",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "500ml",
+    "viewpoint": "03_00",
+    "parent_keys": {
+      "L0_super": "WOD",
+      "L1_brand": "WybWisni",
+      "L2_variant": "WybWisni|Sma",
+      "L3_pkg": "WybWisni|Sma|BUT",
+      "L4_vol": "WybWisni|Sma|BUT|500ml"
+    }
+  },
+  "362": {
+    "category_id": 362,
+    "name": "WybZiemn_WOD_Czy_BUT_500ml_00_00",
+    "brand": "WybZiemn",
+    "super_category": "WOD",
+    "variant": "Czy",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "500ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WOD",
+      "L1_brand": "WybZiemn",
+      "L2_variant": "WybZiemn|Czy",
+      "L3_pkg": "WybZiemn|Czy|BUT",
+      "L4_vol": "WybZiemn|Czy|BUT|500ml"
+    }
+  },
+  "363": {
+    "category_id": 363,
+    "name": "WybZiemn_WOD_Czy_BUT_500ml_01_00",
+    "brand": "WybZiemn",
+    "super_category": "WOD",
+    "variant": "Czy",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "500ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "WOD",
+      "L1_brand": "WybZiemn",
+      "L2_variant": "WybZiemn|Czy",
+      "L3_pkg": "WybZiemn|Czy|BUT",
+      "L4_vol": "WybZiemn|Czy|BUT|500ml"
+    }
+  },
+  "364": {
+    "category_id": 364,
+    "name": "WybZiemn_WOD_Czy_BUT_500ml_02_00",
+    "brand": "WybZiemn",
+    "super_category": "WOD",
+    "variant": "Czy",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "500ml",
+    "viewpoint": "02_00",
+    "parent_keys": {
+      "L0_super": "WOD",
+      "L1_brand": "WybZiemn",
+      "L2_variant": "WybZiemn|Czy",
+      "L3_pkg": "WybZiemn|Czy|BUT",
+      "L4_vol": "WybZiemn|Czy|BUT|500ml"
+    }
+  },
+  "365": {
+    "category_id": 365,
+    "name": "Wyb_WOD_Czy_BUT_1000ml_00_00",
+    "brand": "Wyb",
+    "super_category": "WOD",
+    "variant": "Czy",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "1000ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WOD",
+      "L1_brand": "Wyb",
+      "L2_variant": "Wyb|Czy",
+      "L3_pkg": "Wyb|Czy|BUT",
+      "L4_vol": "Wyb|Czy|BUT|1000ml"
+    }
+  },
+  "366": {
+    "category_id": 366,
+    "name": "Wyb_WOD_Czy_BUT_200ml_00_00",
+    "brand": "Wyb",
+    "super_category": "WOD",
+    "variant": "Czy",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "200ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WOD",
+      "L1_brand": "Wyb",
+      "L2_variant": "Wyb|Czy",
+      "L3_pkg": "Wyb|Czy|BUT",
+      "L4_vol": "Wyb|Czy|BUT|200ml"
+    }
+  },
+  "367": {
+    "category_id": 367,
+    "name": "Wyb_WOD_Czy_BUT_500ml_00_00",
+    "brand": "Wyb",
+    "super_category": "WOD",
+    "variant": "Czy",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "500ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WOD",
+      "L1_brand": "Wyb",
+      "L2_variant": "Wyb|Czy",
+      "L3_pkg": "Wyb|Czy|BUT",
+      "L4_vol": "Wyb|Czy|BUT|500ml"
+    }
+  },
+  "368": {
+    "category_id": 368,
+    "name": "Wyb_WOD_Czy_BUT_700ml_00_00",
+    "brand": "Wyb",
+    "super_category": "WOD",
+    "variant": "Czy",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "00_00",
+    "parent_keys": {
+      "L0_super": "WOD",
+      "L1_brand": "Wyb",
+      "L2_variant": "Wyb|Czy",
+      "L3_pkg": "Wyb|Czy|BUT",
+      "L4_vol": "Wyb|Czy|BUT|700ml"
+    }
+  },
+  "369": {
+    "category_id": 369,
+    "name": "Wyb_WOD_Czy_BUT_700ml_01_00",
+    "brand": "Wyb",
+    "super_category": "WOD",
+    "variant": "Czy",
+    "packaging": "BUT",
+    "set_qty": null,
+    "volume": "700ml",
+    "viewpoint": "01_00",
+    "parent_keys": {
+      "L0_super": "WOD",
+      "L1_brand": "Wyb",
+      "L2_variant": "Wyb|Czy",
+      "L3_pkg": "Wyb|Czy|BUT",
+      "L4_vol": "Wyb|Czy|BUT|700ml"
+    }
+  }
+}

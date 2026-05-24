@@ -27,8 +27,7 @@ Nasz skrypt `predict.py` przeszedł sporo iteracji. Kluczowe decyzje:
 - **Złożenie 3 modeli (WBF Ensemble):** Zamiast polegać na jednej sieci, stworzyliśmy zespół (ensemble) 3 najlepszych wariantów modeli. Predykcje łączone są za pomocą algorytmu Weighted Boxes Fusion.
 - **Maksymalizacja Recall (próg 0.001):** Metryka mAP@0.5 mocno karze za pominięcie obiektu (False Negatives), a wybacza fałszywe alarmy, jeśli mają niższy wynik pewności. Obniżyliśmy próg `confidence` do 0.001, żeby złapać dosłownie wszystko, i ustawiliśmy twardy limit 300 detekcji na zdjęcie, żeby rozmiar pliku JSON nie przekroczył 50MB. Odfiltrowujemy też obiekty o zerowych wymiarach — przy tak niskim progu YOLO potrafi wygenerować zdegenerowane boxy, co powodowało odrzucenie zgłoszenia przez system ewaluacyjny.
 
-### 3. Kompromisy i Narzędzia
-- **Co wyrzuciliśmy:** Testowaliśmy OCR do czytania etykiet i dwuetapowe podejście z wycinaniem boxów (Crop-and-Reclassify), ale to było po prostu za wolne pod 30-minutowy limit na T4.
+### 3. Narzędzia
 - **Infrastruktura (Płatne Chmury):** Zgodnie z regulaminem zgłaszamy wykorzystanie płatnych usług chmurowych do trenowania modeli na mocnych GPU: Hugging Face Jobs (A100) oraz RunPod (A100)
 - **AI:** Używaliśmy asystentów Claude Code oraz Codex głównie do szybkiej refaktoryzacji pipeline'u inferencji, generowania boilerplate'u do testów i pomocy przy dokumentacji.
 

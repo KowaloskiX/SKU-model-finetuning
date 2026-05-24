@@ -4,9 +4,9 @@ import argparse
 import sys
 from pathlib import Path
 
-from team_15_detector.inference import predict_directory
-from team_15_detector.submission import write_predictions
-from team_15_detector.taxonomy import load_taxonomy as _load_taxonomy
+from shelf_detector.inference.pipeline import predict_directory
+from shelf_detector.inference.submission import write_predictions
+from shelf_detector.taxonomy import load_taxonomy as _load_taxonomy
 
 
 def load_taxonomy(path: Path = Path("taxonomy.json")) -> dict[int, int]:
@@ -17,8 +17,7 @@ def load_taxonomy(path: Path = Path("taxonomy.json")) -> dict[int, int]:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(
-        description="Run object detection and produce COCO-format predictions")
+    parser = argparse.ArgumentParser(description="Run object detection and produce COCO-format predictions")
     parser.add_argument(
         "--input",
         type=Path,
@@ -34,14 +33,20 @@ def main() -> None:
     parser.add_argument(
         "--model",
         type=str,
-        default="runs/train/yolo11m-hierarchical-r1/weights/best.pt",
-        help="Path to YOLO model weights (default: yolo11m hierarchical fine-tuned weights)",
+        default="weights/hierarchical_e30.pt",
+        help=(
+            "Path to primary YOLO model weights (default: weights/hierarchical_e30.pt). "
+            "Combined with --ensemble below to reproduce the winning 3-model WBF recipe."
+        ),
     )
     parser.add_argument(
         "--confidence",
         type=float,
         default=0.001,
-        help="Minimum confidence threshold (default: 0.001). mAP rewards recall, so keep this very low and let the evaluation sweep handle precision/recall trade-off.",
+        help=(
+            "Minimum confidence threshold (default: 0.001). mAP rewards recall, so keep this "
+            "very low and let the evaluation sweep handle precision/recall trade-off."
+        ),
     )
     parser.add_argument(
         "--device",
@@ -63,14 +68,17 @@ def main() -> None:
     parser.add_argument(
         "--imgsz",
         type=int,
-        default=None,
-        help="Inference image size passed to model() (default: None = Ultralytics' default 640). Set to match training imgsz for best results.",
+        default=1280,
+        help="Inference image size passed to model() (default: 1280, matches the winning recipe).",
     )
     parser.add_argument(
         "--tta",
         action=argparse.BooleanOptionalAction,
-        default=False,
-        help="Enable Ultralytics built-in test-time augmentation (multi-scale + hflip). ~3x slower per image.",
+        default=True,
+        help=(
+            "Ultralytics built-in test-time augmentation (multi-scale + hflip). ~3x slower per image; "
+            "on by default to reproduce the winning recipe. Disable with --no-tta."
+        ),
     )
     parser.add_argument(
         "--half",
@@ -88,15 +96,23 @@ def main() -> None:
         "--model-max-det",
         type=int,
         default=300,
-        help="Cap on detections emitted by Ultralytics' internal NMS per image (default: 300). With --confidence near 0 this prevents NMS-time-limit blowups when thousands of low-conf candidates pile up.",
+        help=(
+            "Cap on detections emitted by Ultralytics' internal NMS per image (default: 300). "
+            "With --confidence near 0 this prevents NMS-time-limit blowups when thousands of "
+            "low-conf candidates pile up."
+        ),
     )
 
     # Ensemble arguments
     parser.add_argument(
         "--ensemble",
         type=str,
-        default=None,
-        help="Comma-separated list of additional model weights to ensemble via WBF (e.g. 'a/best.pt,b/best.pt'). The --model flag is always included as the first member.",
+        default="weights/yolo11m-finetune-8.pt,weights/hierarchical_e30-dpr-ft-e10.pt",
+        help=(
+            "Comma-separated list of additional model weights to ensemble via WBF. The --model "
+            "flag is always included as the first member. Default reproduces the winning 3-model "
+            "ensemble (hierarchical + yolo11m + hierarchical-DPR). Pass '' to disable ensembling."
+        ),
     )
     parser.add_argument(
         "--ensemble-iou",
@@ -149,7 +165,11 @@ def main() -> None:
         "--max-detections-per-image",
         type=int,
         default=300,
-        help="Cap on detections per image (default: 300). With low --confidence, the model can emit thousands per image; this keeps the JSON under the submission size limit while still being far above any realistic recall floor.",
+        help=(
+            "Cap on detections per image (default: 300). With low --confidence, the model can emit "
+            "thousands per image; this keeps the JSON under the submission size limit while still "
+            "being far above any realistic recall floor."
+        ),
     )
 
     # Rollup arguments
@@ -183,7 +203,10 @@ def main() -> None:
         "--crop-refine",
         action=argparse.BooleanOptionalAction,
         default=False,
-        help="Re-classify each detection by cropping it and re-running the model (default: off; risks confusing the shelf-trained detector with out-of-distribution single-bottle crops).",
+        help=(
+            "Re-classify each detection by cropping it and re-running the model (default: off; "
+            "risks confusing the shelf-trained detector with out-of-distribution single-bottle crops)."
+        ),
     )
     parser.add_argument(
         "--crop-refine-imgsz",
@@ -195,7 +218,10 @@ def main() -> None:
         "--crop-refine-only-below-conf",
         type=float,
         default=0.50,
-        help="Only refine detections whose original confidence is below this value (default: 0.50). Use 1.01 to refine every detection.",
+        help=(
+            "Only refine detections whose original confidence is below this value (default: 0.50). "
+            "Use 1.01 to refine every detection."
+        ),
     )
     parser.add_argument(
         "--crop-refine-override-margin",
@@ -210,11 +236,7 @@ def main() -> None:
         print(f"ERROR: {args.input} is not a directory", file=sys.stderr)
         sys.exit(1)
 
-    ensemble_paths = (
-        [p.strip() for p in args.ensemble.split(",") if p.strip()]
-        if args.ensemble
-        else []
-    )
+    ensemble_paths = [p.strip() for p in args.ensemble.split(",") if p.strip()] if args.ensemble else []
 
     predictions = predict_directory(
         input_dir=args.input,

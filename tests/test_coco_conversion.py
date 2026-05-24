@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pytest
 
-from team_15_detector.yolo_dataset import coco_bbox_to_yolo, split_images_by_source
+from shelf_detector.training.yolo_dataset import coco_bbox_to_yolo, split_images_by_source
 
 
 def test_coco_bbox_to_yolo_converts_top_left_bbox_to_normalized_center_bbox():

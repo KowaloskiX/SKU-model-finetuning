@@ -33,7 +33,7 @@
 
 ## Project Structure
 - Keep `predict.py` as a thin, stable CLI shim; do not break its flags when refactoring internals.
-- Put reusable implementation under `src/team_15_detector/` once logic grows beyond the baseline, and update `pyproject.toml` packaging/script config in the same change.
+- Put reusable implementation under `src/shelf_detector/` once logic grows beyond the baseline, and update `pyproject.toml` packaging/script config in the same change.
 - Mirror production modules with `tests/` for validation helpers, category mapping, COCO output formatting, and CLI argument behavior.
 - Keep notebooks in `notebooks/` for EDA/training only; production inference must run without notebook state or manual steps.
 - Keep generated outputs under `submissions/` only when intentionally submitting; use `test-submissions/` or ignored local files for experiments.

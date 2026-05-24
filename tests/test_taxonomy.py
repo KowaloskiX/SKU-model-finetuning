@@ -4,7 +4,7 @@ import json
 
 import pytest
 
-from team_15_detector.taxonomy import TaxonomyError, load_taxonomy
+from shelf_detector.taxonomy import TaxonomyError, load_taxonomy
 
 
 def test_load_taxonomy_builds_deterministic_yolo_mapping(tmp_path):

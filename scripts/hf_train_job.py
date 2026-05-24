@@ -376,7 +376,7 @@ def validate_yolo_dataset(args: argparse.Namespace) -> None:
 import json
 from pathlib import Path
 
-from team_15_detector.yolo_dataset import validate_yolo_label_paths
+from shelf_detector.training.yolo_dataset import validate_yolo_label_paths
 
 summary = validate_yolo_label_paths(Path({str(args.yolo_output / "dataset.yaml")!r}))
 print('YOLO label preflight:')

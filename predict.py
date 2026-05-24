@@ -33,20 +33,18 @@ def main() -> None:
     parser.add_argument(
         "--model",
         type=str,
-        default="weights/hierarchical_e30.pt",
+        default="weights/hierarchical_e30-dpr-ft-e12-img1280.pt",
         help=(
-            "Path to primary YOLO model weights (default: weights/hierarchical_e30.pt). "
-            "Combined with --ensemble below to reproduce the winning 3-model WBF recipe."
+            "Path to primary YOLO model weights "
+            "(default: weights/hierarchical_e30-dpr-ft-e12-img1280.pt). "
+            "Combined with --ensemble below to reproduce the winning 3-model WBF + TTA recipe."
         ),
     )
     parser.add_argument(
         "--confidence",
         type=float,
-        default=0.001,
-        help=(
-            "Minimum confidence threshold (default: 0.001). mAP rewards recall, so keep this "
-            "very low and let the evaluation sweep handle precision/recall trade-off."
-        ),
+        default=0.01,
+        help=("Minimum confidence threshold (default: 0.01, matches the winning inference recipe)."),
     )
     parser.add_argument(
         "--device",
@@ -83,8 +81,8 @@ def main() -> None:
     parser.add_argument(
         "--half",
         action=argparse.BooleanOptionalAction,
-        default=False,
-        help="Run inference in FP16. ~1.5-2x faster on MPS / CUDA with no measurable mAP cost on YOLO.",
+        default=True,
+        help=("Run inference in FP16 (default: on, matches the winning inference recipe). Disable with --no-half."),
     )
     parser.add_argument(
         "--fuse",
@@ -107,11 +105,11 @@ def main() -> None:
     parser.add_argument(
         "--ensemble",
         type=str,
-        default="weights/yolo11m-finetune-8.pt,weights/hierarchical_e30-dpr-ft-e10.pt",
+        default="runs/train/yolo11m-finetune-8/weights/best.pt,runs/train/yolo11m-aug/weights/best.pt",
         help=(
             "Comma-separated list of additional model weights to ensemble via WBF. The --model "
             "flag is always included as the first member. Default reproduces the winning 3-model "
-            "ensemble (hierarchical + yolo11m + hierarchical-DPR). Pass '' to disable ensembling."
+            "ensemble. Pass '' to disable ensembling."
         ),
     )
     parser.add_argument(
@@ -164,12 +162,8 @@ def main() -> None:
     parser.add_argument(
         "--max-detections-per-image",
         type=int,
-        default=300,
-        help=(
-            "Cap on detections per image (default: 300). With low --confidence, the model can emit "
-            "thousands per image; this keeps the JSON under the submission size limit while still "
-            "being far above any realistic recall floor."
-        ),
+        default=600,
+        help=("Cap on detections per image (default: 600, matches the winning inference recipe)."),
     )
 
     # Rollup arguments

@@ -15,6 +15,7 @@ from team_15_detector.slicing import (
 )
 from team_15_detector.taxonomy import load_taxonomy
 from team_15_detector.train import resolve_device
+from team_15_detector.tta_wbf import Detection, fuse_wbf
 
 IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".bmp", ".tiff"}
 
@@ -73,6 +74,92 @@ def format_detection_dict(
     return out
 
 
+def _xyxy_dicts_to_detection(dicts: list[dict[str, Any]]) -> Detection:
+    """Pack a list of {bbox: xyxy, score, class_idx} dicts into a Detection."""
+    import numpy as np
+
+    if not dicts:
+        return Detection.empty()
+    xyxy = np.array([d["bbox"] for d in dicts], dtype=np.float32)
+    scores = np.array([d["score"] for d in dicts], dtype=np.float32)
+    labels = np.array([d["class_idx"] for d in dicts], dtype=np.int64)
+    return Detection(xyxy=xyxy, scores=scores, labels=labels)
+
+
+def _coco_dicts_to_detection(dicts: list[dict[str, Any]]) -> Detection:
+    """Pack a list of {bbox: [x,y,w,h], score, class_idx} dicts into a Detection (xyxy)."""
+    import numpy as np
+
+    if not dicts:
+        return Detection.empty()
+    xyxy = np.array(
+        [[d["bbox"][0], d["bbox"][1], d["bbox"][0] + d["bbox"][2], d["bbox"][1] + d["bbox"][3]] for d in dicts],
+        dtype=np.float32,
+    )
+    scores = np.array([d["score"] for d in dicts], dtype=np.float32)
+    labels = np.array([d["class_idx"] for d in dicts], dtype=np.int64)
+    return Detection(xyxy=xyxy, scores=scores, labels=labels)
+
+
+def _detection_to_coco_dicts(
+    detection: Detection,
+    image_id: int,
+    class_idx_to_category_id: dict[int, int],
+    include_class_idx: bool = False,
+) -> list[dict[str, Any]]:
+    """Convert a Detection back to COCO-format list[dict]."""
+    out: list[dict[str, Any]] = []
+    for i in range(len(detection)):
+        cls_idx = int(detection.labels[i])
+        cat_id = class_idx_to_category_id.get(cls_idx)
+        if cat_id is None:
+            continue
+        x1, y1, x2, y2 = detection.xyxy[i].tolist()
+        formatted = format_detection_dict(
+            image_id=image_id,
+            category_id=cat_id,
+            class_idx=cls_idx if include_class_idx else None,
+            xyxy=[float(x1), float(y1), float(x2), float(y2)],
+            score=float(detection.scores[i]),
+        )
+        if formatted is not None:
+            out.append(formatted)
+    return out
+
+
+def _diou_nms_dicts(detections: list[dict[str, Any]], iou_threshold: float) -> list[dict[str, Any]]:
+    """Apply class-aware DIoU-NMS to slice-stage detections (xyxy in dicts)."""
+    from team_15_detector.diou_nms import diou_nms as _diou
+
+    if not detections:
+        return []
+    det_obj = _xyxy_dicts_to_detection(detections)
+    kept = _diou(det_obj, iou_threshold=iou_threshold, class_agnostic=False)
+    kept_idx = set()
+    # Re-associate kept boxes to original dicts by box equality (small N).
+    # Simpler: rebuild list[dict] from kept arrays using fields shared by each original detection.
+    out: list[dict[str, Any]] = []
+    for i in range(len(kept)):
+        x1, y1, x2, y2 = kept.xyxy[i].tolist()
+        cls_idx = int(kept.labels[i])
+        score = float(kept.scores[i])
+        # Find first matching dict to preserve image_id/category_id (they're consistent per cls_idx anyway).
+        # Fallback: rebuild from class_idx -> category_id via any dict with same class_idx.
+        matching = next((d for d in detections if d["class_idx"] == cls_idx), None)
+        if matching is None:
+            continue
+        out.append(
+            {
+                "category_id": matching["category_id"],
+                "class_idx": cls_idx,
+                "score": score,
+                "bbox": [x1, y1, x2, y2],
+                "image_id": matching["image_id"],
+            }
+        )
+    return out
+
+
 def format_detection(
     *,
     image_id: int,
@@ -102,8 +189,22 @@ def predict_image_fullframe(
     class_idx_to_category_id: dict[int, int],
     device: int | str,
     include_class_idx: bool = False,
+    imgsz: int | None = None,
+    tta: bool = False,
+    half: bool = False,
+    model_max_det: int = 300,
 ) -> list[dict[str, Any]]:
-    results = model(str(image_path), conf=confidence, device=device, verbose=False)
+    extra: dict[str, Any] = {}
+    if imgsz is not None:
+        extra["imgsz"] = imgsz
+    if tta:
+        extra["augment"] = True
+    if half:
+        extra["half"] = True
+    if model_max_det:
+        extra["max_det"] = model_max_det
+    results = model(str(image_path), conf=confidence,
+                    device=device, verbose=False, **extra)
 
     predictions: list[dict[str, Any]] = []
     for result in results:
@@ -136,6 +237,11 @@ def predict_image_sliced(
     device: int | str,
     include_class_idx: bool = False,
     tile_batch_size: int = 16,
+    imgsz: int | None = None,
+    tta: bool = False,
+    diou_nms: bool = False,
+    half: bool = False,
+    model_max_det: int = 300,
 ) -> list[dict[str, Any]]:
     try:
         img = Image.open(image_path)
@@ -155,7 +261,17 @@ def predict_image_sliced(
         batch_tiles = tiles[batch_start : batch_start + tile_batch_size]
         batch_imgs = [img.crop((x1, y1, x2, y2)) for (x1, y1, x2, y2) in batch_tiles]
 
-        results = model(batch_imgs, conf=confidence, device=device, verbose=False)
+        sliced_extra: dict[str, Any] = {}
+        if imgsz is not None:
+            sliced_extra["imgsz"] = imgsz
+        if tta:
+            sliced_extra["augment"] = True
+        if half:
+            sliced_extra["half"] = True
+        if model_max_det:
+            sliced_extra["max_det"] = model_max_det
+        results = model(batch_imgs, conf=confidence,
+                        device=device, verbose=False, **sliced_extra)
 
         # Ultralytics returns one Result per input image, in the same order
         for tile_coords, result in zip(batch_tiles, results):
@@ -186,7 +302,10 @@ def predict_image_sliced(
                     }
                 )
 
-    merged = merge_detections_nms(all_tile_detections, slice_iou_threshold)
+    if diou_nms:
+        merged = _diou_nms_dicts(all_tile_detections, slice_iou_threshold)
+    else:
+        merged = merge_detections_nms(all_tile_detections, slice_iou_threshold)
 
     final_predictions: list[dict[str, Any]] = []
     for det in merged:
@@ -243,10 +362,16 @@ def predict_directory(
     taxonomy_path: Path = Path("taxonomy.json"),
     annotations_path: Path = Path("test_images.json"),
     device: str = "auto",
+    imgsz: int | None = None,
+    tta: bool = False,
+    half: bool = False,
+    fuse: bool = True,
+    model_max_det: int = 300,
     slicing: bool = False,
     tile_size: int = 1024,
     tile_overlap: float = 0.2,
     slice_iou_threshold: float = 0.5,
+    diou_nms: bool = False,
     max_detections_per_image: int | None = None,
     rollup: bool = False,
     rollup_hierarchy_path: Path = Path("hierarchy_map.json"),
@@ -259,14 +384,39 @@ def predict_directory(
     crop_refine_imgsz: int = 640,
     crop_refine_only_below_conf: float = 0.50,
     crop_refine_override_margin: float = 0.10,
+    ensemble_paths: list[str] | None = None,
+    ensemble_iou: float = 0.55,
+    ensemble_conf_type: str = "avg",
 ) -> list[dict[str, Any]]:
     from ultralytics import YOLO
 
-    model = YOLO(model_path)
     resolved_device = resolve_device(device)
-    if resolved_device != "cpu":
-        model.to(resolved_device)
-    print(f"Using inference device: {resolved_device} (requested: {device})", file=sys.stderr)
+    print(
+        f"Using inference device: {resolved_device} (requested: {device})", file=sys.stderr)
+
+    all_model_paths: list[str] = [model_path]
+    if ensemble_paths:
+        all_model_paths.extend(ensemble_paths)
+
+    models: list[Any] = []
+    for mp in all_model_paths:
+        m = YOLO(mp)
+        if resolved_device != "cpu":
+            m.to(resolved_device)
+        if fuse:
+            try:
+                m.fuse()
+            except Exception as exc:
+                print(f"WARNING: model.fuse() failed for {mp}: {exc}", file=sys.stderr)
+        models.append(m)
+    print(
+        f"Loaded {len(models)} model(s) for inference: {all_model_paths} "
+        f"(half={half}, fuse={fuse}, model_max_det={model_max_det})",
+        file=sys.stderr,
+    )
+    # First model is the "primary" used for crop-refine + non-ensemble paths.
+    model = models[0]
+
     taxonomy = load_taxonomy(taxonomy_path)
     class_idx_to_category_id = taxonomy.class_idx_to_category_id
     filename_to_id = load_image_id_map(annotations_path)
@@ -318,32 +468,72 @@ def predict_directory(
         image_id = filename_to_id[image_path.name]
 
         # Include class_idx in detections whenever any downstream step needs it:
-        # rollup (taxonomic mapping), crop_refine (reassignment), or save-topk (grouping).
-        need_class_idx = need_topk or crop_refine
+        # rollup / save-topk (grouping), crop_refine (reassignment), or ensemble
+        # (WBF fusion on the model's native label space).
+        ensemble_active = len(models) > 1
+        need_class_idx = need_topk or crop_refine or ensemble_active
 
-        if slicing:
-            img_predictions = predict_image_sliced(
-                model=model,
+        def _run_one(m: Any) -> list[dict[str, Any]]:
+            if slicing:
+                return predict_image_sliced(
+                    model=m,
+                    image_path=image_path,
+                    image_id=image_id,
+                    confidence=confidence,
+                    class_idx_to_category_id=class_idx_to_category_id,
+                    tile_size=tile_size,
+                    tile_overlap=tile_overlap,
+                    slice_iou_threshold=slice_iou_threshold,
+                    device=resolved_device,
+                    include_class_idx=need_class_idx,
+                    imgsz=imgsz,
+                    tta=tta,
+                    diou_nms=diou_nms,
+                    half=half,
+                    model_max_det=model_max_det,
+                )
+            return predict_image_fullframe(
+                model=m,
                 image_path=image_path,
                 image_id=image_id,
                 confidence=confidence,
                 class_idx_to_category_id=class_idx_to_category_id,
-                tile_size=tile_size,
-                tile_overlap=tile_overlap,
-                slice_iou_threshold=slice_iou_threshold,
                 device=resolved_device,
+                include_class_idx=need_class_idx,
+                imgsz=imgsz,
+                tta=tta,
+                half=half,
+                model_max_det=model_max_det,
+            )
+
+        if ensemble_active:
+            per_model_detections: list[Detection] = []
+            for m in models:
+                model_dets = _run_one(m)
+                # Filter dicts missing class_idx (shouldn't happen with need_class_idx=True,
+                # but defensive against category-mapping drops).
+                model_dets = [d for d in model_dets if "class_idx" in d]
+                per_model_detections.append(_coco_dicts_to_detection(model_dets))
+
+            with Image.open(image_path) as src_img:
+                src_img.load()
+                ensemble_w, ensemble_h = src_img.size
+
+            fused = fuse_wbf(
+                per_model_detections,
+                image_w=ensemble_w,
+                image_h=ensemble_h,
+                iou_thr=ensemble_iou,
+                conf_type=ensemble_conf_type,
+            )
+            img_predictions = _detection_to_coco_dicts(
+                fused,
+                image_id=image_id,
+                class_idx_to_category_id=class_idx_to_category_id,
                 include_class_idx=need_class_idx,
             )
         else:
-            img_predictions = predict_image_fullframe(
-                model=model,
-                image_path=image_path,
-                image_id=image_id,
-                confidence=confidence,
-                class_idx_to_category_id=class_idx_to_category_id,
-                device=resolved_device,
-                include_class_idx=need_class_idx,
-            )
+            img_predictions = _run_one(model)
 
         if crop_refine and img_predictions:
             from team_15_detector.crop_refine import refine_detections_by_crops

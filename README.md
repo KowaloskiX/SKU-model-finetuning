@@ -184,7 +184,36 @@ hf jobs uv run scripts/hf_train_job.py \
   --seed 42
 ```
 
-Helper po `uv sync` wymusza koła PyTorch CUDA 12.8, żeby nie użyć przypadkiem CUDA 13 wheeli niezgodnych ze sterownikiem HF. Potem sprawdza CUDA przed treningiem i domyślnie przerywa job, jeśli GPU nie jest widoczne. `--allow-cpu` używaj tylko do debugowania.
+Fine-tune DPR-only ze świetnego modelu mieszanego/hierarchicznego:
+
+```bash
+hf upload $HF_DATASET_REPO \
+  runs/train/hierarchical_e30/weights/best.pt \
+  data/weights/hierarchical_e30_best.pt \
+  --repo-type dataset \
+  --private
+
+hf jobs uv run scripts/hf_train_job.py \
+  --flavor a100-large \
+  --secrets HF_TOKEN \
+  --env HF_DATASET_REPO=$HF_DATASET_REPO \
+  --timeout 4h \
+  -d -- \
+  --data-source hf-dataset \
+  --run-name hierarchical_e30-dpr-ft-e15 \
+  --model data/weights/hierarchical_e30_best.pt \
+  --epochs 15 \
+  --imgsz 1024 \
+  --batch 0.8 \
+  --device 0 \
+  --yolo-output data/yolo-dpr-ft \
+  --include-source DPR_MIR_3963_QUALITY_EVALUATION_09072025 \
+  --train-ratio 0.85 \
+  --patience 8 \
+  --seed 42
+```
+
+Helper po `uv sync` wymusza koła PyTorch CUDA 12.8, żeby nie użyć przypadkiem CUDA 13 wheeli niezgodnych ze sterownikiem HF. Potem sprawdza CUDA przed treningiem i domyślnie przerywa job, jeśli GPU nie jest widoczne. Po przygotowaniu datasetu uruchamia też preflight labeli YOLO i uploaduje artefakty z faktycznego `save_dir` Ultralytics. `--allow-cpu` używaj tylko do debugowania.
 
 W `hf jobs stats` patrz głównie na `GPU UTIL %`, nie na `GPU MEM %`. Jeśli `GPU UTIL %` jest wysokie (np. `85-100%`), trening faktycznie używa GPU. Niskie `GPU MEM %` oznacza tylko, że model/batch/imgsz nie wypełniają VRAM. Żeby zwiększyć throughput albo wykorzystanie VRAM, zwiększ `--batch` (np. `24`, `32`) albo użyj `--batch 0.8` dla memory-targeted autobatch.
 
